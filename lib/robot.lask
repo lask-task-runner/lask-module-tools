@@ -1,6 +1,6 @@
 // Robot Framework, with RequestsLibrary for API tests.
 
-import { ToolSetup, layered_env, layered_volumes, vars } from "./common.lask"
+import { BaseAccess, Egress, ToolSetup, layered_env, layered_volumes, vars } from "./common.lask"
 
 // Robot Framework, with RequestsLibrary for API tests.
 //
@@ -22,12 +22,12 @@ import { ToolSetup, layered_env, layered_volumes, vars } from "./common.lask"
 env(
   --options: String | Null = null,
   --network: String | Null = null,
-  --base_access: String | Map<String> | Null = null,
-  --egress: Array<String> | Null = null,
+  --base_access: BaseAccess | Null = null,
+  --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = #./images/robot/Dockerfile{
-  env: layered_env({"PYTHONUNBUFFERED": "1"}, extra_env, with, vars({"ROBOT_OPTIONS": options})),
+  env: layered_env({ "PYTHONUNBUFFERED": "1" }, extra_env, with, vars({ "ROBOT_OPTIONS": options })),
   volumes: layered_volumes(with, []),
   network: network,
   base_access: base_access,

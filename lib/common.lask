@@ -10,6 +10,32 @@
 // the AWS CLI needs. Pass it to a tool's `--with`.
 type ToolSetup = Record<env: Map<String>, volumes: Array<String>>
 
+// What a container may do with a path of the project directory
+// (lask spec 10.2): read and write it, only read it, or not see it.
+//
+// The refinements of this module are assumed (`where!!`): the module
+// vouches for them, so a caller passes on a value it has not proven,
+// and a value that breaks one is refused when the tool's environment
+// is made, naming the parameter, before anything runs. A value written
+// out that breaks one is reported by `lask check` (W-REFINEMENT-REFUTED).
+type AccessMode = String where!! contains_array(["rw", "ro", "none"], it)
+
+// What --base_access takes: one mode for the whole project directory,
+// or a table from paths relative to it to modes, where the longest key
+// that is a path or one of its ancestors wins and "." is required,
+// {".": "ro", "dist": "rw"} (lask spec 10.2).
+type BaseAccess = AccessMode | Map<AccessMode>
+
+// A destination --egress lets a container reach (lask spec 10.12):
+// <host>:<port>, the host a domain name, a domain under a leading `*.`,
+// an IPv4 address, or an IPv6 address in brackets; the port always
+// written. Lask checks the entry in full when the command runs; this
+// catches the usual slips sooner: a scheme, a path, no port, `*` alone.
+type Egress = String where!! regex_test(it, "^((\\*\\.)?[A-Za-z0-9_.-]+|\\[[0-9A-Fa-f:.]+\\]):[1-9][0-9]{0,4}$")
+
+// A TCP port, written as the variable that holds it is: "5432".
+type PortString = String where!! regex_test(it, "^[1-9][0-9]{0,4}$")
+
 // A path under the home directory of the user running Lask.
 //
 // Lask starts `docker` without a shell, so `~` in a mount would reach
@@ -100,7 +126,7 @@ git_trust(): Map<String> = {
 // Each entry of m under its key with prefix before it: Terraform's
 // TF_VAR_<name>, Packer's PKR_VAR_<name>.
 prefixed(prefix: String, m: Map<String>): Map<String> =
-  from_entries(map(entries(m), \(e: Record<key: String, value: String>) -> {key: "#{prefix}#{e.key}", value: e.value}))
+  from_entries(map(entries(m), \(e: Record<key: String, value: String>) -> { key: "#{prefix}#{e.key}", value: e.value }))
 
 // The variables Terraform and OpenTofu read, from the parameters they
 // share.

@@ -1,6 +1,6 @@
 // ShellCheck, the shell script linter.
 
-import { ToolSetup, layered_env, layered_volumes, vars } from "./common.lask"
+import { BaseAccess, Egress, ToolSetup, layered_env, layered_volumes, vars } from "./common.lask"
 
 // ShellCheck, koalaman/shellcheck-alpine:v0.11.0 by default.
 //
@@ -15,12 +15,12 @@ import { ToolSetup, layered_env, layered_volumes, vars } from "./common.lask"
 env(
   --image: Environment = #koalaman/shellcheck-alpine:v0.11.0,
   --opts: String | Null = null,
-  --base_access: String | Map<String> | Null = null,
-  --egress: Array<String> | Null = null,
+  --base_access: BaseAccess | Null = null,
+  --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,
-  env = layered_env({}, extra_env, with, vars({"SHELLCHECK_OPTS": opts})),
+  env = layered_env({}, extra_env, with, vars({ "SHELLCHECK_OPTS": opts })),
   volumes = layered_volumes(with, []),
   base_access = base_access,
   egress = egress

@@ -1,6 +1,6 @@
 // Rust, with Cargo.
 
-import { ToolSetup, git_trust, in_cache, layered_env, layered_volumes, mount, vars } from "./common.lask"
+import { BaseAccess, Egress, ToolSetup, git_trust, in_cache, layered_env, layered_volumes, mount, vars } from "./common.lask"
 
 // Rust, configured by its parameters.
 //
@@ -21,16 +21,16 @@ env(
   --image: Environment = #rust:1.98.1-slim-trixie,
   --rustflags: String | Null = null,
   --cache_dir: String | Null = null,
-  --base_access: String | Map<String> | Null = null,
-  --egress: Array<String> | Null = null,
+  --base_access: BaseAccess | Null = null,
+  --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,
   env = layered_env(
-    merge({"CARGO_TERM_COLOR": "never"}, git_trust()),
+    merge({ "CARGO_TERM_COLOR": "never" }, git_trust()),
     extra_env,
     with,
-    vars({"RUSTFLAGS": rustflags, "CARGO_HOME": in_cache(cache_dir, "cargo")})
+    vars({ "RUSTFLAGS": rustflags, "CARGO_HOME": in_cache(cache_dir, "cargo") })
   ),
   volumes = layered_volumes(with, mount(cache_dir, "/cache")),
   base_access = base_access,

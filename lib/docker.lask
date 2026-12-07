@@ -11,6 +11,6 @@ import { ToolSetup } from "./common.lask"
 // @param socket  Host path of the daemon's socket.
 // @return The variables and mounts, for a tool's --with.
 setup(--socket: String = "/var/run/docker.sock"): ToolSetup = {
-  env: {"DOCKER_HOST": "unix:///var/run/docker.sock"},
+  env: { "DOCKER_HOST": "unix:///var/run/docker.sock" },
   volumes: ["#{socket}:/var/run/docker.sock"]
 }

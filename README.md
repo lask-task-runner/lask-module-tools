@@ -12,7 +12,7 @@ deploy(): String = $ aws s3 sync web/dist s3://my-bucket --delete
 
 The tools themselves are not wrapped: `$ aws s3 sync ...` is already the clearest way to say it. Design and the tools planned next: [doc/design.md](doc/design.md).
 
-Requires a Lask that names an image only by the head of an environment expression and gives run options through `runnable` (`#python:3.12`, `runnable(image, ...)`), in place of the removed `#docker(...)`.
+Requires Lask 0.21.0 or later, for the refinements of its parameters (`where!!`).
 
 Run `lask sync` before the first command: it pulls and pins the image of every tool your program reaches, and builds the ones made from a recipe in this module — marked *recipe* below. A run never pulls (lask spec 10.3). A tool your program does not reach is not pulled.
 
@@ -33,6 +33,7 @@ Every tool follows the same rules:
 - **`--with: Array<ToolSetup>`** carries another tool's variables and mounts, so the Terraform AWS provider can run with the same account as the AWS CLI: `tools.terraform.env(with = [tools.aws.setup(profile = "dev")])`.
 - **`--egress`** lets the container reach only the destinations it lists, as `<host>:<port>`, through the proxy Lask starts beside it: `tools.node.env(egress = tools.node.registry_egress)`. `null`, the default, leaves the network as it is, and `[]` reaches nothing. A JVM is given the proxy through `JAVA_TOOL_OPTIONS`, and `node`, `python`, `go`, `maven` and `gradle` export `registry_egress`, the hosts their default registry is reached at (Lask 0.16.0 or later).
 - **`--base_access`** narrows what the container may do with the project directory, which is otherwise mounted read-write at `/work`: `"ro"`, `"none"`, or a table of paths where the longest wins, `tools.terraform.env(base_access = {".": "ro", ".terraform": "rw"})`. A task under a `within` constraint runs a tool this way, and `lask check` reads the value from the call (Lask 0.15.0 or later).
+- **A value of a closed set or a fixed form is refined** (Lask 0.21.0 or later): `--base_access` takes the modes `"rw"`, `"ro"` and `"none"`, `--egress` entries of the form `<host>:<port>`, and a few tools' parameters their own sets — `go`'s `cgo_enabled`, `psql`'s `sslmode`, the `port` of `psql` and `mysql`, `trivy`'s `severity` and `exit_code`. A value that breaks one is refused when the environment is made, naming the parameter, before anything runs, so `--base_access wr` on the command line fails before the task starts, and `lask check` reports one written out in a program (`W-REFINEMENT-REFUTED`). The refinements are assumed (`where!!`): a value your program has not proven, such as one your own task takes as a `String`, is passed on without a proof. The types are exported, so a task that passes a value on can say so: `--mirrors: Array<tools.Egress>`, `--access: tools.BaseAccess`.
 - **`--extra_env: Map<String>`** sets any variable the tool has no parameter for.
 - **Precedence**, later wins: the tool's defaults, `--extra_env`, each setup in `--with`, the tool's own named parameters.
 

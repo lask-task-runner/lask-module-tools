@@ -1,6 +1,6 @@
 // Checkov, misconfigurations in infrastructure code.
 
-import { ToolSetup, git_trust, layered_env, layered_volumes, vars } from "./common.lask"
+import { BaseAccess, Egress, ToolSetup, git_trust, layered_env, layered_volumes, vars } from "./common.lask"
 
 // Checkov, bridgecrew/checkov:3.3.19 by default: misconfigurations in
 // Terraform, CloudFormation, Kubernetes manifests, Dockerfiles and
@@ -17,12 +17,12 @@ import { ToolSetup, git_trust, layered_env, layered_volumes, vars } from "./comm
 env(
   --image: Environment = #bridgecrew/checkov:3.3.19,
   --api_key!!: String | Null = null,
-  --base_access: String | Map<String> | Null = null,
-  --egress: Array<String> | Null = null,
+  --base_access: BaseAccess | Null = null,
+  --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,
-  env = layered_env(git_trust(), extra_env, with, vars({"BC_API_KEY": api_key})),
+  env = layered_env(git_trust(), extra_env, with, vars({ "BC_API_KEY": api_key })),
   volumes = layered_volumes(with, []),
   base_access = base_access,
   egress = egress

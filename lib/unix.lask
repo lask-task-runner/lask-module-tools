@@ -1,7 +1,7 @@
 // The everyday command-line tools: curl and wget, jq and yq, and the
 // GNU tools around them.
 
-import { ToolSetup, layered_env, layered_volumes } from "./common.lask"
+import { BaseAccess, Egress, ToolSetup, layered_env, layered_volumes } from "./common.lask"
 
 // A shell with the everyday command-line tools, in one image.
 //
@@ -24,8 +24,8 @@ import { ToolSetup, layered_env, layered_volumes } from "./common.lask"
 // @return The environment, for `command { "curl" } on ...` or `$[...]`.
 // @example lask eval unix.env
 env(
-  --base_access: String | Map<String> | Null = null,
-  --egress: Array<String> | Null = null,
+  --base_access: BaseAccess | Null = null,
+  --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = #./images/unix/Dockerfile{

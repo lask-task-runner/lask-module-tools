@@ -1,6 +1,6 @@
 // Deno.
 
-import { ToolSetup, in_cache, layered_env, layered_volumes, mount, vars } from "./common.lask"
+import { BaseAccess, Egress, ToolSetup, in_cache, layered_env, layered_volumes, mount, vars } from "./common.lask"
 
 // Deno, configured by its parameters.
 //
@@ -25,16 +25,16 @@ env(
   --image: Environment = #denoland/deno:alpine-2.9.7,
   --auth_tokens!!: String | Null = null,
   --cache_dir: String | Null = null,
-  --base_access: String | Map<String> | Null = null,
-  --egress: Array<String> | Null = null,
+  --base_access: BaseAccess | Null = null,
+  --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,
   env = layered_env(
-    {"DENO_NO_UPDATE_CHECK": "1", "DENO_NO_PROMPT": "1"},
+    { "DENO_NO_UPDATE_CHECK": "1", "DENO_NO_PROMPT": "1" },
     extra_env,
     with,
-    vars({"DENO_AUTH_TOKENS": auth_tokens, "DENO_DIR": in_cache(cache_dir, "deno")})
+    vars({ "DENO_AUTH_TOKENS": auth_tokens, "DENO_DIR": in_cache(cache_dir, "deno") })
   ),
   volumes = layered_volumes(with, mount(cache_dir, "/cache")),
   base_access = base_access,

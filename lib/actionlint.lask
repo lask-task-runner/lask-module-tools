@@ -1,6 +1,6 @@
 // actionlint, the GitHub Actions workflow linter.
 
-import { ToolSetup, layered_env, layered_volumes } from "./common.lask"
+import { BaseAccess, Egress, ToolSetup, layered_env, layered_volumes } from "./common.lask"
 
 // actionlint, the GitHub Actions workflow linter,
 // rhysd/actionlint:1.7.12 by default.
@@ -14,8 +14,8 @@ import { ToolSetup, layered_env, layered_volumes } from "./common.lask"
 // @example lask eval actionlint.env
 env(
   --image: Environment = #rhysd/actionlint:1.7.12,
-  --base_access: String | Map<String> | Null = null,
-  --egress: Array<String> | Null = null,
+  --base_access: BaseAccess | Null = null,
+  --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,

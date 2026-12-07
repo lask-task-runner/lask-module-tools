@@ -1,6 +1,6 @@
 // k6, Grafana's load testing tool.
 
-import { ToolSetup, layered_env, layered_volumes, vars } from "./common.lask"
+import { BaseAccess, Egress, ToolSetup, layered_env, layered_volumes, vars } from "./common.lask"
 
 // k6, grafana/k6:1.8.1 by default. It sends no usage report
 // (K6_NO_USAGE_REPORT=true). The image runs as the user k6, not root.
@@ -18,12 +18,12 @@ env(
   --image: Environment = #grafana/k6:1.8.1,
   --cloud_token!!: String | Null = null,
   --network: String | Null = null,
-  --base_access: String | Map<String> | Null = null,
-  --egress: Array<String> | Null = null,
+  --base_access: BaseAccess | Null = null,
+  --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,
-  env = layered_env({"K6_NO_USAGE_REPORT": "true"}, extra_env, with, vars({"K6_CLOUD_TOKEN": cloud_token})),
+  env = layered_env({ "K6_NO_USAGE_REPORT": "true" }, extra_env, with, vars({ "K6_CLOUD_TOKEN": cloud_token })),
   volumes = layered_volumes(with, []),
   network = network,
   base_access = base_access,

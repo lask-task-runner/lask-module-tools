@@ -1,6 +1,6 @@
 // golangci-lint, the Go linters runner.
 
-import { ToolSetup, git_trust, in_cache, layered_env, layered_volumes, mount, vars } from "./common.lask"
+import { BaseAccess, Egress, ToolSetup, git_trust, in_cache, layered_env, layered_volumes, mount, vars } from "./common.lask"
 
 // golangci-lint, golangci/golangci-lint:v2.14.0 by default, with the Go
 // it was built with. The mounted project is trusted by Git
@@ -17,8 +17,8 @@ import { ToolSetup, git_trust, in_cache, layered_env, layered_volumes, mount, va
 env(
   --image: Environment = #golangci/golangci-lint:v2.14.0,
   --cache_dir: String | Null = null,
-  --base_access: String | Map<String> | Null = null,
-  --egress: Array<String> | Null = null,
+  --base_access: BaseAccess | Null = null,
+  --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,

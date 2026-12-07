@@ -1,6 +1,6 @@
 // The Azure CLI.
 
-import { ToolSetup, layered_env, layered_volumes, mount, vars } from "./common.lask"
+import { BaseAccess, Egress, ToolSetup, layered_env, layered_volumes, mount, vars } from "./common.lask"
 
 // What the Azure CLI and the Azure SDKs need from an environment: a
 // subscription, a tenant, and a service principal. The variables are
@@ -66,8 +66,8 @@ env(
   --client_id: String | Null = null,
   --client_secret!!: String | Null = null,
   --config_dir: String | Null = null,
-  --base_access: String | Map<String> | Null = null,
-  --egress: Array<String> | Null = null,
+  --base_access: BaseAccess | Null = null,
+  --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = do {
@@ -79,7 +79,7 @@ env(
     config_dir = config_dir
   )
   runnable(image,
-    env = layered_env({"AZURE_CORE_COLLECT_TELEMETRY": "false"}, extra_env, with, own.env),
+    env = layered_env({ "AZURE_CORE_COLLECT_TELEMETRY": "false" }, extra_env, with, own.env),
     volumes = layered_volumes(with, own.volumes),
     base_access = base_access,
     egress = egress

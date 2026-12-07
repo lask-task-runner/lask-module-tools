@@ -1,6 +1,6 @@
 // Ansible.
 
-import { ToolSetup, flag, given, in_cache, layered_env, layered_volumes, mount, vars } from "./common.lask"
+import { BaseAccess, Egress, ToolSetup, flag, given, in_cache, layered_env, layered_volumes, mount, vars } from "./common.lask"
 import * as ssh from "./ssh.lask"
 
 // ansible-core, configured by its parameters.
@@ -37,8 +37,8 @@ env(
   --ssh_dir: String | Null = null,
   --ssh_agent_socket: String | Null = null,
   --cache_dir: String | Null = null,
-  --base_access: String | Map<String> | Null = null,
-  --egress: Array<String> | Null = null,
+  --base_access: BaseAccess | Null = null,
+  --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = do {
@@ -52,10 +52,10 @@ env(
     "ANSIBLE_ROLES_PATH": in_cache(cache_dir, "ansible/roles")
   })
   #./images/ansible/Dockerfile{
-    env: layered_env({"PYTHONUNBUFFERED": "1"}, extra_env, with, merge(identity.env, own)),
+    env: layered_env({ "PYTHONUNBUFFERED": "1" }, extra_env, with, merge(identity.env, own)),
     volumes: layered_volumes(with, concat_array(concat_array(
-      identity.volumes,
-      mount(vault_password_file, "/run/secrets/vault-password:ro")),
+        identity.volumes,
+        mount(vault_password_file, "/run/secrets/vault-password:ro")),
       mount(cache_dir, "/cache")
     )),
     base_access: base_access,

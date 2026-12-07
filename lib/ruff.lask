@@ -1,6 +1,6 @@
 // Ruff, the Python linter and formatter.
 
-import { ToolSetup, in_cache, layered_env, layered_volumes, mount, vars } from "./common.lask"
+import { BaseAccess, Egress, ToolSetup, in_cache, layered_env, layered_volumes, mount, vars } from "./common.lask"
 
 // Ruff, the Python linter and formatter,
 // ghcr.io/astral-sh/ruff:0.16.9-alpine by default.
@@ -16,12 +16,12 @@ import { ToolSetup, in_cache, layered_env, layered_volumes, mount, vars } from "
 env(
   --image: Environment = #ghcr.io/astral-sh/ruff:0.16.9-alpine,
   --cache_dir: String | Null = null,
-  --base_access: String | Map<String> | Null = null,
-  --egress: Array<String> | Null = null,
+  --base_access: BaseAccess | Null = null,
+  --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,
-  env = layered_env({}, extra_env, with, vars({"RUFF_CACHE_DIR": in_cache(cache_dir, "ruff")})),
+  env = layered_env({}, extra_env, with, vars({ "RUFF_CACHE_DIR": in_cache(cache_dir, "ruff") })),
   volumes = layered_volumes(with, mount(cache_dir, "/cache")),
   base_access = base_access,
   egress = egress

@@ -1,6 +1,6 @@
 // The 1Password CLI.
 
-import { ToolSetup, layered_env, layered_volumes, vars } from "./common.lask"
+import { BaseAccess, Egress, ToolSetup, layered_env, layered_volumes, vars } from "./common.lask"
 
 // The 1Password CLI, 1password/op:2.39.0 by default.
 //
@@ -22,8 +22,8 @@ env(
   --service_account_token!!: String | Null = null,
   --connect_host: String | Null = null,
   --connect_token!!: String | Null = null,
-  --base_access: String | Map<String> | Null = null,
-  --egress: Array<String> | Null = null,
+  --base_access: BaseAccess | Null = null,
+  --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,

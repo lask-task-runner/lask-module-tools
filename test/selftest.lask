@@ -55,6 +55,16 @@ internal trusted(): Map<String> = {
   "GIT_CONFIG_VALUE_0": "*"
 }
 
+// Whether making an environment with this value is refused by a
+// refinement of the tool's parameter. The value arrives as a String, so
+// `lask check` neither proves nor refutes it, and the check at run time
+// is what is tested.
+internal refused(make: Function<String, Runnable>, value: String): Bool =
+  try {
+    make(value)
+    false
+  } catch (e) { contains(e.message, "does not satisfy") }
+
 // Every case, in order; fails at the first mismatch.
 //
 // @return One line per case.
@@ -520,6 +530,37 @@ all(): Array<String> = [
       && java.env(egress = [], java_tool_options = "-Xmx2g") != java.env(egress = [])
       && java.env(java_tool_options = "-Xmx2g") == #eclipse-temurin:25.0.4.1_1-jdk-noble{ env: { "JAVA_TOOL_OPTIONS": "-Xmx2g" }, volumes: [] }
       && maven.env(egress = maven.registry_egress) != maven.env()
+  ),
+  // The parameters whose values are a closed set or a form are refined
+  // (`where!!`): a value that breaks one is refused when the environment
+  // is made, before anything runs, and one that keeps it passes through.
+  expect(
+    "--base_access takes only rw, ro and none, alone or in a table",
+    refused(\(v: String) -> aws.env(base_access = v), "wr")
+      && refused(\(v: String) -> aws.env(base_access = { ".": "ro", "dist": v }), "write")
+      && !refused(\(v: String) -> aws.env(base_access = { ".": v }), "none")
+  ),
+  expect(
+    "--egress takes <host>:<port> entries, and refuses a URL, a bare host and * alone",
+    refused(\(v: String) -> node.env(egress = [v]), "https://registry.npmjs.org")
+      && refused(\(v: String) -> node.env(egress = [v]), "registry.npmjs.org")
+      && refused(\(v: String) -> node.env(egress = [v]), "*:443")
+      && !refused(\(v: String) -> node.env(egress = [v]), "*.github.com:443")
+      && !refused(\(v: String) -> node.env(egress = [v]), "10.0.0.1:8080")
+      && !refused(\(v: String) -> node.env(egress = [v]), "[2001:db8::1]:443")
+  ),
+  expect(
+    "a tool's closed values: CGO_ENABLED, PGSSLMODE, a port, Trivy's severities and exit code",
+    refused(\(v: String) -> go.env(cgo_enabled = v), "yes")
+      && !refused(\(v: String) -> go.env(cgo_enabled = v), "0")
+      && refused(\(v: String) -> psql.env(sslmode = v), "required")
+      && !refused(\(v: String) -> psql.env(sslmode = v), "verify-full")
+      && refused(\(v: String) -> psql.env(port = v), "pg")
+      && refused(\(v: String) -> mysql.env(port = v), "0")
+      && !refused(\(v: String) -> mysql.env(port = v), "3306")
+      && refused(\(v: String) -> trivy.env(severity = v), "HIGH CRITICAL")
+      && !refused(\(v: String) -> trivy.env(severity = v), "HIGH,CRITICAL")
+      && refused(\(v: String) -> trivy.env(exit_code = v), "fail")
   )
 ]
 

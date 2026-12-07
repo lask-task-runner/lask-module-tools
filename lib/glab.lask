@@ -1,6 +1,6 @@
 // The GitLab CLI.
 
-import { ToolSetup, git_trust, layered_env, layered_volumes, vars } from "./common.lask"
+import { BaseAccess, Egress, ToolSetup, git_trust, layered_env, layered_volumes, vars } from "./common.lask"
 
 // The GitLab CLI, configured by its parameters.
 //
@@ -20,16 +20,16 @@ import { ToolSetup, git_trust, layered_env, layered_volumes, vars } from "./comm
 env(
   --token!!: String | Null = null,
   --host: String | Null = null,
-  --base_access: String | Map<String> | Null = null,
-  --egress: Array<String> | Null = null,
+  --base_access: BaseAccess | Null = null,
+  --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = #./images/unix/Dockerfile{
   env: layered_env(
-    merge({"GLAB_CHECK_UPDATE": "false", "GLAB_NO_PROMPT": "true"}, git_trust()),
+    merge({ "GLAB_CHECK_UPDATE": "false", "GLAB_NO_PROMPT": "true" }, git_trust()),
     extra_env,
     with,
-    vars({"GITLAB_TOKEN": token, "GITLAB_HOST": host})
+    vars({ "GITLAB_TOKEN": token, "GITLAB_HOST": host })
   ),
   volumes: layered_volumes(with, []),
   base_access: base_access,

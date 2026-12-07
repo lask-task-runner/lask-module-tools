@@ -1,6 +1,6 @@
 // SOPS, encrypted files.
 
-import { ToolSetup, given, layered_env, layered_volumes, mount, vars } from "./common.lask"
+import { BaseAccess, Egress, ToolSetup, given, layered_env, layered_volumes, mount, vars } from "./common.lask"
 
 // SOPS, ghcr.io/getsops/sops:v3.13.3-alpine by default.
 //
@@ -20,8 +20,8 @@ env(
   --image: Environment = #ghcr.io/getsops/sops:v3.13.3-alpine,
   --age_key!!: String | Null = null,
   --age_key_file: String | Null = null,
-  --base_access: String | Map<String> | Null = null,
-  --egress: Array<String> | Null = null,
+  --base_access: BaseAccess | Null = null,
+  --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,
@@ -29,7 +29,7 @@ env(
     {},
     extra_env,
     with,
-    vars({"SOPS_AGE_KEY": age_key, "SOPS_AGE_KEY_FILE": given(age_key_file, "/run/secrets/age-key.txt")})
+    vars({ "SOPS_AGE_KEY": age_key, "SOPS_AGE_KEY_FILE": given(age_key_file, "/run/secrets/age-key.txt") })
   ),
   volumes = layered_volumes(with, mount(age_key_file, "/run/secrets/age-key.txt:ro")),
   base_access = base_access,

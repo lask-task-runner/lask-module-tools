@@ -1,6 +1,9 @@
 // Go.
 
-import { ToolSetup, git_trust, in_cache, layered_env, layered_volumes, mount, vars } from "./common.lask"
+import { BaseAccess, Egress, ToolSetup, git_trust, in_cache, layered_env, layered_volumes, mount, vars } from "./common.lask"
+
+// CGO_ENABLED: "1" lets a package call C through cgo, "0" builds without it.
+type CgoEnabled = String where!! it == "0" || it == "1"
 
 // Go, configured by its parameters.
 //
@@ -34,17 +37,17 @@ env(
   --goproxy: String | Null = null,
   --goprivate: String | Null = null,
   --goflags: String | Null = null,
-  --cgo_enabled: String | Null = null,
+  --cgo_enabled: CgoEnabled | Null = null,
   --goos: String | Null = null,
   --goarch: String | Null = null,
   --cache_dir: String | Null = null,
-  --base_access: String | Map<String> | Null = null,
-  --egress: Array<String> | Null = null,
+  --base_access: BaseAccess | Null = null,
+  --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,
   env = layered_env(
-    merge({"GOTOOLCHAIN": "local"}, git_trust()),
+    merge({ "GOTOOLCHAIN": "local" }, git_trust()),
     extra_env,
     with,
     vars({
@@ -70,7 +73,7 @@ command { "go", "gofmt" } on env() schema schema
 
 // The Go module proxy and checksum database, for --egress: what `go`
 // downloads modules from and verifies them against by default.
-registry_egress: Array<String> = ["proxy.golang.org:443", "sum.golang.org:443"]
+registry_egress: Array<Egress> = ["proxy.golang.org:443", "sum.golang.org:443"]
 
 // The command schema of go (lask spec ch. 5), read from `go help` and the
 // flag definitions of cmd/go in #golang:1.27.2-trixie. A boolean flag

@@ -1,6 +1,6 @@
 // Gradle, on Temurin 25.
 
-import { ToolSetup, java_options, in_cache, layered_env, layered_volumes, mount, vars } from "./common.lask"
+import { BaseAccess, Egress, ToolSetup, java_options, in_cache, layered_env, layered_volumes, mount, vars } from "./common.lask"
 
 // Gradle, on Temurin 25, configured by its parameters.
 //
@@ -23,8 +23,8 @@ env(
   --java_tool_options: String | Null = null,
   --gradle_opts: String | Null = null,
   --cache_dir: String | Null = null,
-  --base_access: String | Map<String> | Null = null,
-  --egress: Array<String> | Null = null,
+  --base_access: BaseAccess | Null = null,
+  --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,
@@ -46,7 +46,7 @@ env(
 command { "gradle" } on env() schema schema
 
 // Maven Central, for --egress: where mavenCentral() resolves.
-registry_egress: Array<String> = ["repo.maven.apache.org:443"]
+registry_egress: Array<Egress> = ["repo.maven.apache.org:443"]
 
 // The command schema of gradle 9.8.0, read from its help and checked against
 // the program: every option it lists is one the program accepts.

@@ -1,6 +1,6 @@
 // Maven, on Temurin 25.
 
-import { ToolSetup, java_options, layered_env, layered_volumes, mount, vars } from "./common.lask"
+import { BaseAccess, Egress, ToolSetup, java_options, layered_env, layered_volumes, mount, vars } from "./common.lask"
 
 // The system property that points Maven's local repository into the
 // cache, after whatever MAVEN_OPTS the caller gave.
@@ -34,13 +34,13 @@ env(
   --java_tool_options: String | Null = null,
   --maven_opts: String | Null = null,
   --cache_dir: String | Null = null,
-  --base_access: String | Map<String> | Null = null,
-  --egress: Array<String> | Null = null,
+  --base_access: BaseAccess | Null = null,
+  --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,
   env = layered_env(
-    {"MAVEN_ARGS": maven_args(egress)},
+    { "MAVEN_ARGS": maven_args(egress) },
     extra_env,
     with,
     vars({
@@ -66,7 +66,7 @@ internal maven_args(egress: Array<String> | Null): String = case (egress) {
 
 // Maven Central, for --egress: what Maven resolves plugins and
 // dependencies from when the project names no other repository.
-registry_egress: Array<String> = ["repo.maven.apache.org:443"]
+registry_egress: Array<Egress> = ["repo.maven.apache.org:443"]
 
 // The command schema of mvn 3.9.16, read from its help and checked against
 // the program: every option it lists is one the program accepts.

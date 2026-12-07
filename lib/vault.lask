@@ -1,6 +1,6 @@
 // The Vault CLI, and what Vault clients read to reach a server.
 
-import { ToolSetup, layered_env, layered_volumes, vars } from "./common.lask"
+import { BaseAccess, Egress, ToolSetup, layered_env, layered_volumes, vars } from "./common.lask"
 
 // What Vault clients read to reach a server: the vault CLI, the
 // Terraform vault provider, most SDKs. Give it to another tool's --with.
@@ -44,8 +44,8 @@ env(
   --token!!: String | Null = null,
   --namespace: String | Null = null,
   --skip_verify: String | Null = null,
-  --base_access: String | Map<String> | Null = null,
-  --egress: Array<String> | Null = null,
+  --base_access: BaseAccess | Null = null,
+  --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = do {

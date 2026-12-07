@@ -1,6 +1,6 @@
 // Bazel, through Bazelisk.
 
-import { ToolSetup, git_trust, given, in_cache, layered_env, layered_volumes, mount, vars } from "./common.lask"
+import { BaseAccess, Egress, ToolSetup, git_trust, given, in_cache, layered_env, layered_volumes, mount, vars } from "./common.lask"
 
 // Bazel, through Bazelisk.
 //
@@ -20,8 +20,8 @@ import { ToolSetup, git_trust, given, in_cache, layered_env, layered_volumes, mo
 // @example lask eval bazel.env --cache_dir /tmp/cache
 env(
   --cache_dir: String | Null = null,
-  --base_access: String | Map<String> | Null = null,
-  --egress: Array<String> | Null = null,
+  --base_access: BaseAccess | Null = null,
+  --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = #./images/bazel/Dockerfile{
@@ -29,7 +29,7 @@ env(
     git_trust(),
     extra_env,
     with,
-    vars({"BAZELISK_HOME": in_cache(cache_dir, "bazelisk"), "XDG_CACHE_HOME": given(cache_dir, "/cache")})
+    vars({ "BAZELISK_HOME": in_cache(cache_dir, "bazelisk"), "XDG_CACHE_HOME": given(cache_dir, "/cache") })
   ),
   volumes: layered_volumes(with, mount(cache_dir, "/cache")),
   base_access: base_access,

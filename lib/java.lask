@@ -1,6 +1,6 @@
 // The Eclipse Temurin JDK.
 
-import { ToolSetup, java_options, layered_env, layered_volumes, vars } from "./common.lask"
+import { BaseAccess, Egress, ToolSetup, java_options, layered_env, layered_volumes, vars } from "./common.lask"
 
 // The Eclipse Temurin JDK, configured by its parameters.
 //
@@ -19,12 +19,12 @@ import { ToolSetup, java_options, layered_env, layered_volumes, vars } from "./c
 env(
   --image: Environment = #eclipse-temurin:25.0.4.1_1-jdk-noble,
   --java_tool_options: String | Null = null,
-  --base_access: String | Map<String> | Null = null,
-  --egress: Array<String> | Null = null,
+  --base_access: BaseAccess | Null = null,
+  --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,
-  env = layered_env({}, extra_env, with, vars({"JAVA_TOOL_OPTIONS": java_options(egress, java_tool_options)})),
+  env = layered_env({}, extra_env, with, vars({ "JAVA_TOOL_OPTIONS": java_options(egress, java_tool_options) })),
   volumes = layered_volumes(with, []),
   base_access = base_access,
   egress = egress

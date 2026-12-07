@@ -1,6 +1,6 @@
 // Gitleaks, secrets in a Git history or a tree.
 
-import { ToolSetup, git_trust, layered_env, layered_volumes } from "./common.lask"
+import { BaseAccess, Egress, ToolSetup, git_trust, layered_env, layered_volumes } from "./common.lask"
 
 // Gitleaks, zricethezav/gitleaks:v8.30.1 by default: secrets in the
 // project's files and Git history. The mounted project is trusted by
@@ -15,8 +15,8 @@ import { ToolSetup, git_trust, layered_env, layered_volumes } from "./common.las
 // @example lask eval gitleaks.env
 env(
   --image: Environment = #zricethezav/gitleaks:v8.30.1,
-  --base_access: String | Map<String> | Null = null,
-  --egress: Array<String> | Null = null,
+  --base_access: BaseAccess | Null = null,
+  --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,

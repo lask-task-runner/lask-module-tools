@@ -1,6 +1,6 @@
 // Semgrep, static analysis by rules.
 
-import { ToolSetup, git_trust, layered_env, layered_volumes, vars } from "./common.lask"
+import { BaseAccess, Egress, ToolSetup, git_trust, layered_env, layered_volumes, vars } from "./common.lask"
 
 // Semgrep, semgrep/semgrep:1.178.0 by default. It sends no metrics and
 // checks for no update (SEMGREP_SEND_METRICS=off,
@@ -19,16 +19,16 @@ import { ToolSetup, git_trust, layered_env, layered_volumes, vars } from "./comm
 env(
   --image: Environment = #semgrep/semgrep:1.178.0,
   --app_token!!: String | Null = null,
-  --base_access: String | Map<String> | Null = null,
-  --egress: Array<String> | Null = null,
+  --base_access: BaseAccess | Null = null,
+  --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,
   env = layered_env(
-    merge({"SEMGREP_SEND_METRICS": "off", "SEMGREP_ENABLE_VERSION_CHECK": "0"}, git_trust()),
+    merge({ "SEMGREP_SEND_METRICS": "off", "SEMGREP_ENABLE_VERSION_CHECK": "0" }, git_trust()),
     extra_env,
     with,
-    vars({"SEMGREP_APP_TOKEN": app_token})
+    vars({ "SEMGREP_APP_TOKEN": app_token })
   ),
   volumes = layered_volumes(with, []),
   base_access = base_access,

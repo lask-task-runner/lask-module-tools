@@ -1,6 +1,6 @@
 // Kustomize, in the image of kubectl.
 
-import { ToolSetup, layered_env, layered_volumes } from "./common.lask"
+import { BaseAccess, Egress, ToolSetup, layered_env, layered_volumes } from "./common.lask"
 
 // Kustomize, in the image of kubectl.
 //
@@ -18,8 +18,8 @@ import { ToolSetup, layered_env, layered_volumes } from "./common.lask"
 // @example lask eval kustomize.env
 env(
   --image: Environment = #alpine/k8s:1.37.0,
-  --base_access: String | Map<String> | Null = null,
-  --egress: Array<String> | Null = null,
+  --base_access: BaseAccess | Null = null,
+  --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,
