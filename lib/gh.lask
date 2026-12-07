@@ -1,6 +1,6 @@
 // The GitHub CLI.
 
-import { ToolSetup, git_trust, layered_env, layered_volumes, vars } from "./common.lask"
+import { BaseAccess, Egress, ToolSetup, git_trust, layered_env, layered_volumes, vars } from "./common.lask"
 
 // The GitHub CLI, configured by its parameters.
 //
@@ -24,8 +24,8 @@ env(
   --token!!: String | Null = null,
   --host: String | Null = null,
   --repo: String | Null = null,
-  --base_access: String | Map<String> | Null = null,
-  --egress: Array<String> | Null = null,
+  --base_access: BaseAccess | Null = null,
+  --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = #./images/unix/Dockerfile{

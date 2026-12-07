@@ -1,6 +1,6 @@
 // grpcurl, a command-line gRPC client.
 
-import { ToolSetup, layered_env, layered_volumes } from "./common.lask"
+import { BaseAccess, Egress, ToolSetup, layered_env, layered_volumes } from "./common.lask"
 
 // grpcurl, fullstorydev/grpcurl:v1.9.3-alpine by default.
 //
@@ -15,8 +15,8 @@ import { ToolSetup, layered_env, layered_volumes } from "./common.lask"
 env(
   --image: Environment = #fullstorydev/grpcurl:v1.9.3-alpine,
   --network: String | Null = null,
-  --base_access: String | Map<String> | Null = null,
-  --egress: Array<String> | Null = null,
+  --base_access: BaseAccess | Null = null,
+  --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,

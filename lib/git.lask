@@ -1,6 +1,6 @@
 // Git.
 
-import { ToolSetup, git_trust, given, layered_env, layered_volumes, vars } from "./common.lask"
+import { BaseAccess, Egress, ToolSetup, git_trust, given, layered_env, layered_volumes, vars } from "./common.lask"
 import * as ssh from "./ssh.lask"
 
 // Git, configured by its parameters.
@@ -32,8 +32,8 @@ env(
   --token_user: String = "x-access-token",
   --ssh_dir: String | Null = null,
   --ssh_agent_socket: String | Null = null,
-  --base_access: String | Map<String> | Null = null,
-  --egress: Array<String> | Null = null,
+  --base_access: BaseAccess | Null = null,
+  --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = do {

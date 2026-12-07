@@ -1,6 +1,6 @@
 // hadolint, the Dockerfile linter.
 
-import { ToolSetup, layered_env, layered_volumes } from "./common.lask"
+import { BaseAccess, Egress, ToolSetup, layered_env, layered_volumes } from "./common.lask"
 
 // hadolint, the Dockerfile linter, hadolint/hadolint:v2.15.1-alpine by
 // default. A .hadolint.yaml in the project configures it.
@@ -14,8 +14,8 @@ import { ToolSetup, layered_env, layered_volumes } from "./common.lask"
 // @example lask eval hadolint.env
 env(
   --image: Environment = #hadolint/hadolint:v2.15.1-alpine,
-  --base_access: String | Map<String> | Null = null,
-  --egress: Array<String> | Null = null,
+  --base_access: BaseAccess | Null = null,
+  --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,

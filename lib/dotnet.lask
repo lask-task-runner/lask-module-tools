@@ -1,6 +1,6 @@
 // .NET.
 
-import { ToolSetup, in_cache, layered_env, layered_volumes, mount, vars } from "./common.lask"
+import { BaseAccess, Egress, ToolSetup, in_cache, layered_env, layered_volumes, mount, vars } from "./common.lask"
 
 // The .NET SDK, configured by its parameters.
 //
@@ -22,8 +22,8 @@ import { ToolSetup, in_cache, layered_env, layered_volumes, mount, vars } from "
 env(
   --image: Environment = #mcr.microsoft.com/dotnet/sdk:10.0.401-alpine3.24,
   --cache_dir: String | Null = null,
-  --base_access: String | Map<String> | Null = null,
-  --egress: Array<String> | Null = null,
+  --base_access: BaseAccess | Null = null,
+  --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,

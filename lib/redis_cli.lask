@@ -1,6 +1,6 @@
 // redis-cli, the Redis client.
 
-import { ToolSetup, layered_env, layered_volumes, vars } from "./common.lask"
+import { BaseAccess, Egress, ToolSetup, layered_env, layered_volumes, vars } from "./common.lask"
 
 // redis-cli.
 //
@@ -22,8 +22,8 @@ env(
   --image: Environment = #redis:8.10.2-alpine,
   --password!!: String | Null = null,
   --network: String | Null = null,
-  --base_access: String | Map<String> | Null = null,
-  --egress: Array<String> | Null = null,
+  --base_access: BaseAccess | Null = null,
+  --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,

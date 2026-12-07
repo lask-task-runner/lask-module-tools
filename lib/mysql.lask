@@ -1,6 +1,6 @@
 // The MySQL client.
 
-import { ToolSetup, layered_env, layered_volumes, vars } from "./common.lask"
+import { BaseAccess, Egress, PortString, ToolSetup, layered_env, layered_volumes, vars } from "./common.lask"
 
 // The MySQL client.
 //
@@ -27,13 +27,13 @@ import { ToolSetup, layered_env, layered_volumes, vars } from "./common.lask"
 env(
   --image: Environment = #mysql:8.4.11,
   --host: String | Null = null,
-  --port: String | Null = null,
+  --port: PortString | Null = null,
   --user: String | Null = null,
   --password!!: String | Null = null,
   --database: String | Null = null,
   --network: String | Null = null,
-  --base_access: String | Map<String> | Null = null,
-  --egress: Array<String> | Null = null,
+  --base_access: BaseAccess | Null = null,
+  --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,

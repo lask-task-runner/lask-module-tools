@@ -14,7 +14,7 @@
 // is re-exported here as a namespace. Anything in lib/ that is not listed below stays
 // out of reach of a consumer.
 
-export { ToolSetup, home } from "./lib/common.lask"
+export { AccessMode, BaseAccess, Egress, PortString, ToolSetup, home } from "./lib/common.lask"
 
 // ---- Setups for --with, which no one tool owns ----------------------
 

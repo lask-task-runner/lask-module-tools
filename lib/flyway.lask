@@ -1,6 +1,6 @@
 // Flyway.
 
-import { ToolSetup, layered_env, layered_volumes, vars } from "./common.lask"
+import { BaseAccess, Egress, ToolSetup, layered_env, layered_volumes, vars } from "./common.lask"
 
 // Flyway.
 //
@@ -28,8 +28,8 @@ env(
   --password!!: String | Null = null,
   --locations: String | Null = null,
   --network: String | Null = null,
-  --base_access: String | Map<String> | Null = null,
-  --egress: Array<String> | Null = null,
+  --base_access: BaseAccess | Null = null,
+  --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,

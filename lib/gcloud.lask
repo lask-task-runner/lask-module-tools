@@ -1,6 +1,6 @@
 // The Google Cloud CLI.
 
-import { ToolSetup, given, layered_env, layered_volumes, mount, vars } from "./common.lask"
+import { BaseAccess, Egress, ToolSetup, given, layered_env, layered_volumes, mount, vars } from "./common.lask"
 
 // What gcloud and the Google Cloud SDKs need from an environment: a
 // project, a region, and credentials. Give it to another tool's --with
@@ -70,8 +70,8 @@ env(
   --credentials_file: String | Null = null,
   --access_token!!: String | Null = null,
   --config_dir: String | Null = null,
-  --base_access: String | Map<String> | Null = null,
-  --egress: Array<String> | Null = null,
+  --base_access: BaseAccess | Null = null,
+  --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = do {

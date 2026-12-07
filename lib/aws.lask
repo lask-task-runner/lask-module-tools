@@ -1,6 +1,6 @@
 // The AWS CLI v2.
 
-import { ToolSetup, layered_env, layered_volumes, mount, vars } from "./common.lask"
+import { BaseAccess, Egress, ToolSetup, layered_env, layered_volumes, mount, vars } from "./common.lask"
 
 // What the AWS CLI and SDKs need from an environment: a profile, a
 // region, an endpoint, credentials, and the directory profiles live in.
@@ -74,8 +74,8 @@ env(
   --secret_access_key!!: String | Null = null,
   --session_token!!: String | Null = null,
   --config_dir: String | Null = null,
-  --base_access: String | Map<String> | Null = null,
-  --egress: Array<String> | Null = null,
+  --base_access: BaseAccess | Null = null,
+  --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = do {

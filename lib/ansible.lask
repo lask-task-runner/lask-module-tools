@@ -1,6 +1,6 @@
 // Ansible.
 
-import { ToolSetup, flag, given, in_cache, layered_env, layered_volumes, mount, vars } from "./common.lask"
+import { BaseAccess, Egress, ToolSetup, flag, given, in_cache, layered_env, layered_volumes, mount, vars } from "./common.lask"
 import * as ssh from "./ssh.lask"
 
 // ansible-core, configured by its parameters.
@@ -37,8 +37,8 @@ env(
   --ssh_dir: String | Null = null,
   --ssh_agent_socket: String | Null = null,
   --cache_dir: String | Null = null,
-  --base_access: String | Map<String> | Null = null,
-  --egress: Array<String> | Null = null,
+  --base_access: BaseAccess | Null = null,
+  --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = do {

@@ -1,6 +1,6 @@
 // TFLint, the Terraform linter.
 
-import { ToolSetup, in_cache, layered_env, layered_volumes, mount, vars } from "./common.lask"
+import { BaseAccess, Egress, ToolSetup, in_cache, layered_env, layered_volumes, mount, vars } from "./common.lask"
 
 // TFLint, ghcr.io/terraform-linters/tflint:v0.64.0 by default. `tflint
 // --init` downloads the plugins .tflint.hcl names, from GitHub.
@@ -18,8 +18,8 @@ env(
   --image: Environment = #ghcr.io/terraform-linters/tflint:v0.64.0,
   --github_token!!: String | Null = null,
   --cache_dir: String | Null = null,
-  --base_access: String | Map<String> | Null = null,
-  --egress: Array<String> | Null = null,
+  --base_access: BaseAccess | Null = null,
+  --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,

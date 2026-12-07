@@ -1,6 +1,12 @@
 // Trivy, vulnerabilities, misconfigurations and secrets.
 
-import { ToolSetup, git_trust, in_cache, layered_env, layered_volumes, mount, vars } from "./common.lask"
+import { BaseAccess, Egress, ToolSetup, git_trust, in_cache, layered_env, layered_volumes, mount, vars } from "./common.lask"
+
+// TRIVY_SEVERITY: the severities to report, joined by commas, "HIGH,CRITICAL".
+type Severities = String where!! regex_test(it, "^(UNKNOWN|LOW|MEDIUM|HIGH|CRITICAL)(,(UNKNOWN|LOW|MEDIUM|HIGH|CRITICAL))*$")
+
+// TRIVY_EXIT_CODE: an exit status, "1".
+type ExitCode = String where!! regex_test(it, "^[0-9]{1,3}$")
 
 // Trivy, aquasec/trivy:0.74.0 by default: vulnerabilities,
 // misconfigurations and secrets in a filesystem, a repository or an
@@ -20,11 +26,11 @@ import { ToolSetup, git_trust, in_cache, layered_env, layered_volumes, mount, va
 // @example lask eval trivy.env --severity HIGH,CRITICAL --exit_code 1
 env(
   --image: Environment = #aquasec/trivy:0.74.0,
-  --severity: String | Null = null,
-  --exit_code: String | Null = null,
+  --severity: Severities | Null = null,
+  --exit_code: ExitCode | Null = null,
   --cache_dir: String | Null = null,
-  --base_access: String | Map<String> | Null = null,
-  --egress: Array<String> | Null = null,
+  --base_access: BaseAccess | Null = null,
+  --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,

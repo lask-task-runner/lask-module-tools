@@ -1,6 +1,9 @@
 // psql, the PostgreSQL client, and what libpq reads to reach a server.
 
-import { ToolSetup, layered_env, layered_volumes, vars } from "./common.lask"
+import { BaseAccess, Egress, PortString, ToolSetup, layered_env, layered_volumes, vars } from "./common.lask"
+
+// How libpq negotiates TLS with the server: PGSSLMODE.
+type SSLMode = String where!! contains_array(["disable", "allow", "prefer", "require", "verify-ca", "verify-full"], it)
 
 // What libpq and the clients built on it read to reach a PostgreSQL
 // server: psql and pg_dump, psycopg, node-postgres, and most others.
@@ -15,11 +18,11 @@ import { ToolSetup, layered_env, layered_volumes, vars } from "./common.lask"
 // @return The variables, for a tool's --with.
 setup(
   --host: String | Null = null,
-  --port: String | Null = null,
+  --port: PortString | Null = null,
   --user: String | Null = null,
   --password!!: String | Null = null,
   --database: String | Null = null,
-  --sslmode: String | Null = null
+  --sslmode: SSLMode | Null = null
 ): ToolSetup = {
   env: vars({
     "PGHOST": host,
@@ -55,14 +58,14 @@ setup(
 env(
   --image: Environment = #postgres:18.6-alpine3.24,
   --host: String | Null = null,
-  --port: String | Null = null,
+  --port: PortString | Null = null,
   --user: String | Null = null,
   --password!!: String | Null = null,
   --database: String | Null = null,
-  --sslmode: String | Null = null,
+  --sslmode: SSLMode | Null = null,
   --network: String | Null = null,
-  --base_access: String | Map<String> | Null = null,
-  --egress: Array<String> | Null = null,
+  --base_access: BaseAccess | Null = null,
+  --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = do {

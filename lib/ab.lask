@@ -1,6 +1,6 @@
 // ApacheBench, from the Apache HTTP Server image.
 
-import { ToolSetup, layered_env, layered_volumes } from "./common.lask"
+import { BaseAccess, Egress, ToolSetup, layered_env, layered_volumes } from "./common.lask"
 
 // ApacheBench, from the Apache HTTP Server image,
 // httpd:2.4.68-alpine3.24 by default.
@@ -16,8 +16,8 @@ import { ToolSetup, layered_env, layered_volumes } from "./common.lask"
 env(
   --image: Environment = #httpd:2.4.68-alpine3.24,
   --network: String | Null = null,
-  --base_access: String | Map<String> | Null = null,
-  --egress: Array<String> | Null = null,
+  --base_access: BaseAccess | Null = null,
+  --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,

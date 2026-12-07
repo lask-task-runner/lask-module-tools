@@ -1,6 +1,6 @@
 // Playwright, with the browsers it drives.
 
-import { ToolSetup, in_cache, layered_env, layered_volumes, mount, vars } from "./common.lask"
+import { BaseAccess, Egress, ToolSetup, in_cache, layered_env, layered_volumes, mount, vars } from "./common.lask"
 
 // Playwright: Node.js with Chromium, Firefox and WebKit and
 // the libraries they need, configured by its parameters.
@@ -39,8 +39,8 @@ env(
   --registry: String | Null = null,
   --npm_token!!: String | Null = null,
   --cache_dir: String | Null = null,
-  --base_access: String | Map<String> | Null = null,
-  --egress: Array<String> | Null = null,
+  --base_access: BaseAccess | Null = null,
+  --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,

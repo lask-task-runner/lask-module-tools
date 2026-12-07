@@ -1,6 +1,6 @@
 // Haskell: GHC, Cabal and Stack.
 
-import { ToolSetup, git_trust, in_cache, layered_env, layered_volumes, mount, vars } from "./common.lask"
+import { BaseAccess, Egress, ToolSetup, git_trust, in_cache, layered_env, layered_volumes, mount, vars } from "./common.lask"
 
 // GHC, with Cabal and Stack, configured by its parameters.
 //
@@ -23,8 +23,8 @@ import { ToolSetup, git_trust, in_cache, layered_env, layered_volumes, mount, va
 env(
   --image: Environment = #haskell:9.12.4-slim-bookworm,
   --cache_dir: String | Null = null,
-  --base_access: String | Map<String> | Null = null,
-  --egress: Array<String> | Null = null,
+  --base_access: BaseAccess | Null = null,
+  --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,
