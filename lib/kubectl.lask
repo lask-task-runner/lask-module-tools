@@ -1,6 +1,6 @@
 // kubectl, the Kubernetes CLI.
 
-import { BaseAccess, Egress, ToolSetup, layered_env, layered_volumes } from "./common.lask"
+import { BaseAccess, DnsLabel, Egress, ToolSetup, layered_env, layered_volumes } from "./common.lask"
 import * as kube from "./kube.lask"
 
 // kubectl, configured by its parameters.
@@ -31,7 +31,7 @@ env(
   --image: Environment = #alpine/k8s:1.37.0,
   --kubeconfig: String | Null = null,
   --context: String | Null = null,
-  --namespace: String | Null = null,
+  --namespace: DnsLabel | Null = null,
   --network: String | Null = null,
   --base_access: BaseAccess | Null = null,
   --egress: Array<Egress> | Null = null,

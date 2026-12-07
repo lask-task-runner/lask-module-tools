@@ -1,5 +1,6 @@
 // Node.js, with npm and npx.
 
+import * as access from "access"
 import { BaseAccess, Egress, ToolSetup, in_cache, layered_env, layered_volumes, mount, vars } from "./common.lask"
 
 // Node.js, configured by its parameters.
@@ -60,7 +61,8 @@ command { "node", "npm", "npx", "corepack" } on env() schema schema
 
 // The npm registry, for --egress: what npm installs packages from when
 // no other registry is configured.
-registry_egress: Array<Egress> = ["registry.npmjs.org:443"]
+// The list is lask-module-access's `npm_registry`, beside its constraint for `within`.
+registry_egress: Array<String> = access.npm_registry
 
 // The command schema of node 24.22.1, read from its help and checked against
 // the program: every option it lists is one the program accepts.
