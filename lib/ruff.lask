@@ -21,7 +21,7 @@ env(
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,
-  env = layered_env({}, extra_env, with, vars({"RUFF_CACHE_DIR": in_cache(cache_dir, "ruff")})),
+  env = layered_env({}, extra_env, with, vars({ "RUFF_CACHE_DIR": in_cache(cache_dir, "ruff") })),
   volumes = layered_volumes(with, mount(cache_dir, "/cache")),
   base_access = base_access,
   egress = egress

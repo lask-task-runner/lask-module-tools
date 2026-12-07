@@ -45,7 +45,7 @@ env(
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,
   env = layered_env(
-    {"PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": "1", "npm_config_update_notifier": "false"},
+    { "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": "1", "npm_config_update_notifier": "false" },
     extra_env,
     with,
     vars({

@@ -26,10 +26,10 @@ env(
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,
   env = layered_env(
-    {"DO_NOT_TRACK": "1"},
+    { "DO_NOT_TRACK": "1" },
     extra_env,
     with,
-    vars({"NPM_TOKEN": npm_token, "BUN_INSTALL_CACHE_DIR": in_cache(cache_dir, "bun")})
+    vars({ "NPM_TOKEN": npm_token, "BUN_INSTALL_CACHE_DIR": in_cache(cache_dir, "bun") })
   ),
   volumes = layered_volumes(with, mount(cache_dir, "/cache")),
   base_access = base_access,

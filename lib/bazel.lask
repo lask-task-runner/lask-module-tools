@@ -29,7 +29,7 @@ env(
     git_trust(),
     extra_env,
     with,
-    vars({"BAZELISK_HOME": in_cache(cache_dir, "bazelisk"), "XDG_CACHE_HOME": given(cache_dir, "/cache")})
+    vars({ "BAZELISK_HOME": in_cache(cache_dir, "bazelisk"), "XDG_CACHE_HOME": given(cache_dir, "/cache") })
   ),
   volumes: layered_volumes(with, mount(cache_dir, "/cache")),
   base_access: base_access,

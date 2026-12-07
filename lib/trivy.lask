@@ -35,10 +35,10 @@ env(
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,
   env = layered_env(
-    merge({"TRIVY_NO_PROGRESS": "true"}, git_trust()),
+    merge({ "TRIVY_NO_PROGRESS": "true" }, git_trust()),
     extra_env,
     with,
-    vars({"TRIVY_SEVERITY": severity, "TRIVY_EXIT_CODE": exit_code, "TRIVY_CACHE_DIR": in_cache(cache_dir, "trivy")})
+    vars({ "TRIVY_SEVERITY": severity, "TRIVY_EXIT_CODE": exit_code, "TRIVY_CACHE_DIR": in_cache(cache_dir, "trivy") })
   ),
   volumes = layered_volumes(with, mount(cache_dir, "/cache")),
   base_access = base_access,

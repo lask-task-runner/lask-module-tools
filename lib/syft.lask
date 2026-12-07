@@ -17,7 +17,7 @@ env(
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = #./images/anchore/Dockerfile{
-  env: layered_env({"SYFT_CHECK_FOR_APP_UPDATE": "false"}, extra_env, with, {}),
+  env: layered_env({ "SYFT_CHECK_FOR_APP_UPDATE": "false" }, extra_env, with, {}),
   volumes: layered_volumes(with, []),
   base_access: base_access,
   egress: egress

@@ -31,10 +31,10 @@ env(
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,
   env = layered_env(
-    {"DENO_NO_UPDATE_CHECK": "1", "DENO_NO_PROMPT": "1"},
+    { "DENO_NO_UPDATE_CHECK": "1", "DENO_NO_PROMPT": "1" },
     extra_env,
     with,
-    vars({"DENO_AUTH_TOKENS": auth_tokens, "DENO_DIR": in_cache(cache_dir, "deno")})
+    vars({ "DENO_AUTH_TOKENS": auth_tokens, "DENO_DIR": in_cache(cache_dir, "deno") })
   ),
   volumes = layered_volumes(with, mount(cache_dir, "/cache")),
   base_access = base_access,

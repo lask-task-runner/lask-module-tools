@@ -27,7 +27,7 @@ env(
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,
-  env = layered_env({}, extra_env, with, vars({"DATABASE_URL": database_url})),
+  env = layered_env({}, extra_env, with, vars({ "DATABASE_URL": database_url })),
   volumes = layered_volumes(with, []),
   network = network,
   base_access = base_access,

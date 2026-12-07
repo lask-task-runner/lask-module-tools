@@ -27,10 +27,10 @@ env(
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,
   env = layered_env(
-    merge({"CARGO_TERM_COLOR": "never"}, git_trust()),
+    merge({ "CARGO_TERM_COLOR": "never" }, git_trust()),
     extra_env,
     with,
-    vars({"RUSTFLAGS": rustflags, "CARGO_HOME": in_cache(cache_dir, "cargo")})
+    vars({ "RUSTFLAGS": rustflags, "CARGO_HOME": in_cache(cache_dir, "cargo") })
   ),
   volumes = layered_volumes(with, mount(cache_dir, "/cache")),
   base_access = base_access,

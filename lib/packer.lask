@@ -33,7 +33,7 @@ env(
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,
   env = layered_env(
-    {"CHECKPOINT_DISABLE": "1"},
+    { "CHECKPOINT_DISABLE": "1" },
     extra_env,
     with,
     merge(prefixed("PKR_VAR_", variables), vars({

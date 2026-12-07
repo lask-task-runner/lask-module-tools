@@ -18,6 +18,6 @@ setup(
   --dir: String | Null = null,
   --agent_socket: String | Null = null
 ): ToolSetup = {
-  env: vars({"SSH_AUTH_SOCK": given(agent_socket, "/run/ssh-agent.sock")}),
+  env: vars({ "SSH_AUTH_SOCK": given(agent_socket, "/run/ssh-agent.sock") }),
   volumes: concat_array(mount(dir, "/root/.ssh:ro"), mount(agent_socket, "/run/ssh-agent.sock"))
 }

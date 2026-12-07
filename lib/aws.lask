@@ -89,7 +89,7 @@ env(
     config_dir = config_dir
   )
   runnable(image,
-    env = layered_env({"AWS_PAGER": ""}, extra_env, with, own.env),
+    env = layered_env({ "AWS_PAGER": "" }, extra_env, with, own.env),
     volumes = layered_volumes(with, own.volumes),
     base_access = base_access,
     egress = egress

@@ -38,7 +38,7 @@ env(
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,
   env = layered_env(
-    merge({"PULUMI_SKIP_UPDATE_CHECK": "true"}, git_trust()),
+    merge({ "PULUMI_SKIP_UPDATE_CHECK": "true" }, git_trust()),
     extra_env,
     with,
     vars({

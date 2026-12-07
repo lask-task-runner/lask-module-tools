@@ -24,7 +24,7 @@ env(
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,
-  env = layered_env({}, extra_env, with, vars({"JAVA_TOOL_OPTIONS": java_options(egress, java_tool_options)})),
+  env = layered_env({}, extra_env, with, vars({ "JAVA_TOOL_OPTIONS": java_options(egress, java_tool_options) })),
   volumes = layered_volumes(with, []),
   base_access = base_access,
   egress = egress

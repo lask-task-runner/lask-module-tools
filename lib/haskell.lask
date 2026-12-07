@@ -32,7 +32,7 @@ env(
     git_trust(),
     extra_env,
     with,
-    vars({"CABAL_DIR": in_cache(cache_dir, "cabal"), "STACK_ROOT": in_cache(cache_dir, "stack")})
+    vars({ "CABAL_DIR": in_cache(cache_dir, "cabal"), "STACK_ROOT": in_cache(cache_dir, "stack") })
   ),
   volumes = layered_volumes(with, mount(cache_dir, "/cache")),
   base_access = base_access,

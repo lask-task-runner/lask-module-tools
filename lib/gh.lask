@@ -30,10 +30,10 @@ env(
   --extra_env: Map<String> = {}
 ): Runnable = #./images/unix/Dockerfile{
   env: layered_env(
-    merge({"GH_PROMPT_DISABLED": "1", "GH_NO_UPDATE_NOTIFIER": "1", "GH_PAGER": ""}, git_trust()),
+    merge({ "GH_PROMPT_DISABLED": "1", "GH_NO_UPDATE_NOTIFIER": "1", "GH_PAGER": "" }, git_trust()),
     extra_env,
     with,
-    vars({"GH_TOKEN": token, "GH_HOST": host, "GH_REPO": repo})
+    vars({ "GH_TOKEN": token, "GH_HOST": host, "GH_REPO": repo })
   ),
   volumes: layered_volumes(with, []),
   base_access: base_access,

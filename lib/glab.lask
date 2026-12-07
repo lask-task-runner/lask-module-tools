@@ -26,10 +26,10 @@ env(
   --extra_env: Map<String> = {}
 ): Runnable = #./images/unix/Dockerfile{
   env: layered_env(
-    merge({"GLAB_CHECK_UPDATE": "false", "GLAB_NO_PROMPT": "true"}, git_trust()),
+    merge({ "GLAB_CHECK_UPDATE": "false", "GLAB_NO_PROMPT": "true" }, git_trust()),
     extra_env,
     with,
-    vars({"GITLAB_TOKEN": token, "GITLAB_HOST": host})
+    vars({ "GITLAB_TOKEN": token, "GITLAB_HOST": host })
   ),
   volumes: layered_volumes(with, []),
   base_access: base_access,

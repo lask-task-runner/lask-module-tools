@@ -22,7 +22,7 @@ env(
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,
-  env = layered_env(git_trust(), extra_env, with, vars({"BC_API_KEY": api_key})),
+  env = layered_env(git_trust(), extra_env, with, vars({ "BC_API_KEY": api_key })),
   volumes = layered_volumes(with, []),
   base_access = base_access,
   egress = egress

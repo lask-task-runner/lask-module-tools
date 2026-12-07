@@ -60,7 +60,10 @@ internal trusted(): Map<String> = {
 // `lask check` neither proves nor refutes it, and the check at run time
 // is what is tested.
 internal refused(make: Function<String, Runnable>, value: String): Bool =
-  try { make(value); false } catch (e) { contains(e.message, "does not satisfy") }
+  try {
+    make(value)
+    false
+  } catch (e) { contains(e.message, "does not satisfy") }
 
 // Every case, in order; fails at the first mismatch.
 //

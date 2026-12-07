@@ -38,7 +38,7 @@ env(
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,
   env = layered_env(
-    {"TF_IN_AUTOMATION": "1", "TF_INPUT": "0"},
+    { "TF_IN_AUTOMATION": "1", "TF_INPUT": "0" },
     extra_env,
     with,
     tf_env(workspace, log, variables, cache_dir)

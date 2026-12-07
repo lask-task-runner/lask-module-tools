@@ -26,7 +26,7 @@ env(
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,
-  env = layered_env(git_trust(), extra_env, with, vars({"BUF_TOKEN": token, "BUF_CACHE_DIR": in_cache(cache_dir, "buf")})),
+  env = layered_env(git_trust(), extra_env, with, vars({ "BUF_TOKEN": token, "BUF_CACHE_DIR": in_cache(cache_dir, "buf") })),
   volumes = layered_volumes(with, mount(cache_dir, "/cache")),
   base_access = base_access,
   egress = egress

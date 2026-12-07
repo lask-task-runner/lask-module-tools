@@ -126,7 +126,7 @@ git_trust(): Map<String> = {
 // Each entry of m under its key with prefix before it: Terraform's
 // TF_VAR_<name>, Packer's PKR_VAR_<name>.
 prefixed(prefix: String, m: Map<String>): Map<String> =
-  from_entries(map(entries(m), \(e: Record<key: String, value: String>) -> {key: "#{prefix}#{e.key}", value: e.value}))
+  from_entries(map(entries(m), \(e: Record<key: String, value: String>) -> { key: "#{prefix}#{e.key}", value: e.value }))
 
 // The variables Terraform and OpenTofu read, from the parameters they
 // share.

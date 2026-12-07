@@ -47,7 +47,7 @@ env(
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,
   env = layered_env(
-    merge({"GOTOOLCHAIN": "local"}, git_trust()),
+    merge({ "GOTOOLCHAIN": "local" }, git_trust()),
     extra_env,
     with,
     vars({

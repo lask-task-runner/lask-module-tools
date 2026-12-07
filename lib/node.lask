@@ -37,7 +37,7 @@ env(
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,
   env = layered_env(
-    {"npm_config_update_notifier": "false"},
+    { "npm_config_update_notifier": "false" },
     extra_env,
     with,
     vars({

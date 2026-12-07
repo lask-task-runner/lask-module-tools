@@ -26,10 +26,10 @@ env(
   --extra_env: Map<String> = {}
 ): Runnable = #./images/anchore/Dockerfile{
   env: layered_env(
-    {"GRYPE_CHECK_FOR_APP_UPDATE": "false"},
+    { "GRYPE_CHECK_FOR_APP_UPDATE": "false" },
     extra_env,
     with,
-    vars({"GRYPE_DB_CACHE_DIR": in_cache(cache_dir, "grype")})
+    vars({ "GRYPE_DB_CACHE_DIR": in_cache(cache_dir, "grype") })
   ),
   volumes: layered_volumes(with, mount(cache_dir, "/cache")),
   base_access: base_access,

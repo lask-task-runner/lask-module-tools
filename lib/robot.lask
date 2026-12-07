@@ -27,7 +27,7 @@ env(
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = #./images/robot/Dockerfile{
-  env: layered_env({"PYTHONUNBUFFERED": "1"}, extra_env, with, vars({"ROBOT_OPTIONS": options})),
+  env: layered_env({ "PYTHONUNBUFFERED": "1" }, extra_env, with, vars({ "ROBOT_OPTIONS": options })),
   volumes: layered_volumes(with, []),
   network: network,
   base_access: base_access,

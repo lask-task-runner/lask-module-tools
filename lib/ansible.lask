@@ -52,10 +52,10 @@ env(
     "ANSIBLE_ROLES_PATH": in_cache(cache_dir, "ansible/roles")
   })
   #./images/ansible/Dockerfile{
-    env: layered_env({"PYTHONUNBUFFERED": "1"}, extra_env, with, merge(identity.env, own)),
+    env: layered_env({ "PYTHONUNBUFFERED": "1" }, extra_env, with, merge(identity.env, own)),
     volumes: layered_volumes(with, concat_array(concat_array(
-      identity.volumes,
-      mount(vault_password_file, "/run/secrets/vault-password:ro")),
+        identity.volumes,
+        mount(vault_password_file, "/run/secrets/vault-password:ro")),
       mount(cache_dir, "/cache")
     )),
     base_access: base_access,

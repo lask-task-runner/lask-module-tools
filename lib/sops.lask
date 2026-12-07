@@ -29,7 +29,7 @@ env(
     {},
     extra_env,
     with,
-    vars({"SOPS_AGE_KEY": age_key, "SOPS_AGE_KEY_FILE": given(age_key_file, "/run/secrets/age-key.txt")})
+    vars({ "SOPS_AGE_KEY": age_key, "SOPS_AGE_KEY_FILE": given(age_key_file, "/run/secrets/age-key.txt") })
   ),
   volumes = layered_volumes(with, mount(age_key_file, "/run/secrets/age-key.txt:ro")),
   base_access = base_access,

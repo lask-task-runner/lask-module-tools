@@ -34,7 +34,7 @@ env(
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,
   env = layered_env(
-    {"REDGATE_DISABLE_TELEMETRY": "true"},
+    { "REDGATE_DISABLE_TELEMETRY": "true" },
     extra_env,
     with,
     vars({

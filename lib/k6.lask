@@ -23,7 +23,7 @@ env(
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,
-  env = layered_env({"K6_NO_USAGE_REPORT": "true"}, extra_env, with, vars({"K6_CLOUD_TOKEN": cloud_token})),
+  env = layered_env({ "K6_NO_USAGE_REPORT": "true" }, extra_env, with, vars({ "K6_CLOUD_TOKEN": cloud_token })),
   volumes = layered_volumes(with, []),
   network = network,
   base_access = base_access,

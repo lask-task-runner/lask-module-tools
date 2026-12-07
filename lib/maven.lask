@@ -40,7 +40,7 @@ env(
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,
   env = layered_env(
-    {"MAVEN_ARGS": maven_args(egress)},
+    { "MAVEN_ARGS": maven_args(egress) },
     extra_env,
     with,
     vars({

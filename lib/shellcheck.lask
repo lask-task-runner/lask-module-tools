@@ -20,7 +20,7 @@ env(
   --with: Array<ToolSetup> = [],
   --extra_env: Map<String> = {}
 ): Runnable = runnable(image,
-  env = layered_env({}, extra_env, with, vars({"SHELLCHECK_OPTS": opts})),
+  env = layered_env({}, extra_env, with, vars({ "SHELLCHECK_OPTS": opts })),
   volumes = layered_volumes(with, []),
   base_access = base_access,
   egress = egress
