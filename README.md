@@ -12,7 +12,7 @@ deploy(): String = $ aws s3 sync web/dist s3://my-bucket --delete
 
 The tools themselves are not wrapped: `$ aws s3 sync ...` is already the clearest way to say it. Design and the tools planned next: [doc/design.md](doc/design.md).
 
-Requires Lask 0.21.0 or later, for the refinements of its parameters (`where!!`).
+Requires Lask 0.21.0 or later, for the refinements of its parameters (`where!!`). It depends on [lask-module-types](https://github.com/lask-task-runner/lask-module-types), whose types its parameters take, and [lask-module-access](https://github.com/lask-task-runner/lask-module-access), whose destination lists its `registry_egress` are; `lask sync` fetches both.
 
 Run `lask sync` before the first command: it pulls and pins the image of every tool your program reaches, and builds the ones made from a recipe in this module — marked *recipe* below. A run never pulls (lask spec 10.3). A tool your program does not reach is not pulled.
 
@@ -31,9 +31,9 @@ Every tool follows the same rules:
 - **Secrets are `!!` parameters**, so they are masked in the command log, including in the environment it records — whatever the caller passed. They default to `null` like the rest, and a `null` secret registers nothing for masking.
 - **A host path is mounted, never expanded.** Lask starts `docker` without a shell, so `~` would reach the daemon as a directory named `~`. Use `tools.home(".aws")`.
 - **`--with: Array<ToolSetup>`** carries another tool's variables and mounts, so the Terraform AWS provider can run with the same account as the AWS CLI: `tools.terraform.env(with = [tools.aws.setup(profile = "dev")])`.
-- **`--egress`** lets the container reach only the destinations it lists, as `<host>:<port>`, through the proxy Lask starts beside it: `tools.node.env(egress = tools.node.registry_egress)`. `null`, the default, leaves the network as it is, and `[]` reaches nothing. A JVM is given the proxy through `JAVA_TOOL_OPTIONS`, and `node`, `python`, `go`, `maven` and `gradle` export `registry_egress`, the hosts their default registry is reached at (Lask 0.16.0 or later).
+- **`--egress`** lets the container reach only the destinations it lists, as `<host>:<port>`, through the proxy Lask starts beside it: `tools.node.env(egress = tools.node.registry_egress)`. `null`, the default, leaves the network as it is, and `[]` reaches nothing. A JVM is given the proxy through `JAVA_TOOL_OPTIONS`, and `node`, `python`, `go`, `maven` and `gradle` export `registry_egress`, the hosts their default registry is reached at: the lists of [lask-module-access](https://github.com/lask-task-runner/lask-module-access), whose constraints say the same in `within`, `within access.Sandboxed & access.NpmRegistry` (Lask 0.16.0 or later).
 - **`--base_access`** narrows what the container may do with the project directory, which is otherwise mounted read-write at `/work`: `"ro"`, `"none"`, or a table of paths where the longest wins, `tools.terraform.env(base_access = {".": "ro", ".terraform": "rw"})`. A task under a `within` constraint runs a tool this way, and `lask check` reads the value from the call (Lask 0.15.0 or later).
-- **A value of a closed set or a fixed form is refined** (Lask 0.21.0 or later): `--base_access` takes the modes `"rw"`, `"ro"` and `"none"`, `--egress` entries of the form `<host>:<port>`, and a few tools' parameters their own sets — `go`'s `cgo_enabled`, `psql`'s `sslmode`, the `port` of `psql` and `mysql`, `trivy`'s `severity` and `exit_code`. A value that breaks one is refused when the environment is made, naming the parameter, before anything runs, so `--base_access wr` on the command line fails before the task starts, and `lask check` reports one written out in a program (`W-REFINEMENT-REFUTED`). The refinements are assumed (`where!!`): a value your program has not proven, such as one your own task takes as a `String`, is passed on without a proof. The types are exported, so a task that passes a value on can say so: `--mirrors: Array<tools.Egress>`, `--access: tools.BaseAccess`.
+- **A value of a closed set or a fixed form is refined** (Lask 0.21.0 or later): `--base_access` takes the modes `"rw"`, `"ro"` and `"none"`, `--egress` entries of the form `<host>:<port>`, a region its cloud's names (`aws`, `gcloud`), `go`'s `goos`, `goarch` and `cgo_enabled` Go's own, a Kubernetes namespace a DNS label (`kubectl`, `helm`, `kube.setup`), and a few tools' parameters their own sets — `psql`'s `sslmode`, the `port` of `psql` and `mysql`, `trivy`'s `severity` and `exit_code`. A refined parameter takes only its values: `""` too is refused where the type does not take it. A value that breaks one is refused when the environment is made, naming the parameter, before anything runs, so `--base_access wr` on the command line fails before the task starts, and `lask check` reports one written out in a program (`W-REFINEMENT-REFUTED`). The refinements are the assumed types of [lask-module-types](https://github.com/lask-task-runner/lask-module-types) (`where!!`): a value your program has not proven, such as one your own task takes as a `String`, is passed on without a proof. A pattern refuses a value with a newline, which Lask would otherwise match line by line. `tools.Egress`, `tools.BaseAccess`, `tools.AccessMode` and `tools.PortString` are exported, so a task that passes a value on can say so: `--mirrors: Array<tools.Egress>`; for a proved one, take lask-module-types itself.
 - **`--extra_env: Map<String>`** sets any variable the tool has no parameter for.
 - **Precedence**, later wins: the tool's defaults, `--extra_env`, each setup in `--with`, the tool's own named parameters.
 
@@ -149,6 +149,12 @@ A schema describes one release. A project that runs another, with `--image`, dec
 | `syft` | *recipe*: the image of `grype` | `syft` |
 | `semgrep` | `semgrep/semgrep:1.178.0` | `semgrep` |
 
+### Signing
+
+| Namespace | Image, default | Command words |
+|---|---|---|
+| `cosign` | *recipe*: cosign 3.1.6 on Alpine 3.24 | `cosign` |
+
 ### Secret managers
 
 | Namespace | Image, default | Command words |
@@ -214,6 +220,7 @@ Every function also takes `--with` and `--extra_env`; a function on a registry i
 - **Build.** `buf` — `token!!`, `cache_dir`. `bazel` — `cache_dir`, which keeps both the Bazel releases Bazelisk downloads and Bazel's output root, so a build is incremental across runs.
 - **Linters.** `shellcheck` — `opts`; `tflint` — `github_token!!`, `cache_dir`; `golangci_lint`, `ruff` — `cache_dir`.
 - **Security scanners.** `trivy` — `severity`, `exit_code`, `cache_dir`; `grype` — `cache_dir`; `checkov` — `api_key!!`; `semgrep` — `app_token!!`. Without a cache, trivy and grype download their database on every run. A container image is reached through `registry.setup` or `docker.setup`.
+- **Signing.** `cosign` — `password!!` (`COSIGN_PASSWORD`); it never asks (`COSIGN_YES=true`). A key pair signs with no network when the signature stays out of the transparency log: `cosign sign-blob --key cosign.key --use-signing-config=false --tlog-upload=false --bundle <file>.bundle <file>`, verified by `cosign verify-blob --key cosign.pub --insecure-ignore-tlog=true --bundle <file>.bundle <file>`. [lask-module-release](https://github.com/lask-task-runner/lask-module-release) signs a release this way.
 - **Secret managers.** `vault` takes the parameters of `vault.setup`. `sops` — `age_key!!`, `age_key_file`, and a cloud KMS through `--with`. `op` — `service_account_token!!`, `connect_host`, `connect_token!!`. A value read out of one of them is not masked by Lask: bind it to a `!!` parameter where it is used.
 - **Testing.** Each takes `network`. `k6` — `cloud_token!!`; `robot` — `options` (`ROBOT_OPTIONS`).
 

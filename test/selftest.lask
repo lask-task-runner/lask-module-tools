@@ -22,7 +22,7 @@ import {
   mysql, redis_cli, migrate, flyway, gh, glab, buf, protoc,
   bazel, shellcheck, hadolint, tflint, golangci_lint, ruff, actionlint, trivy,
   gitleaks, checkov, grype, syft, semgrep, vault, sops, op,
-  unix, playwright, k6, grpcurl, newman, robot, ab
+  unix, playwright, k6, grpcurl, newman, robot, ab, cosign
 } from "../main.lask"
 
 // The command words python, node and unix export arrive by name, with
@@ -32,7 +32,7 @@ import command {
   "kustomize", "buf", "protoc", "bazel",
   "shellcheck", "hadolint", "tflint", "golangci-lint", "ruff", "actionlint",
   "trivy", "gitleaks", "checkov", "grype", "syft", "semgrep",
-  "curl", "jq", "rsync", "k6", "grpcurl", "newman", "robot", "ab"
+  "curl", "jq", "rsync", "k6", "grpcurl", "newman", "robot", "ab", "cosign"
 } from "../main.lask"
 
 // The declarations must be accepted, not only the calls: a command's
@@ -83,9 +83,9 @@ all(): Array<String> = [
   ),
   expect(
     "an empty string is a value, and sets its variable",
-    aws.env(region = "")
+    aws.env(profile = "")
       == #amazon/aws-cli:2.36.41{
-        env: { "AWS_PAGER": "", "AWS_REGION": "", "AWS_DEFAULT_REGION": "" },
+        env: { "AWS_PAGER": "", "AWS_PROFILE": "" },
         volumes: []
       }
   ),
@@ -331,13 +331,13 @@ all(): Array<String> = [
   // ---- The setups.
   expect(
     "gcloud.setup: both names of each variable, and the credentials file mounted where both point",
-    gcloud.setup(project = "p", region = "r", credentials_file = "/h/key.json", access_token = "tok", config_dir = "/h/gcloud")
+    gcloud.setup(project = "p", region = "asia-northeast1", credentials_file = "/h/key.json", access_token = "tok", config_dir = "/h/gcloud")
       == setup(
         {
           "CLOUDSDK_CORE_PROJECT": "p",
           "GOOGLE_CLOUD_PROJECT": "p",
-          "CLOUDSDK_COMPUTE_REGION": "r",
-          "GOOGLE_REGION": "r",
+          "CLOUDSDK_COMPUTE_REGION": "asia-northeast1",
+          "GOOGLE_REGION": "asia-northeast1",
           "GOOGLE_APPLICATION_CREDENTIALS": "/run/gcloud/credentials.json",
           "CLOUDSDK_AUTH_CREDENTIAL_FILE_OVERRIDE": "/run/gcloud/credentials.json",
           "CLOUDSDK_AUTH_ACCESS_TOKEN": "tok",
@@ -561,6 +561,42 @@ all(): Array<String> = [
       && refused(\(v: String) -> trivy.env(severity = v), "HIGH CRITICAL")
       && !refused(\(v: String) -> trivy.env(severity = v), "HIGH,CRITICAL")
       && refused(\(v: String) -> trivy.env(exit_code = v), "fail")
+  ),
+  expect(
+    "a region, a target of Go and a namespace take only their names",
+    refused(\(v: String) -> aws.env(region = v), "tokyo")
+      && refused(\(v: String) -> aws.env(region = v), "ap-northeast1")
+      && !refused(\(v: String) -> aws.env(region = v), "ap-northeast-1")
+      && refused(\(v: String) -> gcloud.env(region = v), "asia-northeast-1")
+      && !refused(\(v: String) -> gcloud.env(region = v), "asia-northeast1")
+      && refused(\(v: String) -> go.env(goos = v), "macos")
+      && !refused(\(v: String) -> go.env(goos = v), "darwin")
+      && refused(\(v: String) -> go.env(goarch = v), "x86_64")
+      && !refused(\(v: String) -> go.env(goarch = v), "amd64")
+      && refused(\(v: String) -> kubectl.env(namespace = v), "Web_App")
+      && !refused(\(v: String) -> helm.env(namespace = v), "web-app")
+  ),
+  // A value with a newline is refused, though one of its lines would
+  // match: Lask matches a pattern line by line.
+  expect(
+    "an egress entry or a port with a newline is refused",
+    refused(\(v: String) -> node.env(egress = [v]), "evil.example\nregistry.npmjs.org:443")
+      && refused(\(v: String) -> psql.env(port = v), "5432\n")
+  ),
+  // The registries of the languages are those of lask-module-access.
+  expect(
+    "each registry_egress is the list lask-module-access gives its registry",
+    node.registry_egress == ["registry.npmjs.org:443"]
+      && python.registry_egress == ["pypi.org:443", "files.pythonhosted.org:443"]
+      && go.registry_egress == ["proxy.golang.org:443", "sum.golang.org:443"]
+      && maven.registry_egress == ["repo.maven.apache.org:443"]
+      && gradle.registry_egress == ["repo.maven.apache.org:443"]
+  ),
+  expect(
+    "cosign never asks, and takes its password masked",
+    cosign.env(password = null) == cosign.env()
+      && cosign.env(password = "pw") != cosign.env()
+      && cosign.env(base_access = "ro", egress = []) != cosign.env()
   )
 ]
 
@@ -642,10 +678,11 @@ smoke(): Array<String> = do {
   r58 = $* robot --version; true
   r59 = $* ab -V | head -n 1
   r60 = $* rsync --version | head -n 1
+  r61 = $* cosign version 2>&1 | grep GitVersion
   map(
     [r01, r02, r03, r04, r05, r06, r07, r08, r09, r10, r11, r12, r13, r14, r15, r16, r17, r18, r19, r20,
       r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31, r32, r33, r34, r35, r36, r37, r38, r39, r40,
-      r41, r42, r43, r44, r45, r46, r47, r48, r49, r50, r51, r52, r53, r54, r55, r56, r57, r58, r59, r60],
+      r41, r42, r43, r44, r45, r46, r47, r48, r49, r50, r51, r52, r53, r54, r55, r56, r57, r58, r59, r60, r61],
     version_of
   )
 }

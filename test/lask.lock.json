@@ -166,6 +166,11 @@
             "kind": "registry",
             "ref": "ghcr.io/getsops/sops:v3.13.3-alpine"
         },
+        "#ghcr.io/lask-task-runner/lask-egress-proxy@sha256:97f1181305de62395aafe7ea5f450a0d10f2e6d1176577b00f6bbe0dc8791c4d": {
+            "digest": "sha256:97f1181305de62395aafe7ea5f450a0d10f2e6d1176577b00f6bbe0dc8791c4d",
+            "kind": "registry",
+            "ref": "ghcr.io/lask-task-runner/lask-egress-proxy@sha256:97f1181305de62395aafe7ea5f450a0d10f2e6d1176577b00f6bbe0dc8791c4d"
+        },
         "#ghcr.io/opentofu/opentofu:1.12.6": {
             "digest": "sha256:22cb52f6c5bf5c72a48a8f56d993d8df3e9462b1cdfb5db7e77143c87e8d159f",
             "kind": "registry",
@@ -423,5 +428,18 @@
         }
     },
     "lock_version": 1,
-    "modules": {}
+    "modules": {
+        "access": {
+            "git": "https://github.com/lask-task-runner/lask-module-access",
+            "hash": "sha256-ad72e95f5dd4c6a71e8ec1a3e4efdf5d28a6e2963b24f48cc025a3a86c719375",
+            "requested": "v0.1.0",
+            "rev": "755fcb20761ffbb34368e46e6e2a60d43541d657"
+        },
+        "types": {
+            "git": "https://github.com/lask-task-runner/lask-module-types",
+            "hash": "sha256-e9f80156439182ac3388d8ea088500d35adbe438bc69f39eb5bf203e10bcf810",
+            "requested": "v0.1.0",
+            "rev": "f621b87d8d719b7eb45af4941a8236ddb162010e"
+        }
+    }
 }

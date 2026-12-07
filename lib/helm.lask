@@ -1,6 +1,6 @@
 // Helm, in the image of kubectl.
 
-import { BaseAccess, Egress, ToolSetup, in_cache, layered_env, layered_volumes, mount, vars } from "./common.lask"
+import { BaseAccess, DnsLabel, Egress, ToolSetup, in_cache, layered_env, layered_volumes, mount, vars } from "./common.lask"
 import * as kube from "./kube.lask"
 
 // Helm, in the image of kubectl, configured by its parameters.
@@ -24,7 +24,7 @@ env(
   --image: Environment = #alpine/k8s:1.37.0,
   --kubeconfig: String | Null = null,
   --context: String | Null = null,
-  --namespace: String | Null = null,
+  --namespace: DnsLabel | Null = null,
   --network: String | Null = null,
   --cache_dir: String | Null = null,
   --base_access: BaseAccess | Null = null,

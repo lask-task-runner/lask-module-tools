@@ -1,0 +1,44 @@
+// Sigstore's cosign: signing and verifying blobs and images.
+
+import { BaseAccess, Egress, ToolSetup, layered_env, layered_volumes, vars } from "./common.lask"
+
+// cosign, configured by its parameters.
+//
+// The image is built from a recipe in this module: cosign 3.1.6 copied
+// onto Alpine, since its own image has no shell. A recipe takes no
+// --image; `lask sync` builds it (lask spec 10.3).
+//
+// cosign never asks before it acts (COSIGN_YES=true). A key pair made
+// by `cosign generate-key-pair` signs with no network at all when the
+// signature is kept out of Sigstore's transparency log:
+//
+//   cosign sign-blob --key cosign.key --use-signing-config=false --tlog-upload=false --bundle <file>.bundle <file>
+//   cosign verify-blob --key cosign.pub --insecure-ignore-tlog=true --bundle <file>.bundle <file>
+//
+// Signing an image in a registry takes the registry's credentials
+// through `with = [registry.setup(...)]`.
+//
+// @param password     COSIGN_PASSWORD, which decrypts the private key and encrypts a new one; masked in the command log.
+// @param base_access  What the container may do with the project directory: "rw" (the default), "ro", "none", or a table of paths such as {".": "ro", "dist": "rw"} (lask spec 10.2).
+// @param egress       The only destinations, as <host>:<port>, the container may reach, through Lask's proxy (lask spec 10.12); null leaves the network as it is.
+// @param with         Setups of other tools this environment should also carry.
+// @param extra_env    Any other variable; below --with and the named parameters.
+// @return The environment, for `command { "cosign" } on ...` or `$[...]`.
+// @example lask eval cosign.env --base_access ro --egress []
+env(
+  --password!!: String | Null = null,
+  --base_access: BaseAccess | Null = null,
+  --egress: Array<Egress> | Null = null,
+  --with: Array<ToolSetup> = [],
+  --extra_env: Map<String> = {}
+): Runnable = #./images/cosign/Dockerfile{
+  env: layered_env({ "COSIGN_YES": "true" }, extra_env, with, vars({ "COSIGN_PASSWORD": password })),
+  volumes: layered_volumes(with, []),
+  base_access: base_access,
+  egress: egress
+}
+
+// cosign verifies with a public key and no credential, so its command
+// word is exported, declared on the default environment. Signing needs
+// the password: declare the word on `env(password = ...)` for it.
+command { "cosign" } on env()

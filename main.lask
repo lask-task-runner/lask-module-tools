@@ -135,6 +135,11 @@ export command { "grype" } from "./lib/grype.lask"
 export command { "syft" } from "./lib/syft.lask"
 export command { "semgrep" } from "./lib/semgrep.lask"
 
+// ---- Signing: a key pair in the project, or Sigstore ----------------
+
+export * as cosign from "./lib/cosign.lask"
+export command { "cosign" } from "./lib/cosign.lask"
+
 // ---- Secret managers: each needs a credential -----------------------
 
 export * as vault from "./lib/vault.lask"

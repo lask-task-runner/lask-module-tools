@@ -1,6 +1,6 @@
 // The AWS CLI v2.
 
-import { BaseAccess, Egress, ToolSetup, layered_env, layered_volumes, mount, vars } from "./common.lask"
+import { AwsRegion, BaseAccess, Egress, ToolSetup, layered_env, layered_volumes, mount, vars } from "./common.lask"
 
 // What the AWS CLI and SDKs need from an environment: a profile, a
 // region, an endpoint, credentials, and the directory profiles live in.
@@ -17,7 +17,7 @@ import { BaseAccess, Egress, ToolSetup, layered_env, layered_volumes, mount, var
 // @return The variables and mounts, for a tool's --with.
 setup(
   --profile: String | Null = null,
-  --region: String | Null = null,
+  --region: AwsRegion | Null = null,
   --endpoint_url: String | Null = null,
   --access_key_id: String | Null = null,
   --secret_access_key!!: String | Null = null,
@@ -68,7 +68,7 @@ setup(
 env(
   --image: Environment = #amazon/aws-cli:2.36.41,
   --profile: String | Null = null,
-  --region: String | Null = null,
+  --region: AwsRegion | Null = null,
   --endpoint_url: String | Null = null,
   --access_key_id: String | Null = null,
   --secret_access_key!!: String | Null = null,

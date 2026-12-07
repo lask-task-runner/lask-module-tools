@@ -1,6 +1,6 @@
 // The Google Cloud CLI.
 
-import { BaseAccess, Egress, ToolSetup, given, layered_env, layered_volumes, mount, vars } from "./common.lask"
+import { BaseAccess, Egress, GcpRegion, ToolSetup, given, layered_env, layered_volumes, mount, vars } from "./common.lask"
 
 // What gcloud and the Google Cloud SDKs need from an environment: a
 // project, a region, and credentials. Give it to another tool's --with
@@ -15,7 +15,7 @@ import { BaseAccess, Egress, ToolSetup, given, layered_env, layered_volumes, mou
 // @return The variables and mounts, for a tool's --with.
 setup(
   --project: String | Null = null,
-  --region: String | Null = null,
+  --region: GcpRegion | Null = null,
   --credentials_file: String | Null = null,
   --access_token!!: String | Null = null,
   --config_dir: String | Null = null
@@ -66,7 +66,7 @@ setup(
 env(
   --image: Environment = #gcr.io/google.com/cloudsdktool/google-cloud-cli:586.0.0-slim,
   --project: String | Null = null,
-  --region: String | Null = null,
+  --region: GcpRegion | Null = null,
   --credentials_file: String | Null = null,
   --access_token!!: String | Null = null,
   --config_dir: String | Null = null,

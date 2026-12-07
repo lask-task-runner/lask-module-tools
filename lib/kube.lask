@@ -1,6 +1,6 @@
 // What a Kubernetes client needs from an environment, for kubectl, helm and kustomize.
 
-import { ToolSetup, given, mount, vars } from "./common.lask"
+import { DnsLabel, ToolSetup, given, mount, vars } from "./common.lask"
 
 // What a Kubernetes client needs from an environment: a kubeconfig, and
 // the context and namespace to use from it. Give it to another tool's
@@ -21,7 +21,7 @@ import { ToolSetup, given, mount, vars } from "./common.lask"
 setup(
   --kubeconfig: String | Null = null,
   --context: String | Null = null,
-  --namespace: String | Null = null
+  --namespace: DnsLabel | Null = null
 ): ToolSetup = {
   env: vars({
     "KUBECONFIG": given(kubeconfig, "/run/kube/config"),
