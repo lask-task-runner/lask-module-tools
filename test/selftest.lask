@@ -22,7 +22,8 @@ import {
   mysql, redis_cli, migrate, flyway, gh, glab, buf, protoc,
   bazel, shellcheck, hadolint, tflint, golangci_lint, ruff, actionlint, trivy,
   gitleaks, checkov, grype, syft, semgrep, vault, sops, op,
-  unix, playwright, k6, grpcurl, newman, robot, ab, cosign
+  unix, playwright, k6, grpcurl, newman, robot, ab, cosign,
+  cdk
 } from "../main.lask"
 
 // The command words python, node and unix export arrive by name, with
@@ -498,6 +499,15 @@ all(): Array<String> = [
       && bazel.env(cache_dir = "/h/cache") != bazel.env() && grype.env(cache_dir = "/h/cache") != grype.env()
       && robot.env(options = "--outputdir results") != robot.env() && protoc.env() == protoc.env() && syft.env() == syft.env()
   ),
+  expect(
+    "cdk takes the AWS CLI's account, and a cache for npm and its own home",
+    cdk.env(profile = null, region = null, secret_access_key = null, cache_dir = null) == cdk.env()
+      && cdk.env(profile = "dev") != cdk.env()
+      && cdk.env(profile = "dev", region = "ap-northeast-1", config_dir = "/h/.aws")
+        == cdk.env(with = [aws.setup(profile = "dev", region = "ap-northeast-1", config_dir = "/h/.aws")])
+      && cdk.env(cache_dir = "/h/cache") != cdk.env()
+      && refused(\(v: String) -> cdk.env(region = v), "tokyo")
+  ),
   // The recipe is named relative to lib/, and no module outside that
   // tree may name it (lask spec 10.2), so unix is compared with itself;
   // smoke checks what reaches the container.
@@ -679,10 +689,12 @@ smoke(): Array<String> = do {
   r59 = $* ab -V | head -n 1
   r60 = $* rsync --version | head -n 1
   r61 = $* cosign version 2>&1 | grep GitVersion
+  r62 = $*[cdk.env()] cdk --version
+  r63 = $*[cdk.env()] docker --version
   map(
     [r01, r02, r03, r04, r05, r06, r07, r08, r09, r10, r11, r12, r13, r14, r15, r16, r17, r18, r19, r20,
       r21, r22, r23, r24, r25, r26, r27, r28, r29, r30, r31, r32, r33, r34, r35, r36, r37, r38, r39, r40,
-      r41, r42, r43, r44, r45, r46, r47, r48, r49, r50, r51, r52, r53, r54, r55, r56, r57, r58, r59, r60, r61],
+      r41, r42, r43, r44, r45, r46, r47, r48, r49, r50, r51, r52, r53, r54, r55, r56, r57, r58, r59, r60, r61, r62, r63],
     version_of
   )
 }

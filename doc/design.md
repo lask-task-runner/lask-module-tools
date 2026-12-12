@@ -154,7 +154,7 @@ Every function below is implemented. The README lists each one's default image a
 | Cloud CLIs | `aws`, `gcloud`, `az` | `aws.setup`, `gcloud.setup`, `az.setup` |
 | Languages | `python`, `node`, `go`, `java`, `maven`, `gradle`, `rust`, `cc`, `ruby`, `dotnet`, `deno`, `bun`, `haskell` | |
 | Container orchestration | `kubectl`, `helm`, `kustomize` | `kube.setup` |
-| IaC | `terraform`, `tofu`, `ansible`, `packer`, `pulumi` | |
+| IaC | `terraform`, `tofu`, `ansible`, `packer`, `pulumi`, `cdk` | |
 | Database clients | `psql`, `mysql`, `redis_cli`, `migrate`, `flyway` | `psql.setup` |
 | Git and code hosts | `git`, `gh`, `glab` | `git.setup`, `ssh.setup` |
 | Build | `buf`, `protoc`, `bazel` | |
@@ -326,6 +326,7 @@ The README gives each function's parameters. What is not visible from them:
 - **The cloud setups** set each variable under every name the tools read: `CLOUDSDK_*` for gcloud and `GOOGLE_*` for the SDKs and Terraform; `ARM_*` for Terraform and `AZURE_*` for the SDKs. `az` does not log in from them by itself: the command runs `az login --service-principal` first.
 - **The database clients** read what they can from the environment. `mysql` reads no user and no database, and `redis-cli` no host: those are set as variables for the command line (`MYSQL_USER`, `MYSQL_DATABASE`) or given there. `migrate` takes its database only on the command line, so `database_url` is `DATABASE_URL` for `-database "$DATABASE_URL"`.
 - **`pulumi`** runs `pulumi/pulumi-nodejs` unless `--image` names another runtime's image, `#pulumi/pulumi-python:3.280.0` and the like: each holds one runtime, where `pulumi/pulumi` holds all of them at several times the size.
+- **`cdk`** is a recipe, since AWS publishes no image of the CDK CLI: aws-cdk on the Node.js image `node` runs, with the Docker CLI. The CLI runs the app itself (`cdk.json`'s `app`), so the image is the app's runtime too; Node.js covers TypeScript and JavaScript, the languages most apps are written in, and an app in another language needs a runtime this image does not carry. The account is given by the parameters of `aws.setup` rather than through `--with`, since the CDK deploys to AWS alone. A container image asset is built by the Docker CLI against the daemon `docker.setup` hands it (10.7), which no default gives. Telemetry and the version check are off (`CDK_DISABLE_CLI_TELEMETRY`, `CDK_DISABLE_VERSION_CHECK`).
 - **`bazel`** is Bazelisk, which runs the release `.bazelversion` names. Bazel's output root follows `XDG_CACHE_HOME`, so `--cache_dir` keeps it, and a build is incremental across runs.
 - **`robot`** holds Robot Framework and RequestsLibrary; another library is installed in the same command. A browser library is better served by `playwright`.
 - **`docker.setup`** hands a container the host's daemon, and so root on the host. No tool takes it by default; the caller asks for it (10.7).

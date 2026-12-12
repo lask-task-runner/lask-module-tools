@@ -81,6 +81,7 @@ export * as tofu from "./lib/tofu.lask"
 export * as ansible from "./lib/ansible.lask"
 export * as packer from "./lib/packer.lask"
 export * as pulumi from "./lib/pulumi.lask"
+export * as cdk from "./lib/cdk.lask"
 
 // ---- Database clients: each needs a server --------------------------
 
