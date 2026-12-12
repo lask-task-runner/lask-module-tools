@@ -36,7 +36,7 @@ setup(
 
 // The Azure CLI, configured by its parameters.
 //
-// The image is #mcr.microsoft.com/azure-cli:2.90.0 unless --image names
+// The image is #mcr.microsoft.com/azure-cli:2.94.1 unless --image names
 // another. `lask sync` pulls and pins whichever image is used (lask spec
 // 10.3); a run never pulls.
 //
@@ -60,7 +60,7 @@ setup(
 // @return The environment, for `command { "az" } on ...` or `$[...]`.
 // @example lask eval az.env --subscription_id 00000000-0000-0000-0000-000000000000
 env(
-  --image: Environment = #mcr.microsoft.com/azure-cli:2.90.0,
+  --image: Environment = #mcr.microsoft.com/azure-cli:2.94.1,
   --subscription_id: String | Null = null,
   --tenant_id: String | Null = null,
   --client_id: String | Null = null,

@@ -21,7 +21,7 @@ import * as kube from "./kube.lask"
 // @return The environment, for `command { "helm" } on ...` or `$[...]`.
 // @example lask eval helm.env --namespace web --cache_dir /tmp/cache
 env(
-  --image: Environment = #alpine/k8s:1.37.0,
+  --image: Environment = #alpine/k8s:1.37.3,
   --kubeconfig: String | Null = null,
   --context: String | Null = null,
   --namespace: DnsLabel | Null = null,

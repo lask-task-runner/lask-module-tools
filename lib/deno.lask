@@ -4,7 +4,7 @@ import { BaseAccess, Egress, ToolSetup, in_cache, layered_env, layered_volumes, 
 
 // Deno, configured by its parameters.
 //
-// The image is #denoland/deno:alpine-2.9.7 unless --image names another.
+// The image is #denoland/deno:alpine-2.9.9 unless --image names another.
 // `lask sync` pulls and pins whichever image is used (lask spec 10.3); a
 // run never pulls.
 //
@@ -22,7 +22,7 @@ import { BaseAccess, Egress, ToolSetup, in_cache, layered_env, layered_volumes, 
 // @return The environment, for `command { "deno" } on ...` or `$[...]`.
 // @example lask eval deno.env --cache_dir /tmp/cache
 env(
-  --image: Environment = #denoland/deno:alpine-2.9.7,
+  --image: Environment = #denoland/deno:alpine-2.9.9,
   --auth_tokens!!: String | Null = null,
   --cache_dir: String | Null = null,
   --base_access: BaseAccess | Null = null,
@@ -44,7 +44,7 @@ env(
 // Deno and Bun work as they are, so their command words are exported.
 command { "deno" } on env() schema schema
 
-// The command schema of deno 2.9.7, read from its help and checked against
+// The command schema of deno 2.9.9, read from its help and checked against
 // the program: every option it lists is one the program accepts.
 internal deno_command: CommandSchema = {
   root: {
@@ -119,10 +119,14 @@ internal deno_command: CommandSchema = {
   }
 }
 
-// The command schemas of deno (lask spec ch. 5) for Deno 2.9.7,
+// The command schemas of deno (lask spec ch. 5) for Deno 2.9.9,
 // the release in env()'s default image.
-schema_2_9_7: Map<CommandSchema> = { "deno": deno_command }
+schema_2_9_9: Map<CommandSchema> = { "deno": deno_command }
+
+// The same for Deno 2.9.7, the release before: its help lists the
+// options of 2.9.9, so the schemas are too.
+schema_2_9_7: Map<CommandSchema> = schema_2_9_9
 
 // The command schemas of the release in env()'s default image: the
 // ones a command string that runs these words is checked against.
-schema: Map<CommandSchema> = schema_2_9_7
+schema: Map<CommandSchema> = schema_2_9_9

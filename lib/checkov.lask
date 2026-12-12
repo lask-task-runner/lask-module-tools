@@ -2,7 +2,7 @@
 
 import { BaseAccess, Egress, ToolSetup, git_trust, layered_env, layered_volumes, vars } from "./common.lask"
 
-// Checkov, bridgecrew/checkov:3.3.19 by default: misconfigurations in
+// Checkov, bridgecrew/checkov:3.4.14 by default: misconfigurations in
 // Terraform, CloudFormation, Kubernetes manifests, Dockerfiles and
 // workflows.
 //
@@ -15,7 +15,7 @@ import { BaseAccess, Egress, ToolSetup, git_trust, layered_env, layered_volumes,
 // @return The environment, for `command { "checkov" } on ...` or `$[...]`.
 // @example lask eval checkov.env
 env(
-  --image: Environment = #bridgecrew/checkov:3.3.19,
+  --image: Environment = #bridgecrew/checkov:3.4.14,
   --api_key!!: String | Null = null,
   --base_access: BaseAccess | Null = null,
   --egress: Array<Egress> | Null = null,
@@ -30,7 +30,7 @@ env(
 
 command { "checkov" } on env() schema schema
 
-// The command schema of checkov 3.3.19, read from its help and checked against
+// The command schema of checkov 3.4.14, read from its help and checked against
 // the program: every option it lists is one the program accepts.
 internal checkov_command: CommandSchema = {
   root: {
@@ -102,10 +102,14 @@ internal checkov_command: CommandSchema = {
   }
 }
 
-// The command schemas of checkov (lask spec ch. 5) for Checkov 3.3.19,
+// The command schemas of checkov (lask spec ch. 5) for Checkov 3.4.14,
 // the release in env()'s default image.
-schema_3_3_19: Map<CommandSchema> = { "checkov": checkov_command }
+schema_3_4_14: Map<CommandSchema> = { "checkov": checkov_command }
+
+// The same for Checkov 3.3.19, the release before: its help lists the
+// options of 3.4.14, so the schemas are too.
+schema_3_3_19: Map<CommandSchema> = schema_3_4_14
 
 // The command schemas of the release in env()'s default image: the
 // ones a command string that runs these words is checked against.
-schema: Map<CommandSchema> = schema_3_3_19
+schema: Map<CommandSchema> = schema_3_4_14

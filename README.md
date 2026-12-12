@@ -48,7 +48,7 @@ The exported command words come with a **command schema** (Lask 0.12.0 or later)
 - linters and scanners: `shellcheck`, `hadolint`, `tflint`, `golangci-lint`, `ruff`, `actionlint`, `trivy`, `gitleaks`, `grype`, `syft`, `checkov`, `semgrep`
 - build and test: `buf`, `protoc`, `kustomize`, `k6`, `grpcurl`, `newman`, `robot`, `rebot`, `libdoc`, `ab`
 
-Where a program accepts options its help does not list — `node`'s V8 flags, `gcc`'s, `java`'s `-XX:` options, `mvn`'s, a subcommand of `gem` abbreviated, most of `dotnet`'s — its schema is not closed, and an option it does not know is advised rather than rejected. `npm`, `npx`, `bun`, `bunx` and `corepack` have none: they take any configuration key as a flag. Neither do `bazel` and `bazelisk`: the Bazel release is the one a project's `.bazelversion` names, and a project defines flags of its own. A tool's `schema` holds the schemas of its words for the release in its default image, and `schema_<version>` the same under that release's number (`tools.go.schema_1_27_2`); the two change together when the default image does. A project that declares a word itself gives it the tool's schemas:
+Where a program accepts options its help does not list — `node`'s V8 flags, `gcc`'s, `java`'s `-XX:` options, `mvn`'s, a subcommand of `gem` abbreviated, most of `dotnet`'s — its schema is not closed, and an option it does not know is advised rather than rejected. `npm`, `npx`, `bun` and `bunx` have none: they take any configuration key as a flag. Neither do `bazel` and `bazelisk`: the Bazel release is the one a project's `.bazelversion` names, and a project defines flags of its own. A tool's `schema` holds the schemas of its words for the release in its default image, and `schema_<version>` the same under that release's number (`tools.go.schema_1_27_5`); the two change together when the default image does. A project that declares a word itself gives it the tool's schemas:
 
 ```lask
 import * as tools from "tools"
@@ -61,55 +61,55 @@ A schema describes one release. A project that runs another, with `--image`, dec
 
 | Namespace | Image, default | Command words |
 |---|---|---|
-| `aws` | `amazon/aws-cli:2.36.41` | — |
-| `gcloud` | `gcr.io/google.com/cloudsdktool/google-cloud-cli:586.0.0-slim` | — |
-| `az` | `mcr.microsoft.com/azure-cli:2.90.0` | — |
+| `aws` | `amazon/aws-cli:2.43.7` | — |
+| `gcloud` | `gcr.io/google.com/cloudsdktool/google-cloud-cli:595.0.0-slim` | — |
+| `az` | `mcr.microsoft.com/azure-cli:2.94.1` | — |
 
 ### Languages
 
 | Namespace | Image, default | Command words |
 |---|---|---|
-| `python` | `python:3.12.14-alpine3.24` | `python`, `python3`, `pip`, `pip3` |
-| `node` | `node:24.22.1-alpine3.24` | `node`, `npm`, `npx`, `corepack` |
-| `go` | `golang:1.27.2-trixie` | `go`, `gofmt` |
-| `java` | `eclipse-temurin:25.0.4.1_1-jdk-noble` | `java`, `javac`, `jar` |
-| `maven` | `maven:3.9.16-eclipse-temurin-25-noble` | `mvn` |
-| `gradle` | `gradle:9.8.0-jdk25-noble` | `gradle` |
-| `rust` | `rust:1.98.1-slim-trixie` | `cargo`, `rustc`, `rustup` |
+| `python` | `python:3.15.3-alpine3.25` | `python`, `python3`, `pip`, `pip3` |
+| `node` | `node:26.15.0-alpine3.25` | `node`, `npm`, `npx` |
+| `go` | `golang:1.27.5-trixie` | `go`, `gofmt` |
+| `java` | `eclipse-temurin:25.0.5.1_2-jdk-noble` | `java`, `javac`, `jar` |
+| `maven` | `maven:3.10.2-eclipse-temurin-25-noble` | `mvn` |
+| `gradle` | `gradle:9.9.4-jdk25-noble` | `gradle` |
+| `rust` | `rust:1.100.1-slim-trixie` | `cargo`, `rustc`, `rustup` |
 | `cc` | `gcc:16.2.0` | `gcc`, `g++`, `cc`, `c++`, `make` |
-| `ruby` | `ruby:4.0.7-alpine3.24` | `ruby`, `gem`, `bundle`, `rake` |
-| `dotnet` | `mcr.microsoft.com/dotnet/sdk:10.0.401-alpine3.24` | `dotnet` |
-| `deno` | `denoland/deno:alpine-2.9.7` | `deno` |
-| `bun` | `oven/bun:1.4.2-alpine` | `bun`, `bunx` |
-| `haskell` | `haskell:9.12.4-slim-bookworm` | `ghc`, `ghci`, `runghc`, `cabal`, `stack` |
+| `ruby` | `ruby:4.0.10-alpine3.25` | `ruby`, `gem`, `bundle`, `rake` |
+| `dotnet` | `mcr.microsoft.com/dotnet/sdk:10.0.405-alpine3.25` | `dotnet` |
+| `deno` | `denoland/deno:alpine-2.9.9` | `deno` |
+| `bun` | `oven/bun:1.4.5-alpine` | `bun`, `bunx` |
+| `haskell` | `haskell:9.14.1-slim-bookworm` | `ghc`, `ghci`, `runghc`, `cabal`, `stack` |
 
 ### Container orchestration
 
 | Namespace | Image, default | Command words |
 |---|---|---|
-| `kubectl` | `alpine/k8s:1.37.0` | — |
-| `helm` | `alpine/k8s:1.37.0` | — |
-| `kustomize` | `alpine/k8s:1.37.0` | `kustomize` |
+| `kubectl` | `alpine/k8s:1.37.3` | — |
+| `helm` | `alpine/k8s:1.37.3` | — |
+| `kustomize` | `alpine/k8s:1.37.3` | `kustomize` |
 
 ### IaC
 
 | Namespace | Image, default | Command words |
 |---|---|---|
-| `terraform` | `hashicorp/terraform:1.16.4` | — |
-| `tofu` | `ghcr.io/opentofu/opentofu:1.12.6` | — |
-| `ansible` | *recipe*: ansible-core 2.21.4 on Python 3.12 | — |
-| `packer` | `hashicorp/packer:1.16.1` | — |
-| `pulumi` | `pulumi/pulumi-nodejs:3.265.0` | — |
+| `terraform` | `hashicorp/terraform:1.17.3` | — |
+| `tofu` | `ghcr.io/opentofu/opentofu:1.13.11` | — |
+| `ansible` | *recipe*: ansible-core 2.22.1 on Python 3.15 | — |
+| `packer` | `hashicorp/packer:1.16.3` | — |
+| `pulumi` | `pulumi/pulumi-nodejs:3.280.0` | — |
 
 ### Database clients
 
 | Namespace | Image, default | Command words |
 |---|---|---|
-| `psql` | `postgres:18.6-alpine3.24` | — |
-| `mysql` | `mysql:8.4.11` | — |
-| `redis_cli` | `redis:8.10.2-alpine` | — |
+| `psql` | `postgres:19.0-alpine3.25` | — |
+| `mysql` | `mysql:9.7.4` | — |
+| `redis_cli` | `redis:8.12.2-alpine` | — |
 | `migrate` | `migrate/migrate:v4.20.1` | — |
-| `flyway` | `flyway/flyway:13.8.0-alpine` | — |
+| `flyway` | `flyway/flyway:13.14.0-alpine` | — |
 
 ### Git and code hosts
 
@@ -123,62 +123,62 @@ A schema describes one release. A project that runs another, with `--image`, dec
 
 | Namespace | Image, default | Command words |
 |---|---|---|
-| `buf` | `bufbuild/buf:1.73.0` | `buf` |
-| `protoc` | *recipe*: protobuf and the gRPC plugins on Alpine 3.24 | `protoc` |
-| `bazel` | *recipe*: Bazelisk 1.29.0 on Debian | `bazel`, `bazelisk` |
+| `buf` | `bufbuild/buf:1.76.0` | `buf` |
+| `protoc` | *recipe*: protobuf and the gRPC plugins on Alpine 3.25 | `protoc` |
+| `bazel` | *recipe*: Bazelisk 1.31.0 on Debian | `bazel`, `bazelisk` |
 
 ### Linters and formatters
 
 | Namespace | Image, default | Command words |
 |---|---|---|
-| `shellcheck` | `koalaman/shellcheck-alpine:v0.11.0` | `shellcheck` |
-| `hadolint` | `hadolint/hadolint:v2.15.1-alpine` | `hadolint` |
-| `tflint` | `ghcr.io/terraform-linters/tflint:v0.64.0` | `tflint` |
-| `golangci_lint` | `golangci/golangci-lint:v2.14.0` | `golangci-lint` |
-| `ruff` | `ghcr.io/astral-sh/ruff:0.16.9-alpine` | `ruff` |
+| `shellcheck` | `koalaman/shellcheck-alpine:v0.12.0` | `shellcheck` |
+| `hadolint` | `hadolint/hadolint:v2.16.1-alpine` | `hadolint` |
+| `tflint` | `ghcr.io/terraform-linters/tflint:v0.66.0` | `tflint` |
+| `golangci_lint` | `golangci/golangci-lint:v2.16.0` | `golangci-lint` |
+| `ruff` | `ghcr.io/astral-sh/ruff:0.17.7-alpine` | `ruff` |
 | `actionlint` | `rhysd/actionlint:1.7.12` | `actionlint` |
 
 ### Security scanners
 
 | Namespace | Image, default | Command words |
 |---|---|---|
-| `trivy` | `aquasec/trivy:0.74.0` | `trivy` |
+| `trivy` | `aquasec/trivy:0.77.0` | `trivy` |
 | `gitleaks` | `zricethezav/gitleaks:v8.30.1` | `gitleaks` |
-| `checkov` | `bridgecrew/checkov:3.3.19` | `checkov` |
-| `grype` | *recipe*: grype v0.119.0 and syft v1.52.0 on Alpine 3.24 | `grype` |
+| `checkov` | `bridgecrew/checkov:3.4.14` | `checkov` |
+| `grype` | *recipe*: grype v0.122.1 and syft v1.57.2 on Alpine 3.25 | `grype` |
 | `syft` | *recipe*: the image of `grype` | `syft` |
-| `semgrep` | `semgrep/semgrep:1.178.0` | `semgrep` |
+| `semgrep` | `semgrep/semgrep:1.189.0` | `semgrep` |
 
 ### Signing
 
 | Namespace | Image, default | Command words |
 |---|---|---|
-| `cosign` | *recipe*: cosign 3.1.6 on Alpine 3.24 | `cosign` |
+| `cosign` | *recipe*: cosign 3.1.6 on Alpine 3.25 | `cosign` |
 
 ### Secret managers
 
 | Namespace | Image, default | Command words |
 |---|---|---|
-| `vault` | `hashicorp/vault:1.21.4` | — |
+| `vault` | `hashicorp/vault:2.2.2` | — |
 | `sops` | `ghcr.io/getsops/sops:v3.13.3-alpine` | — |
-| `op` | `1password/op:2.39.0` | — |
+| `op` | `1password/op:2.43.0` | — |
 
 ### Everyday tools
 
 | Namespace | Image, default | Command words |
 |---|---|---|
-| `unix` | *recipe*: Alpine 3.24 with the tools below | `curl`, `wget`, `openssl`, `jq`, `yq`, `envsubst`, `tar`, `gzip`, `xz`, `bzip2`, `zip`, `unzip`, `rsync` |
+| `unix` | *recipe*: Alpine 3.25 with the tools below | `curl`, `wget`, `openssl`, `jq`, `yq`, `envsubst`, `tar`, `gzip`, `xz`, `bzip2`, `zip`, `unzip`, `rsync` |
 
 ### API, HTTP, E2E and load testing
 
 | Namespace | Image, default | Command words |
 |---|---|---|
-| `playwright` | `mcr.microsoft.com/playwright:v1.63.0-noble` | — (its tests run through node's `npx`) |
-| `k6` | `grafana/k6:1.8.1` | `k6` |
+| `playwright` | `mcr.microsoft.com/playwright:v1.66.0-noble` | — (its tests run through node's `npx`) |
+| `k6` | `grafana/k6:2.4.0` | `k6` |
 | `grpcurl` | `fullstorydev/grpcurl:v1.9.3-alpine` | `grpcurl` |
 | `newman` | `postman/newman:6.1.3-alpine` | `newman` |
-| `robot` | *recipe*: Robot Framework 7.5 and RequestsLibrary 0.9.7 on Python 3.12 | `robot`, `rebot`, `libdoc` |
-| `ab` | `httpd:2.4.68-alpine3.24` | `ab` |
+| `robot` | *recipe*: Robot Framework 7.5.1 and RequestsLibrary 0.9.7 on Python 3.15 | `robot`, `rebot`, `libdoc` |
+| `ab` | `httpd:2.4.72-alpine3.25` | `ab` |
 
 ## Setups
 
@@ -214,7 +214,7 @@ Every function also takes `--with` and `--extra_env`; a function on a registry i
 - **Cloud CLIs.** `gcloud` and `az` take the parameters of their setup. `gcloud` never prompts (`CLOUDSDK_CORE_DISABLE_PROMPTS=1`); `az` sends no telemetry, and logs in from a service principal only when told to: `az login --service-principal -u "$AZURE_CLIENT_ID" -p "$AZURE_CLIENT_SECRET" --tenant "$AZURE_TENANT_ID"`.
 - **Languages.** Each takes `--cache_dir`, mounted at `/cache`, where its package cache lives: `GOMODCACHE`/`GOCACHE`, `-Dmaven.repo.local`, `GRADLE_USER_HOME`, `CARGO_HOME`, `BUNDLE_PATH`, `NUGET_PACKAGES`, `DENO_DIR`, `BUN_INSTALL_CACHE_DIR`, `CABAL_DIR`/`STACK_ROOT`. Beyond it: `go` — `goproxy`, `goprivate`, `goflags`, `cgo_enabled`, `goos`, `goarch`, and `GOTOOLCHAIN=local` so Go stays at the release its image holds; `java`, `maven`, `gradle` — `java_tool_options`, `maven_opts`, `gradle_opts`, and Maven in batch mode; `rust` — `rustflags`; `cc` — `cc`, `cxx`, `cflags`, `cxxflags`, `ldflags`, `makeflags`; `deno` — `auth_tokens!!`; `bun` — `npm_token!!`. Stack in the `haskell` image does not use the GHC beside it unless given `--system-ghc`.
 - **Container orchestration.** `kubectl` and `helm` take the parameters of `kube.setup` and `network`; `helm` also `cache_dir`. kubectl reads no variable for a context or a namespace: give `--context` and `-n` on its command line. A cluster at 127.0.0.1 (kind, minikube) takes `network = "host"`. The image carries the AWS CLI for an EKS kubeconfig, not the GKE auth plugin.
-- **IaC.** `tofu` takes the parameters of `terraform`. `packer` — `log`, `variables` (as `PKR_VAR_*`), `cache_dir`. `pulumi` — another runtime as another image (`image = #pulumi/pulumi-python:3.265.0`; `go`, `dotnet` and `java` likewise), `access_token!!`, `backend_url`, `config_passphrase!!`, `cache_dir`. `ansible` — `config`, `inventory`, `host_key_checking`, `vault_password_file`, `ssh_dir`, `ssh_agent_socket`, `cache_dir`.
+- **IaC.** `tofu` takes the parameters of `terraform`. `packer` — `log`, `variables` (as `PKR_VAR_*`), `cache_dir`. `pulumi` — another runtime as another image (`image = #pulumi/pulumi-python:3.280.0`; `go`, `dotnet` and `java` likewise), `access_token!!`, `backend_url`, `config_passphrase!!`, `cache_dir`. `ansible` — `config`, `inventory`, `host_key_checking`, `vault_password_file`, `ssh_dir`, `ssh_agent_socket`, `cache_dir`.
 - **Database clients.** Each takes `network`, to join a Compose network. `psql` takes the parameters of `psql.setup`. `mysql` — `host`, `port`, `user`, `password!!`, `database`; the client reads no user and no database from its environment, so they are set as `MYSQL_USER` and `MYSQL_DATABASE` for the command line: `mysql -u "$MYSQL_USER" "$MYSQL_DATABASE"`. `redis_cli` — `password!!`; the host goes on the command line. `migrate` — `database_url!!`, as `DATABASE_URL` for `-database "$DATABASE_URL"`. `flyway` — `url`, `user`, `password!!`, `locations`.
 - **Git and code hosts.** `git` takes the parameters of `git.setup` and of `ssh.setup` (`ssh_dir`, `ssh_agent_socket`). `gh` — `token!!`, `host`, `repo`; `glab` — `token!!`, `host`. A `gh` or `glab` command that runs git over https takes `with = [tools.git.setup(token = ...)]` too.
 - **Build.** `buf` — `token!!`, `cache_dir`. `bazel` — `cache_dir`, which keeps both the Bazel releases Bazelisk downloads and Bazel's output root, so a build is incremental across runs.
@@ -230,7 +230,7 @@ Tools that run Git in the mounted project — `go`, `rust`, `haskell`, `pulumi`,
 
 ### `aws` — AWS CLI v2
 
-Image `#amazon/aws-cli:2.36.41` unless `--image` names another. Declare the command word in your module:
+Image `#amazon/aws-cli:2.43.7` unless `--image` names another. Declare the command word in your module:
 
 ```lask
 command { "aws" } on tools.aws.env(profile = "dev", region = "ap-northeast-1", config_dir = tools.home(".aws"))
@@ -238,7 +238,7 @@ command { "aws" } on tools.aws.env(profile = "dev", region = "ap-northeast-1", c
 
 | Parameter | Sets |
 |---|---|
-| `--image` | the image, as a head: `#amazon/aws-cli:<tag>`; default `#amazon/aws-cli:2.36.41` |
+| `--image` | the image, as a head: `#amazon/aws-cli:<tag>`; default `#amazon/aws-cli:2.43.7` |
 | `--profile` | `AWS_PROFILE` |
 | `--region` | `AWS_REGION` and `AWS_DEFAULT_REGION` — the CLI and the SDKs read different ones |
 | `--endpoint_url` | `AWS_ENDPOINT_URL` — LocalStack or another AWS-compatible endpoint |
@@ -273,7 +273,7 @@ More in [example/main.lask](example/main.lask).
 
 ### `python` — Python, with pip
 
-Image `#python:3.12.14-alpine3.24` unless `--image` names another. Python works as it is, so its command words are exported — import the ones you run:
+Image `#python:3.15.3-alpine3.25` unless `--image` names another. Python works as it is, so its command words are exported — import the ones you run:
 
 ```lask
 import command { "python", "pip" } from "tools"
@@ -283,7 +283,7 @@ test(): String = $ pip install -q -r requirements.txt && python -m unittest
 
 | Parameter | Sets |
 |---|---|
-| `--image` | the image, as a head: `#python:<tag>`; default `#python:3.12.14-alpine3.24` |
+| `--image` | the image, as a head: `#python:<tag>`; default `#python:3.15.3-alpine3.25` |
 | `--index_url!!` | `PIP_INDEX_URL` — masked, since a private index URL often carries a credential |
 | `--extra_index_url!!` | `PIP_EXTRA_INDEX_URL` |
 | `--cache_dir` | mounts `<dir>` at `/cache`; `PIP_CACHE_DIR=/cache/pip` |
@@ -295,7 +295,7 @@ Exported words: `python`, `python3`, `pip`, `pip3`, on `python.env()` at its def
 
 ### `node` — Node.js, with npm and npx
 
-Image `#node:24.22.1-alpine3.24` (an LTS release) unless `--image` names another. Its command words are exported too:
+Image `#node:26.15.0-alpine3.25` (an LTS release) unless `--image` names another. Its command words are exported too:
 
 ```lask
 import command { "node", "npm", "npx" } from "tools"
@@ -305,7 +305,7 @@ build(): String = $ cd web && npm ci && npm run build
 
 | Parameter | Sets |
 |---|---|
-| `--image` | the image, as a head: `#node:<tag>`; default `#node:24.22.1-alpine3.24` |
+| `--image` | the image, as a head: `#node:<tag>`; default `#node:26.15.0-alpine3.25` |
 | `--node_env` | `NODE_ENV` |
 | `--node_options` | `NODE_OPTIONS` |
 | `--registry` | `npm_config_registry` |
@@ -315,13 +315,13 @@ build(): String = $ cd web && npm ci && npm run build
 
 Default: `npm_config_update_notifier=false`, so npm prints no update notice into the command log.
 
-Exported words: `node`, `npm`, `npx`, `corepack`, on `node.env()` at its defaults. Declare them yourself for another release: `command { "node", "npm", "npx" } on tools.node.env(image = #node:22.23.4-alpine3.24)`.
+Exported words: `node`, `npm`, `npx`, on `node.env()` at its defaults. Node.js 25 stopped shipping Corepack, so the image has none: a project that uses it installs it in the same command, `npm install -g corepack && corepack enable`, or runs `npx corepack`. Declare them yourself for another release: `command { "node", "npm", "npx" } on tools.node.env(image = #node:24.24.0-alpine3.25)`.
 
 A command string runs in one environment, so `$ python … && node …` is a conflict: split it, or give the environment with `$[...]`.
 
 ### `terraform` — Terraform
 
-Image `#hashicorp/terraform:1.16.4` unless `--image` names another. A provider's credentials come in through `--with`:
+Image `#hashicorp/terraform:1.17.3` unless `--image` names another. A provider's credentials come in through `--with`:
 
 ```lask
 command { "terraform" } on tools.terraform.env(
@@ -335,7 +335,7 @@ plan(): String = $ terraform -chdir=infra plan
 
 | Parameter | Sets |
 |---|---|
-| `--image` | the image, as a head: `#hashicorp/terraform:<tag>`; default `#hashicorp/terraform:1.16.4` |
+| `--image` | the image, as a head: `#hashicorp/terraform:<tag>`; default `#hashicorp/terraform:1.17.3` |
 | `--workspace` | `TF_WORKSPACE` |
 | `--log` | `TF_LOG`, e.g. `DEBUG` |
 | `--variables` | `TF_VAR_<name>` for each entry of the map |
@@ -359,7 +359,7 @@ The module exports no `terraform` command word, for the reason `aws` exports non
 
 ### `playwright` — Playwright, with its browsers
 
-Image `#mcr.microsoft.com/playwright:v1.63.0-noble` unless `--image` names another. Pick the tag of the `@playwright/test` version the project installs: the image carries one release's browsers, and they are never downloaded here, so a mismatch fails at once.
+Image `#mcr.microsoft.com/playwright:v1.66.0-noble` unless `--image` names another. Pick the tag of the `@playwright/test` version the project installs: the image carries one release's browsers, and they are never downloaded here, so a mismatch fails at once.
 
 ```lask
 e2e(--base_url: String = "http://host.docker.internal:3000"): String =
@@ -368,7 +368,7 @@ e2e(--base_url: String = "http://host.docker.internal:3000"): String =
 
 | Parameter | Sets |
 |---|---|
-| `--image` | the image, as a head: `#mcr.microsoft.com/playwright:<tag>`; default `#mcr.microsoft.com/playwright:v1.63.0-noble` |
+| `--image` | the image, as a head: `#mcr.microsoft.com/playwright:<tag>`; default `#mcr.microsoft.com/playwright:v1.66.0-noble` |
 | `--shm_size` | the container's `/dev/shm`; default `"1g"`, since Chromium runs out of Docker's 64MB; `null` leaves Docker's |
 | `--registry` | `npm_config_registry` |
 | `--npm_token!!` | `NPM_TOKEN`, for an `.npmrc` that reads `${NPM_TOKEN}` |
@@ -389,7 +389,7 @@ import command { "curl", "jq" } from "tools"
 latest(): String = $ curl -fsSL https://api.github.com/repos/hashicorp/terraform/releases/latest | jq -r .tag_name
 ```
 
-It is built from a recipe in this module, `lib/images/unix/Dockerfile` (Alpine 3.24, pinned by its digest), so it takes no `--image`, and `lask sync` builds it once per machine. Its parameters are `--with` and `--extra_env` — `extra_env = {"HTTPS_PROXY": "..."}` behind a proxy.
+It is built from a recipe in this module, `lib/images/unix/Dockerfile` (Alpine 3.25, pinned by its digest), so it takes no `--image`, and `lask sync` builds it once per machine. Its parameters are `--with` and `--extra_env` — `extra_env = {"HTTPS_PROXY": "..."}` behind a proxy.
 
 Exported words: `curl`, `wget`, `openssl`, `jq`, `yq`, `envsubst`, `tar`, `gzip`, `xz`, `bzip2`, `zip`, `unzip`, `rsync`, on `unix.env()`. The shell's own words (`grep`, `sed`, `awk`, `sort`, …) are in the image but not exported: every image has them, and importing them would make a string such as `npm test | grep ok` conflict. They run here whenever an exported word selects this environment. Nor are `git`, `gh`, `glab` and `ssh`, which need an identity, or `make`, which is `cc`'s.
 

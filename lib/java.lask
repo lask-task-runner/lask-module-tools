@@ -4,7 +4,7 @@ import { BaseAccess, Egress, ToolSetup, java_options, layered_env, layered_volum
 
 // The Eclipse Temurin JDK, configured by its parameters.
 //
-// The image is #eclipse-temurin:25.0.4.1_1-jdk-noble (Java 25, an LTS
+// The image is #eclipse-temurin:25.0.5.1_2-jdk-noble (Java 25, an LTS
 // release) unless --image names another. `lask sync` pulls and pins
 // whichever image is used (lask spec 10.3); a run never pulls.
 //
@@ -17,7 +17,7 @@ import { BaseAccess, Egress, ToolSetup, java_options, layered_env, layered_volum
 // @return The environment, for `command { "java" } on ...` or `$[...]`.
 // @example lask eval java.env --java_tool_options -Xmx2g
 env(
-  --image: Environment = #eclipse-temurin:25.0.4.1_1-jdk-noble,
+  --image: Environment = #eclipse-temurin:25.0.5.1_2-jdk-noble,
   --java_tool_options: String | Null = null,
   --base_access: BaseAccess | Null = null,
   --egress: Array<Egress> | Null = null,
@@ -34,7 +34,7 @@ env(
 // are exported, each declared on its tool's default environment.
 command { "java", "javac", "jar" } on env() schema schema
 
-// The command schema of java 25.0.4, read from its help and checked against
+// The command schema of java 25.0.5, read from its help and checked against
 // the program: every option it lists is one the program accepts.
 internal java_command: CommandSchema = {
   root: {
@@ -126,7 +126,7 @@ internal java_command: CommandSchema = {
   }
 }
 
-// The command schema of javac 25.0.4, read from its help and checked against
+// The command schema of javac 25.0.5, read from its help and checked against
 // the program: every option it lists is one the program accepts.
 internal javac_command: CommandSchema = {
   root: {
@@ -195,7 +195,7 @@ internal javac_command: CommandSchema = {
   }
 }
 
-// The command schema of jar 25.0.4, read from its help and checked against
+// The command schema of jar 25.0.5, read from its help and checked against
 // the program: every option it lists is one the program accepts.
 internal jar_command: CommandSchema = {
   root: {
@@ -230,10 +230,14 @@ internal jar_command: CommandSchema = {
   }
 }
 
-// The command schemas of java, javac, jar (lask spec ch. 5) for Eclipse Temurin 25.0.4,
+// The command schemas of java, javac, jar (lask spec ch. 5) for Eclipse Temurin 25.0.5,
 // the release in env()'s default image.
-schema_25_0_4: Map<CommandSchema> = { "java": java_command, "javac": javac_command, "jar": jar_command }
+schema_25_0_5: Map<CommandSchema> = { "java": java_command, "javac": javac_command, "jar": jar_command }
+
+// The same for Eclipse Temurin 25.0.4, the release before: its help lists the
+// options of 25.0.5, so the schemas are too.
+schema_25_0_4: Map<CommandSchema> = schema_25_0_5
 
 // The command schemas of the release in env()'s default image: the
 // ones a command string that runs these words is checked against.
-schema: Map<CommandSchema> = schema_25_0_4
+schema: Map<CommandSchema> = schema_25_0_5

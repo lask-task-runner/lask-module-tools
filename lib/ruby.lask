@@ -4,9 +4,9 @@ import { BaseAccess, Egress, ToolSetup, in_cache, layered_env, layered_volumes, 
 
 // Ruby, configured by its parameters.
 //
-// The image is #ruby:4.0.7-alpine3.24 unless --image names another. Alpine
+// The image is #ruby:4.0.10-alpine3.25 unless --image names another. Alpine
 // has no C toolchain, so a gem with a native extension and no prebuilt
-// musl gem needs a Debian tag, e.g. 4.0.7-slim-trixie. `lask sync` pulls
+// musl gem needs a Debian tag, e.g. 4.0.10-slim-trixie. `lask sync` pulls
 // and pins whichever image is used (lask spec 10.3); a run never pulls.
 //
 // Bundler does not warn that it runs as root
@@ -21,7 +21,7 @@ import { BaseAccess, Egress, ToolSetup, in_cache, layered_env, layered_volumes, 
 // @return The environment, for `command { "bundle" } on ...` or `$[...]`.
 // @example lask eval ruby.env --cache_dir /tmp/cache
 env(
-  --image: Environment = #ruby:4.0.7-alpine3.24,
+  --image: Environment = #ruby:4.0.10-alpine3.25,
   --cache_dir: String | Null = null,
   --base_access: BaseAccess | Null = null,
   --egress: Array<Egress> | Null = null,
@@ -42,7 +42,7 @@ env(
 // Ruby works as it is, so its command words are exported.
 command { "ruby", "gem", "bundle", "rake" } on env() schema schema
 
-// The command schema of ruby 4.0.7, read from its help and checked against
+// The command schema of ruby 4.0.10, read from its help and checked against
 // the program: every option it lists is one the program accepts.
 internal ruby_command: CommandSchema = {
   root: {
@@ -267,10 +267,14 @@ internal rake_command: CommandSchema = {
   }
 }
 
-// The command schemas of ruby, gem, bundle, rake (lask spec ch. 5) for Ruby 4.0.7,
+// The command schemas of ruby, gem, bundle, rake (lask spec ch. 5) for Ruby 4.0.10,
 // the release in env()'s default image.
-schema_4_0_7: Map<CommandSchema> = { "ruby": ruby_command, "gem": gem_command, "bundle": bundle_command, "rake": rake_command }
+schema_4_0_10: Map<CommandSchema> = { "ruby": ruby_command, "gem": gem_command, "bundle": bundle_command, "rake": rake_command }
+
+// The same for Ruby 4.0.7, the release before: its help lists the
+// options of 4.0.10, so the schemas are too.
+schema_4_0_7: Map<CommandSchema> = schema_4_0_10
 
 // The command schemas of the release in env()'s default image: the
 // ones a command string that runs these words is checked against.
-schema: Map<CommandSchema> = schema_4_0_7
+schema: Map<CommandSchema> = schema_4_0_10

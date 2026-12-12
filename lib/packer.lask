@@ -4,7 +4,7 @@ import { BaseAccess, Egress, ToolSetup, in_cache, layered_env, layered_volumes, 
 
 // Packer, configured by its parameters.
 //
-// The image is #hashicorp/packer:1.16.1 unless --image names another.
+// The image is #hashicorp/packer:1.16.3 unless --image names another.
 // `lask sync` pulls and pins whichever image is used (lask spec 10.3); a
 // run never pulls.
 //
@@ -23,7 +23,7 @@ import { BaseAccess, Egress, ToolSetup, in_cache, layered_env, layered_volumes, 
 // @return The environment, for `command { "packer" } on ...` or `$[...]`.
 // @example lask eval packer.env --variables '{"region": "ap-northeast-1"}'
 env(
-  --image: Environment = #hashicorp/packer:1.16.1,
+  --image: Environment = #hashicorp/packer:1.16.3,
   --log: String | Null = null,
   --variables: Map<String> = {},
   --cache_dir: String | Null = null,

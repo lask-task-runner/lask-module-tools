@@ -8,7 +8,7 @@ type Severities = String where!! regex_test(it, "^(UNKNOWN|LOW|MEDIUM|HIGH|CRITI
 // TRIVY_EXIT_CODE: an exit status, "1".
 type ExitCode = String where!! regex_test(it, "^[0-9]{1,3}$")
 
-// Trivy, aquasec/trivy:0.74.0 by default: vulnerabilities,
+// Trivy, aquasec/trivy:0.77.0 by default: vulnerabilities,
 // misconfigurations and secrets in a filesystem, a repository or an
 // image. It prints no progress bar (TRIVY_NO_PROGRESS=true).
 //
@@ -25,7 +25,7 @@ type ExitCode = String where!! regex_test(it, "^[0-9]{1,3}$")
 // @return The environment, for `command { "trivy" } on ...` or `$[...]`.
 // @example lask eval trivy.env --severity HIGH,CRITICAL --exit_code 1
 env(
-  --image: Environment = #aquasec/trivy:0.74.0,
+  --image: Environment = #aquasec/trivy:0.77.0,
   --severity: Severities | Null = null,
   --exit_code: ExitCode | Null = null,
   --cache_dir: String | Null = null,
@@ -47,7 +47,7 @@ env(
 
 command { "trivy" } on env() schema schema
 
-// The command schema of trivy 0.74.0, read from its help and checked against
+// The command schema of trivy 0.77.0, read from its help and checked against
 // the program: every option it lists is one the program accepts.
 internal trivy_command: CommandSchema = {
   root: {
@@ -131,10 +131,14 @@ internal trivy_command: CommandSchema = {
   }
 }
 
-// The command schemas of trivy (lask spec ch. 5) for Trivy 0.74.0,
+// The command schemas of trivy (lask spec ch. 5) for Trivy 0.77.0,
 // the release in env()'s default image.
-schema_0_74_0: Map<CommandSchema> = { "trivy": trivy_command }
+schema_0_77_0: Map<CommandSchema> = { "trivy": trivy_command }
+
+// The same for Trivy 0.74.0, the release before: its help lists the
+// options of 0.77.0, so the schemas are too.
+schema_0_74_0: Map<CommandSchema> = schema_0_77_0
 
 // The command schemas of the release in env()'s default image: the
 // ones a command string that runs these words is checked against.
-schema: Map<CommandSchema> = schema_0_74_0
+schema: Map<CommandSchema> = schema_0_77_0

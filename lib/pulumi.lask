@@ -5,9 +5,9 @@ import { BaseAccess, Egress, ToolSetup, git_trust, in_cache, layered_env, layere
 // Pulumi, with the runtime of one language, configured by its
 // parameters.
 //
-// The image is #pulumi/pulumi-nodejs:3.265.0 unless --image names another.
+// The image is #pulumi/pulumi-nodejs:3.280.0 unless --image names another.
 // Another language's runtime is another image of the same release, passed
-// the same way: `image = #pulumi/pulumi-python:3.265.0`, or pulumi-go,
+// the same way: `image = #pulumi/pulumi-python:3.280.0`, or pulumi-go,
 // pulumi-dotnet or pulumi-java; pulumi/pulumi holds every runtime and is
 // several times the size. `lask sync` pulls and pins whichever image is
 // used (lask spec 10.3); a run never pulls.
@@ -27,7 +27,7 @@ import { BaseAccess, Egress, ToolSetup, git_trust, in_cache, layered_env, layere
 // @return The environment, for `command { "pulumi" } on ...` or `$[...]`.
 // @example lask eval pulumi.env --backend_url file:///work/.pulumi
 env(
-  --image: Environment = #pulumi/pulumi-nodejs:3.265.0,
+  --image: Environment = #pulumi/pulumi-nodejs:3.280.0,
   --access_token!!: String | Null = null,
   --backend_url: String | Null = null,
   --config_passphrase!!: String | Null = null,

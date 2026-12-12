@@ -5,7 +5,7 @@ import { BaseAccess, Egress, ToolSetup, layered_env, layered_volumes } from "./c
 // protoc, the Protocol Buffers compiler, with the well-known types and
 // the gRPC plugins.
 //
-// The image is built from lib/images/protoc/Dockerfile (Alpine 3.24), so
+// The image is built from lib/images/protoc/Dockerfile (Alpine 3.25), so
 // it takes no --image, and `lask sync` builds it. A language's own plugin
 // — protoc-gen-go, ts-proto — lives with that language's toolchain; buf,
 // which fetches plugins itself, is often the simpler way.

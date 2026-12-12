@@ -38,7 +38,7 @@ setup(
 
 // The AWS CLI v2, configured by its parameters.
 //
-// The image is #amazon/aws-cli:2.36.41 unless --image names another.
+// The image is #amazon/aws-cli:2.43.7 unless --image names another.
 // `lask sync` pulls and pins whichever image is used (lask spec 10.3); a
 // run never pulls.
 //
@@ -66,7 +66,7 @@ setup(
 // @return The environment, for `command { "aws" } on ...` or `$[...]`.
 // @example lask eval aws.env --profile dev --region ap-northeast-1
 env(
-  --image: Environment = #amazon/aws-cli:2.36.41,
+  --image: Environment = #amazon/aws-cli:2.43.7,
   --profile: String | Null = null,
   --region: AwsRegion | Null = null,
   --endpoint_url: String | Null = null,

@@ -23,7 +23,7 @@ Section numbers refer to the Lask specification (`lask/doc/spec.md`).
 Every tool is a function returning a `Runnable`, the image and the run options it runs with:
 
 ```lask
-aws.env(--image: Environment = #amazon/aws-cli:2.36.41, --profile: String | Null = null, ...): Runnable =
+aws.env(--image: Environment = #amazon/aws-cli:2.43.7, --profile: String | Null = null, ...): Runnable =
   runnable(image, env = ..., volumes = ...)
 ```
 
@@ -50,7 +50,7 @@ A tool **does not export them when it needs configuring first**. `aws` with no p
 
 ### Command schemas
 
-An exported command word comes with a command schema (lask spec ch. 5) when its options are fixed by the program rather than by what a project installs; the README lists them. `npm`, `npx`, `bun`, `bunx` and `corepack` have none, because they take any configuration key as a flag, so a schema would advise against commands that work. `bazel` and `bazelisk` have none either: Bazelisk runs the release a project's `.bazelversion` names, so the image has no release to read, and a project defines Starlark flags (`--//pkg:flag`) of its own.
+An exported command word comes with a command schema (lask spec ch. 5) when its options are fixed by the program rather than by what a project installs; the README lists them. `npm`, `npx`, `bun` and `bunx` have none, because they take any configuration key as a flag, so a schema would advise against commands that work. `bazel` and `bazelisk` have none either: Bazelisk runs the release a project's `.bazelversion` names, so the image has no release to read, and a project defines Starlark flags (`--//pkg:flag`) of its own.
 
 Each schema describes the release in the tool's default image, and is read from that release rather than from documentation. A tool's `schema` is a map from each of its words to its schema, and `schema_<version>` the same under the release's number; `schema` refers to the `schema_<version>` of the default image, and both are updated with it: the program's help, and, where it has one, the source that defines its flags. It is then checked against the program in both directions: every option it lists is one the program accepts, and every option name the program uses anywhere is one it lists wherever the program accepts it. A command is `closed` only where that holds; one whose options another program also defines — `go test` and `go vet`, `cargo clippy` — is left open, so an option it does not know is advised rather than rejected. A program that takes a long option shortened to a unique prefix (pip, make) says so with `abbreviations`. The rest of the schema language covers the other shapes the tools have: `prefix` for a value in the option's word (`java -Xmx2g`, `gcc -O2`, `mvn -DskipTests`, and `+` for `rustup +nightly`), `stops` where the words after an option belong to another program (`java -jar`, `node -e`), `subcommand_optional` where the first argument may be a subcommand or the program's own (`grype alpine:3.20` beside `grype db update`, `yq '.a'` beside `yq eval`), and `global` for options every subcommand takes (`stack`).
 
@@ -116,7 +116,7 @@ The same `creds` value can be handed to `ansible.env(with = [...])` for an AWS d
 Each tool takes its image as `--image`, an `Environment` whose default is the image of the release this module was written and tested against, and says how to run whichever it gets by giving it to `runnable` with its options (lask 15.5):
 
 ```lask
-aws.env(--image: Environment = #amazon/aws-cli:2.36.41, ...): Runnable = runnable(image, env = ..., volumes = ...)
+aws.env(--image: Environment = #amazon/aws-cli:2.43.7, ...): Runnable = runnable(image, env = ..., volumes = ...)
 ```
 
 A project that needs another release says so at the call, as an image head, and nothing else changes: `tools.aws.env(image = #amazon/aws-cli:2.37.0, profile = "dev")`.
@@ -172,14 +172,14 @@ An image is chosen by these rules, in order:
 2. **It is published for amd64 and arm64.** A developer's Mac is arm64 and CI is usually amd64. `google/cloud-sdk` on Docker Hub, `registry.k8s.io/kustomize/kustomize` and `gcr.io/bazel-public/bazel` are amd64 only.
 3. **The publisher's own image**, where rules 1 and 2 allow it. Otherwise a well-kept community image: `alpine/k8s` for kubectl, Helm and Kustomize. Otherwise a recipe in `lib/images/` (§4.4): `unix`, `ansible`, `protoc`, `bazel`, `robot`, and `grype`/`syft`, whose binaries the recipe copies out of Anchore's images.
 4. **An exact tag, down to the patch release and the base-image suffix,** in the default of `--image`. The lock pins its digest (§4.4); the exact tag is what tells a reader which release that is. A recipe pins its base by digest and its packages by version where the package manager allows.
-5. **A release still in support.** In particular, not Node 20: it reached end of life on 2026-04-30. An LTS release where a tool has them: Java 25, .NET 10, MySQL 8.4.
+5. **A release still in support.** In particular, not Node 20: it reached end of life on 2026-04-30. An LTS release where a tool has them: Node.js 26, Java 25, .NET 10, MySQL 9.7.
 6. **Debian rather than Alpine where musl breaks the usual workflow:** `golang` (cgo and `-race` need a C toolchain), `rust`, `haskell`. Alpine elsewhere, for size.
 
 ### 5.1 `aws` / `aws.setup` (implemented)
 
 | Parameter | Sets |
 | --- | --- |
-| `--image` | the image, `#amazon/aws-cli:<tag>`; default `#amazon/aws-cli:2.36.41` |
+| `--image` | the image, `#amazon/aws-cli:<tag>`; default `#amazon/aws-cli:2.43.7` |
 | `--profile` | `AWS_PROFILE` |
 | `--region` | `AWS_REGION` and `AWS_DEFAULT_REGION` — the CLI and the SDKs read different ones |
 | `--endpoint_url` | `AWS_ENDPOINT_URL` — LocalStack or another AWS-compatible endpoint |
@@ -198,7 +198,7 @@ The access key id is not a `!!` parameter: it identifies a key and is not a secr
 
 | Parameter | Sets |
 | --- | --- |
-| `--image` | the image, `#hashicorp/terraform:<tag>`; default `#hashicorp/terraform:1.16.4` |
+| `--image` | the image, `#hashicorp/terraform:<tag>`; default `#hashicorp/terraform:1.17.3` |
 | `--workspace` | `TF_WORKSPACE` |
 | `--log` | `TF_LOG` |
 | `--variables: Map<String>` | `TF_VAR_<name>` for each entry |
@@ -214,7 +214,7 @@ The parameter is `--variables`, not `--vars`: a parameter named `vars` would sha
 
 ### 5.3 `ansible` (implemented)
 
-A recipe, since there is no official image: ansible-core 2.21.4, with the SSH client, `sshpass` and Git, on the Python image `python` runs, pinned by its digest. Its version is part of the recipe, so it takes no `--image` (§4.4); a new version is a new release of this module.
+A recipe, since there is no official image: ansible-core 2.22.1, with the SSH client, `sshpass` and Git, on the Python image `python` runs, pinned by its digest. Its version is part of the recipe, so it takes no `--image` (§4.4); a new version is a new release of this module.
 
 | Parameter | Sets |
 | --- | --- |
@@ -231,7 +231,7 @@ Defaults: `PYTHONUNBUFFERED=1`, so a playbook's output reaches the command log a
 
 | Parameter | Sets |
 | --- | --- |
-| `--image` | the image, `#golang:<tag>`; default `#golang:1.27.2-trixie` |
+| `--image` | the image, `#golang:<tag>`; default `#golang:1.27.5-trixie` |
 | `--goproxy` | `GOPROXY` |
 | `--goprivate` | `GOPRIVATE` |
 | `--goflags` | `GOFLAGS` |
@@ -245,7 +245,7 @@ Defaults: `GOTOOLCHAIN=local`, so Go stays at the release its image holds: a `go
 
 | Parameter | Sets |
 | --- | --- |
-| `--image` | the image, `#node:<tag>`; default `#node:24.22.1-alpine3.24`, an LTS release |
+| `--image` | the image, `#node:<tag>`; default `#node:26.15.0-alpine3.25`, an LTS release |
 | `--node_env` | `NODE_ENV` |
 | `--node_options` | `NODE_OPTIONS` |
 | `--registry` | `npm_config_registry` |
@@ -258,7 +258,7 @@ Default: `npm_config_update_notifier=false`, so npm prints no update notice into
 
 | Parameter | Sets |
 | --- | --- |
-| `--image` | the image, `#python:<tag>`; default `#python:3.12.14-alpine3.24` |
+| `--image` | the image, `#python:<tag>`; default `#python:3.15.3-alpine3.25` |
 | `--index_url!!` | `PIP_INDEX_URL` — secret, since a private index URL often carries a credential |
 | `--extra_index_url!!` | `PIP_EXTRA_INDEX_URL` |
 | `--cache_dir` | mounts at `/cache`; `PIP_CACHE_DIR=/cache/pip` |
@@ -267,7 +267,7 @@ Defaults: `PYTHONUNBUFFERED=1` (as §5.3), `PYTHONDONTWRITEBYTECODE=1` — the p
 
 ### 5.7 `java`, `maven`, `gradle` (implemented)
 
-Java 25, an LTS release: `eclipse-temurin:25.0.4.1_1-jdk-noble`, `maven:3.9.16-eclipse-temurin-25-noble`, `gradle:9.8.0-jdk25-noble`.
+Java 25, an LTS release: `eclipse-temurin:25.0.5.1_2-jdk-noble`, `maven:3.10.2-eclipse-temurin-25-noble`, `gradle:9.9.4-jdk25-noble`.
 
 | Function | Parameter | Sets |
 | --- | --- | --- |
@@ -295,7 +295,7 @@ The official `gcc` image has no CMake. A CMake entry needs a recipe, which this 
 
 | Parameter | Sets |
 | --- | --- |
-| `--image` | the image, `#mcr.microsoft.com/playwright:<tag>`; default `#mcr.microsoft.com/playwright:v1.63.0-noble` (Ubuntu 24.04) |
+| `--image` | the image, `#mcr.microsoft.com/playwright:<tag>`; default `#mcr.microsoft.com/playwright:v1.66.0-noble` (Ubuntu 24.04) |
 | `--shm_size` | the container's `/dev/shm`; default `"1g"`, `null` for Docker's 64MB |
 | `--registry` | `npm_config_registry` |
 | `--npm_token!!` | `NPM_TOKEN` |
@@ -311,7 +311,7 @@ The tests run through `npx`, which is `node`'s command word, and a module export
 
 The everyday command-line tools in one image: bash, curl, wget, openssl, jq, yq, envsubst, GNU coreutils, findutils, grep, sed, awk, diff, file, tar, gzip, xz, bzip2, zip, unzip, rsync, make and the SSH client, and git, gh and glab for `git`, `gh` and `glab` (§5.11). A command string runs in one environment (ch. 5), so `curl -s … | jq -r .id` needs both in the same image; one image per tool would make every such pipeline a conflict.
 
-No image on a registry holds this set, so it is a recipe, `lib/images/unix/Dockerfile`: Alpine 3.24 pinned by its digest, and the packages as Alpine's repository has them when the image is built. Like `ansible` it takes no `--image` (§4.4); `lask sync` builds it. Its parameters are `--with` and `--extra_env` only (a proxy, `HTTPS_PROXY`, is the usual one).
+No image on a registry holds this set, so it is a recipe, `lib/images/unix/Dockerfile`: Alpine 3.25 pinned by its digest, and the packages as Alpine's repository has them when the image is built. Like `ansible` it takes no `--image` (§4.4); `lask sync` builds it. Its parameters are `--with` and `--extra_env` only (a proxy, `HTTPS_PROXY`, is the usual one).
 
 Exported words: the programs a project comes here for — `curl`, `wget`, `openssl`, `jq`, `yq`, `envsubst`, `rsync`, and the archivers. Not `git`, `gh`, `glab` or `ssh`, which need an identity, nor `make`, which is `cc`'s. The shell's own words (`grep`, `sed`, `awk`, `sort`, …) are in the image but not exported: every image has them, and a project that imported them would pull a string such as `npm test | grep ok` into this environment and conflict with `node`.
 
@@ -325,7 +325,7 @@ The README gives each function's parameters. What is not visible from them:
 - **`kubectl`, `helm` and `kustomize`** share `alpine/k8s`, whose tag follows kubectl's release. It carries the AWS CLI, so an EKS kubeconfig's `aws eks get-token` works with `aws.setup` in `--with`; it has no GKE auth plugin. kubectl reads no variable for a context or a namespace; `kube.setup` sets Helm's and Terraform's.
 - **The cloud setups** set each variable under every name the tools read: `CLOUDSDK_*` for gcloud and `GOOGLE_*` for the SDKs and Terraform; `ARM_*` for Terraform and `AZURE_*` for the SDKs. `az` does not log in from them by itself: the command runs `az login --service-principal` first.
 - **The database clients** read what they can from the environment. `mysql` reads no user and no database, and `redis-cli` no host: those are set as variables for the command line (`MYSQL_USER`, `MYSQL_DATABASE`) or given there. `migrate` takes its database only on the command line, so `database_url` is `DATABASE_URL` for `-database "$DATABASE_URL"`.
-- **`pulumi`** runs `pulumi/pulumi-nodejs` unless `--image` names another runtime's image, `#pulumi/pulumi-python:3.265.0` and the like: each holds one runtime, where `pulumi/pulumi` holds all of them at several times the size.
+- **`pulumi`** runs `pulumi/pulumi-nodejs` unless `--image` names another runtime's image, `#pulumi/pulumi-python:3.280.0` and the like: each holds one runtime, where `pulumi/pulumi` holds all of them at several times the size.
 - **`bazel`** is Bazelisk, which runs the release `.bazelversion` names. Bazel's output root follows `XDG_CACHE_HOME`, so `--cache_dir` keeps it, and a build is incremental across runs.
 - **`robot`** holds Robot Framework and RequestsLibrary; another library is installed in the same command. A browser library is better served by `playwright`.
 - **`docker.setup`** hands a container the host's daemon, and so root on the host. No tool takes it by default; the caller asks for it (10.7).

@@ -5,7 +5,7 @@ import * as kube from "./kube.lask"
 
 // kubectl, configured by its parameters.
 //
-// The image is #alpine/k8s:1.37.0 unless --image names another: its tag
+// The image is #alpine/k8s:1.37.3 unless --image names another: its tag
 // follows kubectl's release, and it carries Helm, Kustomize, the AWS CLI
 // and eksctl beside it, so a kubeconfig whose user runs `aws eks
 // get-token` works with `with = [aws.setup(...)]`. It has no
@@ -28,7 +28,7 @@ import * as kube from "./kube.lask"
 // @return The environment, for `command { "kubectl" } on ...` or `$[...]`.
 // @example lask eval kubectl.env --kubeconfig /home/me/.kube/config
 env(
-  --image: Environment = #alpine/k8s:1.37.0,
+  --image: Environment = #alpine/k8s:1.37.3,
   --kubeconfig: String | Null = null,
   --context: String | Null = null,
   --namespace: DnsLabel | Null = null,

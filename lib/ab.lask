@@ -3,7 +3,7 @@
 import { BaseAccess, Egress, ToolSetup, layered_env, layered_volumes } from "./common.lask"
 
 // ApacheBench, from the Apache HTTP Server image,
-// httpd:2.4.68-alpine3.24 by default.
+// httpd:2.4.72-alpine3.25 by default.
 //
 // @param image        The image to run; another release is passed as image = #httpd:<tag>.
 // @param network      The container's network: a Compose network, or "host".
@@ -14,7 +14,7 @@ import { BaseAccess, Egress, ToolSetup, layered_env, layered_volumes } from "./c
 // @return The environment, for `command { "ab" } on ...` or `$[...]`.
 // @example lask eval ab.env --network host
 env(
-  --image: Environment = #httpd:2.4.68-alpine3.24,
+  --image: Environment = #httpd:2.4.72-alpine3.25,
   --network: String | Null = null,
   --base_access: BaseAccess | Null = null,
   --egress: Array<Egress> | Null = null,
@@ -80,10 +80,14 @@ internal ab_command: CommandSchema = {
   }
 }
 
-// The command schemas of ab (lask spec ch. 5) for the httpd 2.4.68 image (ab 2.3),
+// The command schemas of ab (lask spec ch. 5) for the httpd 2.4.72 image (ab 2.3),
 // the release in env()'s default image.
-schema_2_4_68: Map<CommandSchema> = { "ab": ab_command }
+schema_2_4_72: Map<CommandSchema> = { "ab": ab_command }
+
+// The same for the httpd 2.4.68 image, the release before: its help lists the
+// options of 2.4.72, so the schemas are too.
+schema_2_4_68: Map<CommandSchema> = schema_2_4_72
 
 // The command schemas of the release in env()'s default image: the
 // ones a command string that runs these words is checked against.
-schema: Map<CommandSchema> = schema_2_4_68
+schema: Map<CommandSchema> = schema_2_4_72

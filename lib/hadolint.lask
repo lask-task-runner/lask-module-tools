@@ -2,7 +2,7 @@
 
 import { BaseAccess, Egress, ToolSetup, layered_env, layered_volumes } from "./common.lask"
 
-// hadolint, the Dockerfile linter, hadolint/hadolint:v2.15.1-alpine by
+// hadolint, the Dockerfile linter, hadolint/hadolint:v2.16.1-alpine by
 // default. A .hadolint.yaml in the project configures it.
 //
 // @param image        The image to run; another release is passed as image = #hadolint/hadolint:<tag>.
@@ -13,7 +13,7 @@ import { BaseAccess, Egress, ToolSetup, layered_env, layered_volumes } from "./c
 // @return The environment, for `command { "hadolint" } on ...` or `$[...]`.
 // @example lask eval hadolint.env
 env(
-  --image: Environment = #hadolint/hadolint:v2.15.1-alpine,
+  --image: Environment = #hadolint/hadolint:v2.16.1-alpine,
   --base_access: BaseAccess | Null = null,
   --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
@@ -27,7 +27,7 @@ env(
 
 command { "hadolint" } on env() schema schema
 
-// The command schema of hadolint 2.15.1, read from its help and checked against
+// The command schema of hadolint 2.16.1, read from its help and checked against
 // the program: every option it lists is one the program accepts.
 internal hadolint_command: CommandSchema = {
   root: {
@@ -56,10 +56,14 @@ internal hadolint_command: CommandSchema = {
   }
 }
 
-// The command schemas of hadolint (lask spec ch. 5) for Hadolint 2.15.1,
+// The command schemas of hadolint (lask spec ch. 5) for Hadolint 2.16.1,
 // the release in env()'s default image.
-schema_2_15_1: Map<CommandSchema> = { "hadolint": hadolint_command }
+schema_2_16_1: Map<CommandSchema> = { "hadolint": hadolint_command }
+
+// The same for Hadolint 2.15.1, the release before: its help lists the
+// options of 2.16.1, so the schemas are too.
+schema_2_15_1: Map<CommandSchema> = schema_2_16_1
 
 // The command schemas of the release in env()'s default image: the
 // ones a command string that runs these words is checked against.
-schema: Map<CommandSchema> = schema_2_15_1
+schema: Map<CommandSchema> = schema_2_16_1

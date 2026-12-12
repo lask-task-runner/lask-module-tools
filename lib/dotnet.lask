@@ -4,7 +4,7 @@ import { BaseAccess, Egress, ToolSetup, in_cache, layered_env, layered_volumes, 
 
 // The .NET SDK, configured by its parameters.
 //
-// The image is #mcr.microsoft.com/dotnet/sdk:10.0.401-alpine3.24 (.NET 10,
+// The image is #mcr.microsoft.com/dotnet/sdk:10.0.405-alpine3.25 (.NET 10,
 // an LTS release) unless --image names another. `lask sync` pulls and pins
 // whichever image is used (lask spec 10.3); a run never pulls.
 //
@@ -20,7 +20,7 @@ import { BaseAccess, Egress, ToolSetup, in_cache, layered_env, layered_volumes, 
 // @return The environment, for `command { "dotnet" } on ...` or `$[...]`.
 // @example lask eval dotnet.env --cache_dir /tmp/cache
 env(
-  --image: Environment = #mcr.microsoft.com/dotnet/sdk:10.0.401-alpine3.24,
+  --image: Environment = #mcr.microsoft.com/dotnet/sdk:10.0.405-alpine3.25,
   --cache_dir: String | Null = null,
   --base_access: BaseAccess | Null = null,
   --egress: Array<Egress> | Null = null,
@@ -41,7 +41,7 @@ env(
 // .NET works as it is, so its command word is exported.
 command { "dotnet" } on env() schema schema
 
-// The command schema of dotnet 10.0.401, read from its help and checked against
+// The command schema of dotnet 10.0.405, read from its help and checked against
 // the program: every option it lists is one the program accepts.
 internal dotnet_command: CommandSchema = {
   root: {
@@ -156,10 +156,10 @@ internal dotnet_command: CommandSchema = {
   }
 }
 
-// The command schemas of dotnet (lask spec ch. 5) for .NET SDK 10.0.401,
+// The command schemas of dotnet (lask spec ch. 5) for .NET SDK 10.0.405,
 // the release in env()'s default image.
-schema_10_0_401: Map<CommandSchema> = { "dotnet": dotnet_command }
+schema_10_0_405: Map<CommandSchema> = { "dotnet": dotnet_command }
 
 // The command schemas of the release in env()'s default image: the
 // ones a command string that runs these words is checked against.
-schema: Map<CommandSchema> = schema_10_0_401
+schema: Map<CommandSchema> = schema_10_0_405

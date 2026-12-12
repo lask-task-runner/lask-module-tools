@@ -5,7 +5,7 @@ import { BaseAccess, Egress, ToolSetup, layered_env, layered_volumes, vars } fro
 // Robot Framework, with RequestsLibrary for API tests.
 //
 // There is no official image, so the image is built from
-// lib/images/robot/Dockerfile: Robot Framework 7.5 and RequestsLibrary
+// lib/images/robot/Dockerfile: Robot Framework 7.5.1 and RequestsLibrary
 // 0.9.7 on the Python image of python.env(). It takes no --image, and
 // `lask sync` builds it. Another library is installed in the same command,
 // `pip install -r requirements.txt && robot tests`; a browser library is
@@ -36,7 +36,7 @@ env(
 
 command { "robot", "rebot", "libdoc" } on env() schema schema
 
-// The command schema of robot 7.5, read from its help and checked against
+// The command schema of robot 7.5.1, read from its help and checked against
 // the program: every option it lists is one the program accepts.
 internal robot_command: CommandSchema = {
   root: {
@@ -109,7 +109,7 @@ internal robot_command: CommandSchema = {
   }
 }
 
-// The command schema of rebot 7.5, read from its help and checked against
+// The command schema of rebot 7.5.1, read from its help and checked against
 // the program: every option it lists is one the program accepts.
 internal rebot_command: CommandSchema = {
   root: {
@@ -184,10 +184,14 @@ internal libdoc_command: CommandSchema = {
   }
 }
 
-// The command schemas of robot, rebot, libdoc (lask spec ch. 5) for Robot Framework 7.5,
+// The command schemas of robot, rebot, libdoc (lask spec ch. 5) for Robot Framework 7.5.1,
 // the release in env()'s default image.
-schema_7_5: Map<CommandSchema> = { "robot": robot_command, "rebot": rebot_command, "libdoc": libdoc_command }
+schema_7_5_1: Map<CommandSchema> = { "robot": robot_command, "rebot": rebot_command, "libdoc": libdoc_command }
+
+// The same for Robot Framework 7.5, the release before: its help lists the
+// options of 7.5.1, so the schemas are too.
+schema_7_5: Map<CommandSchema> = schema_7_5_1
 
 // The command schemas of the release in env()'s default image: the
 // ones a command string that runs these words is checked against.
-schema: Map<CommandSchema> = schema_7_5
+schema: Map<CommandSchema> = schema_7_5_1

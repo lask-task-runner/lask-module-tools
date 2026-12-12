@@ -25,7 +25,7 @@ setup(
   volumes: []
 }
 
-// The Vault CLI, hashicorp/vault:1.21.4 by default.
+// The Vault CLI, hashicorp/vault:2.2.2 by default.
 //
 // @param image        The image to run; another release is passed as image = #hashicorp/vault:<tag>.
 // @param addr         VAULT_ADDR.
@@ -39,7 +39,7 @@ setup(
 // @return The environment, for `command { "vault" } on ...` or `$[...]`.
 // @example lask eval vault.env --addr https://vault.example.com:8200
 env(
-  --image: Environment = #hashicorp/vault:1.21.4,
+  --image: Environment = #hashicorp/vault:2.2.2,
   --addr: String | Null = null,
   --token!!: String | Null = null,
   --namespace: String | Null = null,
