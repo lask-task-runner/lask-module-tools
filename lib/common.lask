@@ -10,7 +10,7 @@ import { assumed } from "types"
 // What one tool needs from an environment it runs in, for another
 // tool's environment to carry: the Terraform AWS provider needs what
 // the AWS CLI needs. Pass it to a tool's `--with`.
-type ToolSetup = Record<env: Map<String>, volumes: Array<String>>
+type ToolSetup = Record<env: Map<String, String>, volumes: Array<String>>
 
 // The refined types of the parameters, from lask-module-types, in the
 // assumed mode (`where!!`): a caller passes on a value it has not
@@ -54,7 +54,7 @@ home(path: String): String = "#{get_env("HOME")}/#{path}"
 
 // Drops the entries left null, so an argument that was not given sets
 // nothing. "" is a value: it sets its variable to the empty string.
-vars(m: Map<String | Null>): Map<String> =
+vars(m: Map<String, String | Null>): Map<String, String> =
   cast(from_entries(filter(entries(m), \(e: Record<key: String, value: String | Null>) -> e.value != null)))
 
 // A host directory mounted at target, or no mount when dir is null.
@@ -83,12 +83,12 @@ internal java_proxy: String = "-Dhttp.proxyHost=lask-egress-proxy -Dhttp.proxyPo
 // caller said most specifically; --extra_env sits below --with so it
 // can override a default but cannot undo a credential a setup supplies.
 layered_env(
-  defaults: Map<String>,
-  extra: Map<String>,
+  defaults: Map<String, String>,
+  extra: Map<String, String>,
   with: Array<ToolSetup>,
-  own: Map<String>
-): Map<String> =
-  merge(reduce(with, merge(defaults, extra), \(acc: Map<String>, s: ToolSetup) -> merge(acc, s.env)), own)
+  own: Map<String, String>
+): Map<String, String> =
+  merge(reduce(with, merge(defaults, extra), \(acc: Map<String, String>, s: ToolSetup) -> merge(acc, s.env)), own)
 
 // The mounts of an environment: those of each setup, then its own.
 layered_volumes(with: Array<ToolSetup>, own: Array<String>): Array<String> =
@@ -123,7 +123,7 @@ flag(b: Bool | Null): String | Null = case (b) {
 // the revision, gitleaks reading history. The configuration is carried
 // in GIT_CONFIG_* variables, which git_setup replaces as a whole and
 // always starts with this entry.
-git_trust(): Map<String> = {
+git_trust(): Map<String, String> = {
   "GIT_CONFIG_COUNT": "1",
   "GIT_CONFIG_KEY_0": "safe.directory",
   "GIT_CONFIG_VALUE_0": "*"
@@ -131,12 +131,12 @@ git_trust(): Map<String> = {
 
 // Each entry of m under its key with prefix before it: Terraform's
 // TF_VAR_<name>, Packer's PKR_VAR_<name>.
-prefixed(prefix: String, m: Map<String>): Map<String> =
+prefixed(prefix: String, m: Map<String, String>): Map<String, String> =
   from_entries(map(entries(m), \(e: Record<key: String, value: String>) -> { key: "#{prefix}#{e.key}", value: e.value }))
 
 // The variables Terraform and OpenTofu read, from the parameters they
 // share.
-tf_env(workspace: String | Null, log: String | Null, variables: Map<String>, cache_dir: String | Null): Map<String> =
+tf_env(workspace: String | Null, log: String | Null, variables: Map<String, String>, cache_dir: String | Null): Map<String, String> =
   merge(prefixed("TF_VAR_", variables), vars({
     "TF_WORKSPACE": workspace,
     "TF_LOG": log,

@@ -23,7 +23,7 @@ env(
   --base_access: BaseAccess | Null = null,
   --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
-  --extra_env: Map<String> = {}
+  --extra_env: Map<String, String> = {}
 ): Runnable = #./images/anchore/Dockerfile{
   env: layered_env(
     { "GRYPE_CHECK_FOR_APP_UPDATE": "false" },
@@ -93,12 +93,12 @@ internal grype_command: CommandSchema = {
 
 // The command schemas of grype (lask spec ch. 5) for Grype 0.122.1,
 // the release in env()'s default image.
-schema_0_122_1: Map<CommandSchema> = { "grype": grype_command }
+schema_0_122_1: Map<String, CommandSchema> = { "grype": grype_command }
 
 // The same for Grype 0.119.0, the release before: its help lists the
 // options of 0.122.1, so the schemas are too.
-schema_0_119_0: Map<CommandSchema> = schema_0_122_1
+schema_0_119_0: Map<String, CommandSchema> = schema_0_122_1
 
 // The command schemas of the release in env()'s default image: the
 // ones a command string that runs these words is checked against.
-schema: Map<CommandSchema> = schema_0_122_1
+schema: Map<String, CommandSchema> = schema_0_122_1

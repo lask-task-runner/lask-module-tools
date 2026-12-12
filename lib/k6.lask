@@ -21,7 +21,7 @@ env(
   --base_access: BaseAccess | Null = null,
   --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
-  --extra_env: Map<String> = {}
+  --extra_env: Map<String, String> = {}
 ): Runnable = runnable(image,
   env = layered_env({ "K6_NO_USAGE_REPORT": "true" }, extra_env, with, vars({ "K6_CLOUD_TOKEN": cloud_token })),
   volumes = layered_volumes(with, []),
@@ -77,8 +77,8 @@ internal k6_command: CommandSchema = {
 
 // The command schemas of k6 (lask spec ch. 5) for k6 2.4.0,
 // the release in env()'s default image.
-schema_2_4_0: Map<CommandSchema> = { "k6": k6_command }
+schema_2_4_0: Map<String, CommandSchema> = { "k6": k6_command }
 
 // The command schemas of the release in env()'s default image: the
 // ones a command string that runs these words is checked against.
-schema: Map<CommandSchema> = schema_2_4_0
+schema: Map<String, CommandSchema> = schema_2_4_0

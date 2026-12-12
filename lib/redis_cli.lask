@@ -25,7 +25,7 @@ env(
   --base_access: BaseAccess | Null = null,
   --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
-  --extra_env: Map<String> = {}
+  --extra_env: Map<String, String> = {}
 ): Runnable = runnable(image,
   env = layered_env({}, extra_env, with, vars({ "REDISCLI_AUTH": password })),
   volumes = layered_volumes(with, []),

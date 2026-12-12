@@ -23,7 +23,7 @@ env(
   --base_access: BaseAccess | Null = null,
   --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
-  --extra_env: Map<String> = {}
+  --extra_env: Map<String, String> = {}
 ): Runnable = #./images/unix/Dockerfile{
   env: layered_env(
     merge({ "GLAB_CHECK_UPDATE": "false", "GLAB_NO_PROMPT": "true" }, git_trust()),

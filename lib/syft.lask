@@ -15,7 +15,7 @@ env(
   --base_access: BaseAccess | Null = null,
   --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
-  --extra_env: Map<String> = {}
+  --extra_env: Map<String, String> = {}
 ): Runnable = #./images/anchore/Dockerfile{
   env: layered_env({ "SYFT_CHECK_FOR_APP_UPDATE": "false" }, extra_env, with, {}),
   volumes: layered_volumes(with, []),
@@ -76,12 +76,12 @@ internal syft_command: CommandSchema = {
 
 // The command schemas of syft (lask spec ch. 5) for Syft 1.57.2,
 // the release in env()'s default image.
-schema_1_57_2: Map<CommandSchema> = { "syft": syft_command }
+schema_1_57_2: Map<String, CommandSchema> = { "syft": syft_command }
 
 // The same for Syft 1.52.0, the release before: its help lists the
 // options of 1.57.2, so the schemas are too.
-schema_1_52_0: Map<CommandSchema> = schema_1_57_2
+schema_1_52_0: Map<String, CommandSchema> = schema_1_57_2
 
 // The command schemas of the release in env()'s default image: the
 // ones a command string that runs these words is checked against.
-schema: Map<CommandSchema> = schema_1_57_2
+schema: Map<String, CommandSchema> = schema_1_57_2

@@ -18,7 +18,7 @@ env(
   --base_access: BaseAccess | Null = null,
   --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
-  --extra_env: Map<String> = {}
+  --extra_env: Map<String, String> = {}
 ): Runnable = runnable(image,
   env = layered_env({}, extra_env, with, {}),
   volumes = layered_volumes(with, []),
@@ -81,8 +81,8 @@ internal grpcurl_command: CommandSchema = {
 
 // The command schemas of grpcurl (lask spec ch. 5) for grpcurl 1.9.3,
 // the release in env()'s default image.
-schema_1_9_3: Map<CommandSchema> = { "grpcurl": grpcurl_command }
+schema_1_9_3: Map<String, CommandSchema> = { "grpcurl": grpcurl_command }
 
 // The command schemas of the release in env()'s default image: the
 // ones a command string that runs these words is checked against.
-schema: Map<CommandSchema> = schema_1_9_3
+schema: Map<String, CommandSchema> = schema_1_9_3

@@ -25,7 +25,7 @@ env(
   --base_access: BaseAccess | Null = null,
   --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
-  --extra_env: Map<String> = {}
+  --extra_env: Map<String, String> = {}
 ): Runnable = runnable(image,
   env = layered_env(
     { "DOTNET_CLI_TELEMETRY_OPTOUT": "1", "DOTNET_NOLOGO": "1" },
@@ -158,8 +158,8 @@ internal dotnet_command: CommandSchema = {
 
 // The command schemas of dotnet (lask spec ch. 5) for .NET SDK 10.0.405,
 // the release in env()'s default image.
-schema_10_0_405: Map<CommandSchema> = { "dotnet": dotnet_command }
+schema_10_0_405: Map<String, CommandSchema> = { "dotnet": dotnet_command }
 
 // The command schemas of the release in env()'s default image: the
 // ones a command string that runs these words is checked against.
-schema: Map<CommandSchema> = schema_10_0_405
+schema: Map<String, CommandSchema> = schema_10_0_405

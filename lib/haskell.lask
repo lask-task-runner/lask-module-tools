@@ -26,7 +26,7 @@ env(
   --base_access: BaseAccess | Null = null,
   --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
-  --extra_env: Map<String> = {}
+  --extra_env: Map<String, String> = {}
 ): Runnable = runnable(image,
   env = layered_env(
     git_trust(),
@@ -3022,8 +3022,8 @@ internal runghc_command: CommandSchema = {
 
 // The command schemas of ghc, ghci, cabal, stack, runghc (lask spec ch. 5) for GHC 9.14.1,
 // the release in env()'s default image.
-schema_9_14_1: Map<CommandSchema> = { "ghc": ghc_command, "ghci": ghc_command, "cabal": cabal_command, "stack": stack_command, "runghc": runghc_command }
+schema_9_14_1: Map<String, CommandSchema> = { "ghc": ghc_command, "ghci": ghc_command, "cabal": cabal_command, "stack": stack_command, "runghc": runghc_command }
 
 // The command schemas of the release in env()'s default image: the
 // ones a command string that runs these words is checked against.
-schema: Map<CommandSchema> = schema_9_14_1
+schema: Map<String, CommandSchema> = schema_9_14_1

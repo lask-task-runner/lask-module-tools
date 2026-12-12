@@ -28,7 +28,7 @@ env(
   --base_access: BaseAccess | Null = null,
   --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
-  --extra_env: Map<String> = {}
+  --extra_env: Map<String, String> = {}
 ): Runnable = runnable(image,
   env = layered_env(
     { "DENO_NO_UPDATE_CHECK": "1", "DENO_NO_PROMPT": "1" },
@@ -121,12 +121,12 @@ internal deno_command: CommandSchema = {
 
 // The command schemas of deno (lask spec ch. 5) for Deno 2.9.9,
 // the release in env()'s default image.
-schema_2_9_9: Map<CommandSchema> = { "deno": deno_command }
+schema_2_9_9: Map<String, CommandSchema> = { "deno": deno_command }
 
 // The same for Deno 2.9.7, the release before: its help lists the
 // options of 2.9.9, so the schemas are too.
-schema_2_9_7: Map<CommandSchema> = schema_2_9_9
+schema_2_9_7: Map<String, CommandSchema> = schema_2_9_9
 
 // The command schemas of the release in env()'s default image: the
 // ones a command string that runs these words is checked against.
-schema: Map<CommandSchema> = schema_2_9_9
+schema: Map<String, CommandSchema> = schema_2_9_9

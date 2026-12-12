@@ -27,7 +27,7 @@ env(
   --base_access: BaseAccess | Null = null,
   --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
-  --extra_env: Map<String> = {}
+  --extra_env: Map<String, String> = {}
 ): Runnable = #./images/unix/Dockerfile{
   env: layered_env({}, extra_env, with, {}),
   volumes: layered_volumes(with, []),
@@ -1303,12 +1303,12 @@ internal openssl_command: CommandSchema = {
 
 // The command schemas of curl, wget, jq, envsubst, tar, gzip, xz, bzip2, zip, unzip, rsync, yq, openssl (lask spec ch. 5) for the packages of Alpine 3.25 the unix image was built with,
 // the release in env()'s default image.
-schema_alpine_3_25: Map<CommandSchema> = { "curl": curl_command, "wget": wget_command, "jq": jq_command, "envsubst": envsubst_command, "tar": tar_command, "gzip": gzip_command, "xz": xz_command, "bzip2": bzip2_command, "zip": zip_command, "unzip": unzip_command, "rsync": rsync_command, "yq": yq_command, "openssl": openssl_command }
+schema_alpine_3_25: Map<String, CommandSchema> = { "curl": curl_command, "wget": wget_command, "jq": jq_command, "envsubst": envsubst_command, "tar": tar_command, "gzip": gzip_command, "xz": xz_command, "bzip2": bzip2_command, "zip": zip_command, "unzip": unzip_command, "rsync": rsync_command, "yq": yq_command, "openssl": openssl_command }
 
 // The same for the packages of Alpine 3.24, the release before: their
 // help lists the options of Alpine 3.25's, so the schemas are too.
-schema_alpine_3_24: Map<CommandSchema> = schema_alpine_3_25
+schema_alpine_3_24: Map<String, CommandSchema> = schema_alpine_3_25
 
 // The command schemas of the release in env()'s default image: the
 // ones a command string that runs these words is checked against.
-schema: Map<CommandSchema> = schema_alpine_3_25
+schema: Map<String, CommandSchema> = schema_alpine_3_25

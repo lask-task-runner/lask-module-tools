@@ -27,7 +27,7 @@ env(
   --base_access: BaseAccess | Null = null,
   --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
-  --extra_env: Map<String> = {}
+  --extra_env: Map<String, String> = {}
 ): Runnable = runnable(image,
   env = layered_env(
     {},
@@ -127,12 +127,12 @@ internal gradle_command: CommandSchema = {
 
 // The command schemas of gradle (lask spec ch. 5) for Gradle 9.9.4,
 // the release in env()'s default image.
-schema_9_9_4: Map<CommandSchema> = { "gradle": gradle_command }
+schema_9_9_4: Map<String, CommandSchema> = { "gradle": gradle_command }
 
 // The same for Gradle 9.8.0, the release before: its help lists the
 // options of 9.9.4, so the schemas are too.
-schema_9_8_0: Map<CommandSchema> = schema_9_9_4
+schema_9_8_0: Map<String, CommandSchema> = schema_9_9_4
 
 // The command schemas of the release in env()'s default image: the
 // ones a command string that runs these words is checked against.
-schema: Map<CommandSchema> = schema_9_9_4
+schema: Map<String, CommandSchema> = schema_9_9_4

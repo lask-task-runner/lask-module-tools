@@ -18,7 +18,7 @@ env(
   --base_access: BaseAccess | Null = null,
   --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
-  --extra_env: Map<String> = {}
+  --extra_env: Map<String, String> = {}
 ): Runnable = runnable(image,
   env = layered_env(git_trust(), extra_env, with, {}),
   volumes = layered_volumes(with, []),
@@ -74,8 +74,8 @@ internal gitleaks_command: CommandSchema = {
 
 // The command schemas of gitleaks (lask spec ch. 5) for Gitleaks 8.30.1,
 // the release in env()'s default image.
-schema_8_30_1: Map<CommandSchema> = { "gitleaks": gitleaks_command }
+schema_8_30_1: Map<String, CommandSchema> = { "gitleaks": gitleaks_command }
 
 // The command schemas of the release in env()'s default image: the
 // ones a command string that runs these words is checked against.
-schema: Map<CommandSchema> = schema_8_30_1
+schema: Map<String, CommandSchema> = schema_8_30_1

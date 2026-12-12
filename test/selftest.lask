@@ -46,11 +46,11 @@ internal expect(name: String, ok: Bool): String =
 
 // An expected setup. A record literal alone would be inferred as a
 // record of its own fields; the parameters give it the setup's type.
-internal setup(env: Map<String>, volumes: Array<String>): ToolSetup = { env: env, volumes: volumes }
+internal setup(env: Map<String, String>, volumes: Array<String>): ToolSetup = { env: env, volumes: volumes }
 
 // What a tool that runs Git in the mounted project sets: it trusts the
 // project (safe.directory).
-internal trusted(): Map<String> = {
+internal trusted(): Map<String, String> = {
   "GIT_CONFIG_COUNT": "1",
   "GIT_CONFIG_KEY_0": "safe.directory",
   "GIT_CONFIG_VALUE_0": "*"

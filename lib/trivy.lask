@@ -32,7 +32,7 @@ env(
   --base_access: BaseAccess | Null = null,
   --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
-  --extra_env: Map<String> = {}
+  --extra_env: Map<String, String> = {}
 ): Runnable = runnable(image,
   env = layered_env(
     merge({ "TRIVY_NO_PROGRESS": "true" }, git_trust()),
@@ -133,12 +133,12 @@ internal trivy_command: CommandSchema = {
 
 // The command schemas of trivy (lask spec ch. 5) for Trivy 0.77.0,
 // the release in env()'s default image.
-schema_0_77_0: Map<CommandSchema> = { "trivy": trivy_command }
+schema_0_77_0: Map<String, CommandSchema> = { "trivy": trivy_command }
 
 // The same for Trivy 0.74.0, the release before: its help lists the
 // options of 0.77.0, so the schemas are too.
-schema_0_74_0: Map<CommandSchema> = schema_0_77_0
+schema_0_74_0: Map<String, CommandSchema> = schema_0_77_0
 
 // The command schemas of the release in env()'s default image: the
 // ones a command string that runs these words is checked against.
-schema: Map<CommandSchema> = schema_0_77_0
+schema: Map<String, CommandSchema> = schema_0_77_0

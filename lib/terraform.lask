@@ -30,12 +30,12 @@ env(
   --image: Environment = #hashicorp/terraform:1.17.3,
   --workspace: String | Null = null,
   --log: String | Null = null,
-  --variables: Map<String> = {},
+  --variables: Map<String, String> = {},
   --cache_dir: String | Null = null,
   --base_access: BaseAccess | Null = null,
   --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
-  --extra_env: Map<String> = {}
+  --extra_env: Map<String, String> = {}
 ): Runnable = runnable(image,
   env = layered_env(
     { "TF_IN_AUTOMATION": "1", "TF_INPUT": "0" },
