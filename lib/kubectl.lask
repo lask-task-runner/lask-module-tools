@@ -36,7 +36,7 @@ env(
   --base_access: BaseAccess | Null = null,
   --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
-  --extra_env: Map<String> = {}
+  --extra_env: Map<String, String> = {}
 ): Runnable = do {
   own = kube.setup(kubeconfig = kubeconfig, context = context, namespace = namespace)
   runnable(image,

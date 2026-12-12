@@ -25,12 +25,12 @@ import { BaseAccess, Egress, ToolSetup, in_cache, layered_env, layered_volumes, 
 env(
   --image: Environment = #hashicorp/packer:1.16.3,
   --log: String | Null = null,
-  --variables: Map<String> = {},
+  --variables: Map<String, String> = {},
   --cache_dir: String | Null = null,
   --base_access: BaseAccess | Null = null,
   --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
-  --extra_env: Map<String> = {}
+  --extra_env: Map<String, String> = {}
 ): Runnable = runnable(image,
   env = layered_env(
     { "CHECKPOINT_DISABLE": "1" },

@@ -20,7 +20,7 @@ env(
   --base_access: BaseAccess | Null = null,
   --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
-  --extra_env: Map<String> = {}
+  --extra_env: Map<String, String> = {}
 ): Runnable = runnable(image,
   env = layered_env(git_trust(), extra_env, with, vars({ "BC_API_KEY": api_key })),
   volumes = layered_volumes(with, []),
@@ -104,12 +104,12 @@ internal checkov_command: CommandSchema = {
 
 // The command schemas of checkov (lask spec ch. 5) for Checkov 3.4.14,
 // the release in env()'s default image.
-schema_3_4_14: Map<CommandSchema> = { "checkov": checkov_command }
+schema_3_4_14: Map<String, CommandSchema> = { "checkov": checkov_command }
 
 // The same for Checkov 3.3.19, the release before: its help lists the
 // options of 3.4.14, so the schemas are too.
-schema_3_3_19: Map<CommandSchema> = schema_3_4_14
+schema_3_3_19: Map<String, CommandSchema> = schema_3_4_14
 
 // The command schemas of the release in env()'s default image: the
 // ones a command string that runs these words is checked against.
-schema: Map<CommandSchema> = schema_3_4_14
+schema: Map<String, CommandSchema> = schema_3_4_14

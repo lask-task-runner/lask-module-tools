@@ -17,7 +17,7 @@ env(
   --base_access: BaseAccess | Null = null,
   --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
-  --extra_env: Map<String> = {}
+  --extra_env: Map<String, String> = {}
 ): Runnable = runnable(image,
   env = layered_env({}, extra_env, with, {}),
   volumes = layered_volumes(with, []),
@@ -59,8 +59,8 @@ internal actionlint_command: CommandSchema = {
 
 // The command schemas of actionlint (lask spec ch. 5) for actionlint 1.7.12,
 // the release in env()'s default image.
-schema_1_7_12: Map<CommandSchema> = { "actionlint": actionlint_command }
+schema_1_7_12: Map<String, CommandSchema> = { "actionlint": actionlint_command }
 
 // The command schemas of the release in env()'s default image: the
 // ones a command string that runs these words is checked against.
-schema: Map<CommandSchema> = schema_1_7_12
+schema: Map<String, CommandSchema> = schema_1_7_12

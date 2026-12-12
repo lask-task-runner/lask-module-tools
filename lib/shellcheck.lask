@@ -18,7 +18,7 @@ env(
   --base_access: BaseAccess | Null = null,
   --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
-  --extra_env: Map<String> = {}
+  --extra_env: Map<String, String> = {}
 ): Runnable = runnable(image,
   env = layered_env({}, extra_env, with, vars({ "SHELLCHECK_OPTS": opts })),
   volumes = layered_volumes(with, []),
@@ -56,8 +56,8 @@ internal shellcheck_command: CommandSchema = {
 
 // The command schemas of shellcheck (lask spec ch. 5) for ShellCheck 0.12.0,
 // the release in env()'s default image.
-schema_0_12_0: Map<CommandSchema> = { "shellcheck": shellcheck_command }
+schema_0_12_0: Map<String, CommandSchema> = { "shellcheck": shellcheck_command }
 
 // The command schemas of the release in env()'s default image: the
 // ones a command string that runs these words is checked against.
-schema: Map<CommandSchema> = schema_0_12_0
+schema: Map<String, CommandSchema> = schema_0_12_0

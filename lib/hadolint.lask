@@ -17,7 +17,7 @@ env(
   --base_access: BaseAccess | Null = null,
   --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
-  --extra_env: Map<String> = {}
+  --extra_env: Map<String, String> = {}
 ): Runnable = runnable(image,
   env = layered_env({}, extra_env, with, {}),
   volumes = layered_volumes(with, []),
@@ -58,12 +58,12 @@ internal hadolint_command: CommandSchema = {
 
 // The command schemas of hadolint (lask spec ch. 5) for Hadolint 2.16.1,
 // the release in env()'s default image.
-schema_2_16_1: Map<CommandSchema> = { "hadolint": hadolint_command }
+schema_2_16_1: Map<String, CommandSchema> = { "hadolint": hadolint_command }
 
 // The same for Hadolint 2.15.1, the release before: its help lists the
 // options of 2.16.1, so the schemas are too.
-schema_2_15_1: Map<CommandSchema> = schema_2_16_1
+schema_2_15_1: Map<String, CommandSchema> = schema_2_16_1
 
 // The command schemas of the release in env()'s default image: the
 // ones a command string that runs these words is checked against.
-schema: Map<CommandSchema> = schema_2_16_1
+schema: Map<String, CommandSchema> = schema_2_16_1

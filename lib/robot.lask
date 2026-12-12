@@ -25,7 +25,7 @@ env(
   --base_access: BaseAccess | Null = null,
   --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
-  --extra_env: Map<String> = {}
+  --extra_env: Map<String, String> = {}
 ): Runnable = #./images/robot/Dockerfile{
   env: layered_env({ "PYTHONUNBUFFERED": "1" }, extra_env, with, vars({ "ROBOT_OPTIONS": options })),
   volumes: layered_volumes(with, []),
@@ -186,12 +186,12 @@ internal libdoc_command: CommandSchema = {
 
 // The command schemas of robot, rebot, libdoc (lask spec ch. 5) for Robot Framework 7.5.1,
 // the release in env()'s default image.
-schema_7_5_1: Map<CommandSchema> = { "robot": robot_command, "rebot": rebot_command, "libdoc": libdoc_command }
+schema_7_5_1: Map<String, CommandSchema> = { "robot": robot_command, "rebot": rebot_command, "libdoc": libdoc_command }
 
 // The same for Robot Framework 7.5, the release before: its help lists the
 // options of 7.5.1, so the schemas are too.
-schema_7_5: Map<CommandSchema> = schema_7_5_1
+schema_7_5: Map<String, CommandSchema> = schema_7_5_1
 
 // The command schemas of the release in env()'s default image: the
 // ones a command string that runs these words is checked against.
-schema: Map<CommandSchema> = schema_7_5_1
+schema: Map<String, CommandSchema> = schema_7_5_1

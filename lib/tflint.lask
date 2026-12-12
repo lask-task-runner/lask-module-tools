@@ -21,7 +21,7 @@ env(
   --base_access: BaseAccess | Null = null,
   --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
-  --extra_env: Map<String> = {}
+  --extra_env: Map<String, String> = {}
 ): Runnable = runnable(image,
   env = layered_env({}, extra_env, with, vars({ "GITHUB_TOKEN": github_token, "TFLINT_PLUGIN_DIR": in_cache(cache_dir, "tflint") })),
   volumes = layered_volumes(with, mount(cache_dir, "/cache")),
@@ -70,12 +70,12 @@ internal tflint_command: CommandSchema = {
 
 // The command schemas of tflint (lask spec ch. 5) for TFLint 0.66.0,
 // the release in env()'s default image.
-schema_0_66_0: Map<CommandSchema> = { "tflint": tflint_command }
+schema_0_66_0: Map<String, CommandSchema> = { "tflint": tflint_command }
 
 // The same for TFLint 0.64.0, the release before: its help lists the
 // options of 0.66.0, so the schemas are too.
-schema_0_64_0: Map<CommandSchema> = schema_0_66_0
+schema_0_64_0: Map<String, CommandSchema> = schema_0_66_0
 
 // The command schemas of the release in env()'s default image: the
 // ones a command string that runs these words is checked against.
-schema: Map<CommandSchema> = schema_0_66_0
+schema: Map<String, CommandSchema> = schema_0_66_0

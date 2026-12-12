@@ -30,7 +30,7 @@ env(
   --base_access: BaseAccess | Null = null,
   --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
-  --extra_env: Map<String> = {}
+  --extra_env: Map<String, String> = {}
 ): Runnable = #./images/cosign/Dockerfile{
   env: layered_env({ "COSIGN_YES": "true" }, extra_env, with, vars({ "COSIGN_PASSWORD": password })),
   volumes: layered_volumes(with, []),

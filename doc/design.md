@@ -71,9 +71,9 @@ Every parameter is a keyword parameter with a default, so every function can be 
 | Secret | `String \| Null`, marked `!!` | `null` | Not set, and nothing registered for masking (6.10). A value is masked in the command log, including in the environment metadata, whatever the caller passed (12.3). |
 | Host directory to read | `String \| Null` (a host path) | `null` | Not mounted. Mounted read-only when given. |
 | Cache directory | `--cache_dir: String` | `""` | No cache. When given, mounted read-write at `/cache`, and the tool's cache variables point below it. |
-| Tool-specific table | `Map<String>` | `{}` | Nothing. |
+| Tool-specific table | `Map<String, String>` | `{}` | Nothing. |
 | Setups from other tools | `--with: Array<ToolSetup>` | `[]` | Nothing (§4.3). |
-| Anything else | `--extra_env: Map<String>` | `{}` | Nothing. The escape hatch for a variable this module has no parameter for. |
+| Anything else | `--extra_env: Map<String, String>` | `{}` | Nothing. The escape hatch for a variable this module has no parameter for. |
 
 A parameter whose values are a closed set or a fixed form takes a refinement type (4.7) rather than a bare `String`: `--base_access: BaseAccess | Null` (modes `"rw"`, `"ro"`, `"none"`), `--egress: Array<Egress> | Null` (`<host>:<port>`), `PortString` for a port held in a variable, the names of a cloud's regions, Go's targets and Kubernetes namespaces, and a tool's own set where its program defines one — `go.CgoEnabled`, `psql.SSLMode`, `trivy.Severities`, `trivy.ExitCode`. The shared ones are the assumed types of lask-module-types, aliased in `lib/common.lask` under the names this module has exported (`Egress`, `BaseAccess`, `AccessMode`, `PortString`), so one predicate serves every module that takes them; a tool's own set stays in its file. The help of each tool shows the predicate, a value from the command line is checked before anything runs (`E-CLI-USAGE`), and a value from a program when the environment is made (`E-RUNTIME-REFINEMENT`), naming the parameter rather than leaving the failure to the engine or the tool. A variable a program reads leniently — `TF_LOG`, `VAULT_SKIP_VERIFY`, Docker's sizes — is left a `String`: a refinement must never refuse what the program accepts.
 
@@ -97,7 +97,7 @@ Named parameters win because they are the most specific thing the caller said. `
 ### 4.3 Composition: `ToolSetup`
 
 ```lask
-type ToolSetup = Record<env: Map<String>, volumes: Array<String>>
+type ToolSetup = Record<env: Map<String, String>, volumes: Array<String>>
 ```
 
 A tool whose credentials other tools need publishes a second form, `<tool>_setup(...)`, taking the same parameters as its function and returning the variables and mounts instead of an environment. The function is defined over its own setup, so the two cannot drift. A setup carries none of its tool's defaults: `AWS_PAGER` concerns the AWS CLI, not the Terraform provider.
@@ -201,7 +201,7 @@ The access key id is not a `!!` parameter: it identifies a key and is not a secr
 | `--image` | the image, `#hashicorp/terraform:<tag>`; default `#hashicorp/terraform:1.17.3` |
 | `--workspace` | `TF_WORKSPACE` |
 | `--log` | `TF_LOG` |
-| `--variables: Map<String>` | `TF_VAR_<name>` for each entry |
+| `--variables: Map<String, String>` | `TF_VAR_<name>` for each entry |
 | `--cache_dir` | mounts at `/cache`; `TF_PLUGIN_CACHE_DIR=/cache` |
 
 Defaults: `TF_IN_AUTOMATION=1`, `TF_INPUT=0`, so nothing ever waits on a prompt. Provider credentials come in through `--with`.

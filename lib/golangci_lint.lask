@@ -20,7 +20,7 @@ env(
   --base_access: BaseAccess | Null = null,
   --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
-  --extra_env: Map<String> = {}
+  --extra_env: Map<String, String> = {}
 ): Runnable = runnable(image,
   env = layered_env(
     git_trust(),
@@ -78,12 +78,12 @@ internal golangci_lint_command: CommandSchema = {
 
 // The command schemas of golangci-lint (lask spec ch. 5) for golangci-lint 2.16.0,
 // the release in env()'s default image.
-schema_2_16_0: Map<CommandSchema> = { "golangci-lint": golangci_lint_command }
+schema_2_16_0: Map<String, CommandSchema> = { "golangci-lint": golangci_lint_command }
 
 // The same for golangci-lint 2.14.0, the release before: its help lists the
 // options of 2.16.0, so the schemas are too.
-schema_2_14_0: Map<CommandSchema> = schema_2_16_0
+schema_2_14_0: Map<String, CommandSchema> = schema_2_16_0
 
 // The command schemas of the release in env()'s default image: the
 // ones a command string that runs these words is checked against.
-schema: Map<CommandSchema> = schema_2_16_0
+schema: Map<String, CommandSchema> = schema_2_16_0

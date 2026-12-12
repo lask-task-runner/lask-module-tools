@@ -35,7 +35,7 @@ env(
   --base_access: BaseAccess | Null = null,
   --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
-  --extra_env: Map<String> = {}
+  --extra_env: Map<String, String> = {}
 ): Runnable = runnable(image,
   env = layered_env(
     { "npm_config_update_notifier": "false" },
@@ -1325,8 +1325,8 @@ internal node_command: CommandSchema = {
 
 // The command schemas of node (lask spec ch. 5) for Node.js 26.15.0,
 // the release in env()'s default image.
-schema_26_15_0: Map<CommandSchema> = { "node": node_command }
+schema_26_15_0: Map<String, CommandSchema> = { "node": node_command }
 
 // The command schemas of the release in env()'s default image: the
 // ones a command string that runs these words is checked against.
-schema: Map<CommandSchema> = schema_26_15_0
+schema: Map<String, CommandSchema> = schema_26_15_0

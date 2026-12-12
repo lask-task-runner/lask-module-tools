@@ -22,7 +22,7 @@ env(
   --base_access: BaseAccess | Null = null,
   --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
-  --extra_env: Map<String> = {}
+  --extra_env: Map<String, String> = {}
 ): Runnable = runnable(image,
   env = layered_env({}, extra_env, with, vars({ "JAVA_TOOL_OPTIONS": java_options(egress, java_tool_options) })),
   volumes = layered_volumes(with, []),
@@ -232,12 +232,12 @@ internal jar_command: CommandSchema = {
 
 // The command schemas of java, javac, jar (lask spec ch. 5) for Eclipse Temurin 25.0.5,
 // the release in env()'s default image.
-schema_25_0_5: Map<CommandSchema> = { "java": java_command, "javac": javac_command, "jar": jar_command }
+schema_25_0_5: Map<String, CommandSchema> = { "java": java_command, "javac": javac_command, "jar": jar_command }
 
 // The same for Eclipse Temurin 25.0.4, the release before: its help lists the
 // options of 25.0.5, so the schemas are too.
-schema_25_0_4: Map<CommandSchema> = schema_25_0_5
+schema_25_0_4: Map<String, CommandSchema> = schema_25_0_5
 
 // The command schemas of the release in env()'s default image: the
 // ones a command string that runs these words is checked against.
-schema: Map<CommandSchema> = schema_25_0_5
+schema: Map<String, CommandSchema> = schema_25_0_5

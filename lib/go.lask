@@ -45,7 +45,7 @@ env(
   --base_access: BaseAccess | Null = null,
   --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
-  --extra_env: Map<String> = {}
+  --extra_env: Map<String, String> = {}
 ): Runnable = runnable(image,
   env = layered_env(
     merge({ "GOTOOLCHAIN": "local" }, git_trust()),
@@ -297,14 +297,14 @@ internal gofmt_command: CommandSchema = { root: { closed: true, style: "single-d
 
 // The command schemas of go, gofmt (lask spec ch. 5) for Go 1.27.5,
 // the release in env()'s default image.
-schema_1_27_5: Map<CommandSchema> = { "go": go_command, "gofmt": gofmt_command }
+schema_1_27_5: Map<String, CommandSchema> = { "go": go_command, "gofmt": gofmt_command }
 
 // The same for Go 1.27.2 and 1.27.1, the releases before: their `go help`
 // and the flag definitions of their cmd/go are those of 1.27.5, so the
 // schemas are too.
-schema_1_27_2: Map<CommandSchema> = schema_1_27_5
-schema_1_27_1: Map<CommandSchema> = schema_1_27_5
+schema_1_27_2: Map<String, CommandSchema> = schema_1_27_5
+schema_1_27_1: Map<String, CommandSchema> = schema_1_27_5
 
 // The command schemas of the release in env()'s default image: the
 // ones a command string that runs these words is checked against.
-schema: Map<CommandSchema> = schema_1_27_5
+schema: Map<String, CommandSchema> = schema_1_27_5

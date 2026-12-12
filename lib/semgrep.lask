@@ -22,7 +22,7 @@ env(
   --base_access: BaseAccess | Null = null,
   --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
-  --extra_env: Map<String> = {}
+  --extra_env: Map<String, String> = {}
 ): Runnable = runnable(image,
   env = layered_env(
     merge({ "SEMGREP_SEND_METRICS": "off", "SEMGREP_ENABLE_VERSION_CHECK": "0" }, git_trust()),
@@ -183,8 +183,8 @@ internal semgrep_command: CommandSchema = {
 
 // The command schemas of semgrep (lask spec ch. 5) for Semgrep 1.189.0,
 // the release in env()'s default image.
-schema_1_189_0: Map<CommandSchema> = { "semgrep": semgrep_command }
+schema_1_189_0: Map<String, CommandSchema> = { "semgrep": semgrep_command }
 
 // The command schemas of the release in env()'s default image: the
 // ones a command string that runs these words is checked against.
-schema: Map<CommandSchema> = schema_1_189_0
+schema: Map<String, CommandSchema> = schema_1_189_0
