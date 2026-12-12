@@ -4,7 +4,7 @@ import { BaseAccess, Egress, ToolSetup, layered_env, layered_volumes, vars } fro
 
 // Flyway.
 //
-// The image is #flyway/flyway:13.8.0-alpine unless --image names
+// The image is #flyway/flyway:13.14.0-alpine unless --image names
 // another. Flyway reads its connection from
 // the environment, and sends no telemetry
 // (REDGATE_DISABLE_TELEMETRY=true).
@@ -22,7 +22,7 @@ import { BaseAccess, Egress, ToolSetup, layered_env, layered_volumes, vars } fro
 // @return The environment, for `command { "flyway" } on ...` or `$[...]`.
 // @example lask eval flyway.env --url jdbc:postgresql://host.docker.internal:5432/app --user app
 env(
-  --image: Environment = #flyway/flyway:13.8.0-alpine,
+  --image: Environment = #flyway/flyway:13.14.0-alpine,
   --url: String | Null = null,
   --user: String | Null = null,
   --password!!: String | Null = null,

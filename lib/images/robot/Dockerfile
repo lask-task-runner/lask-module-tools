@@ -3,9 +3,9 @@
 #
 # The base and both packages are pinned, so the image is the same
 # wherever it is built.
-FROM python:3.12.14-alpine3.24@sha256:4c47124a8391cb7a9f571164147d154777cf012a4ece5f86097130d7a4478111
+FROM python:3.15.3-alpine3.25@sha256:f45f653bdb4fe612ace86462b88f185fbcd54d2a000bff80be87fc09e1605732
 
-ARG ROBOTFRAMEWORK_VERSION=7.5
+ARG ROBOTFRAMEWORK_VERSION=7.5.1
 ARG REQUESTS_LIBRARY_VERSION=0.9.7
 
 RUN pip install --no-cache-dir --disable-pip-version-check \

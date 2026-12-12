@@ -25,7 +25,7 @@ env(
 
 command { "syft" } on env() schema schema
 
-// The command schema of syft 1.52.0, read from its help and checked against
+// The command schema of syft 1.57.2, read from its help and checked against
 // the program: every option it lists is one the program accepts.
 internal syft_command: CommandSchema = {
   root: {
@@ -74,10 +74,14 @@ internal syft_command: CommandSchema = {
   }
 }
 
-// The command schemas of syft (lask spec ch. 5) for Syft 1.52.0,
+// The command schemas of syft (lask spec ch. 5) for Syft 1.57.2,
 // the release in env()'s default image.
-schema_1_52_0: Map<CommandSchema> = { "syft": syft_command }
+schema_1_57_2: Map<CommandSchema> = { "syft": syft_command }
+
+// The same for Syft 1.52.0, the release before: its help lists the
+// options of 1.57.2, so the schemas are too.
+schema_1_52_0: Map<CommandSchema> = schema_1_57_2
 
 // The command schemas of the release in env()'s default image: the
 // ones a command string that runs these words is checked against.
-schema: Map<CommandSchema> = schema_1_52_0
+schema: Map<CommandSchema> = schema_1_57_2

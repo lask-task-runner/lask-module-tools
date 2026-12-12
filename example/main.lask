@@ -14,7 +14,7 @@ import * as tools from "../main.lask"
 // The amazon/aws-cli release this project runs. It is a head written here,
 // so `lask sync` pulls it and pins its digest in the lock; run it again
 // whenever this changes.
-aws_image = #amazon/aws-cli:2.36.41
+aws_image = #amazon/aws-cli:2.43.7
 
 // Locally: log in on the host first (`aws sso login --profile dev`), then
 // let the container read the result. The environment is evaluated when a

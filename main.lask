@@ -34,7 +34,7 @@ export * as python from "./lib/python.lask"
 export command { "python", "python3", "pip", "pip3" } from "./lib/python.lask"
 
 export * as node from "./lib/node.lask"
-export command { "node", "npm", "npx", "corepack" } from "./lib/node.lask"
+export command { "node", "npm", "npx" } from "./lib/node.lask"
 
 export * as go from "./lib/go.lask"
 export command { "go", "gofmt" } from "./lib/go.lask"
@@ -81,6 +81,7 @@ export * as tofu from "./lib/tofu.lask"
 export * as ansible from "./lib/ansible.lask"
 export * as packer from "./lib/packer.lask"
 export * as pulumi from "./lib/pulumi.lask"
+export * as cdk from "./lib/cdk.lask"
 
 // ---- Database clients: each needs a server --------------------------
 

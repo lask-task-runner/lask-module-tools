@@ -5,7 +5,7 @@ import { BaseAccess, Egress, ToolSetup, in_cache, layered_env, layered_volumes, 
 // Playwright: Node.js with Chromium, Firefox and WebKit and
 // the libraries they need, configured by its parameters.
 //
-// The image is #mcr.microsoft.com/playwright:v1.63.0-noble (Ubuntu
+// The image is #mcr.microsoft.com/playwright:v1.66.0-noble (Ubuntu
 // 24.04) unless --image names another. Pick the tag of the
 // @playwright/test version the project installs: the image carries the
 // browsers of one Playwright release, and another release does not find
@@ -34,7 +34,7 @@ import { BaseAccess, Egress, ToolSetup, in_cache, layered_env, layered_volumes, 
 // @param extra_env    Any other variable, e.g. the base URL the tests read; below --with and the named parameters.
 // @return The environment, for `$[...]` or `command { "npx" } on ...`.
 env(
-  --image: Environment = #mcr.microsoft.com/playwright:v1.63.0-noble,
+  --image: Environment = #mcr.microsoft.com/playwright:v1.66.0-noble,
   --shm_size: String | Null = "1g",
   --registry: String | Null = null,
   --npm_token!!: String | Null = null,

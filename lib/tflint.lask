@@ -2,7 +2,7 @@
 
 import { BaseAccess, Egress, ToolSetup, in_cache, layered_env, layered_volumes, mount, vars } from "./common.lask"
 
-// TFLint, ghcr.io/terraform-linters/tflint:v0.64.0 by default. `tflint
+// TFLint, ghcr.io/terraform-linters/tflint:v0.66.0 by default. `tflint
 // --init` downloads the plugins .tflint.hcl names, from GitHub.
 //
 // @param image         The image to run; another release is passed as image = #ghcr.io/terraform-linters/tflint:<tag>.
@@ -15,7 +15,7 @@ import { BaseAccess, Egress, ToolSetup, in_cache, layered_env, layered_volumes, 
 // @return The environment, for `command { "tflint" } on ...` or `$[...]`.
 // @example lask eval tflint.env --cache_dir /tmp/cache
 env(
-  --image: Environment = #ghcr.io/terraform-linters/tflint:v0.64.0,
+  --image: Environment = #ghcr.io/terraform-linters/tflint:v0.66.0,
   --github_token!!: String | Null = null,
   --cache_dir: String | Null = null,
   --base_access: BaseAccess | Null = null,
@@ -31,7 +31,7 @@ env(
 
 command { "tflint" } on env() schema schema
 
-// The command schema of tflint 0.64.0, read from its help and checked against
+// The command schema of tflint 0.66.0, read from its help and checked against
 // the program: every option it lists is one the program accepts.
 internal tflint_command: CommandSchema = {
   root: {
@@ -68,10 +68,14 @@ internal tflint_command: CommandSchema = {
   }
 }
 
-// The command schemas of tflint (lask spec ch. 5) for TFLint 0.64.0,
+// The command schemas of tflint (lask spec ch. 5) for TFLint 0.66.0,
 // the release in env()'s default image.
-schema_0_64_0: Map<CommandSchema> = { "tflint": tflint_command }
+schema_0_66_0: Map<CommandSchema> = { "tflint": tflint_command }
+
+// The same for TFLint 0.64.0, the release before: its help lists the
+// options of 0.66.0, so the schemas are too.
+schema_0_64_0: Map<CommandSchema> = schema_0_66_0
 
 // The command schemas of the release in env()'s default image: the
 // ones a command string that runs these words is checked against.
-schema: Map<CommandSchema> = schema_0_64_0
+schema: Map<CommandSchema> = schema_0_66_0

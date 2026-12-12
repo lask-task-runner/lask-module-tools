@@ -2,7 +2,7 @@
 
 import { BaseAccess, Egress, ToolSetup, layered_env, layered_volumes, vars } from "./common.lask"
 
-// The 1Password CLI, 1password/op:2.39.0 by default.
+// The 1Password CLI, 1password/op:2.43.0 by default.
 //
 // A container cannot reach the desktop app's integration: authenticate
 // with a service account token, or with a Connect server.
@@ -18,7 +18,7 @@ import { BaseAccess, Egress, ToolSetup, layered_env, layered_volumes, vars } fro
 // @return The environment, for `command { "op" } on ...` or `$[...]`.
 // @example lask eval op.env
 env(
-  --image: Environment = #1password/op:2.39.0,
+  --image: Environment = #1password/op:2.43.0,
   --service_account_token!!: String | Null = null,
   --connect_host: String | Null = null,
   --connect_token!!: String | Null = null,

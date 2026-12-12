@@ -1,12 +1,12 @@
 {
     "images": {
-        "#amazon/aws-cli:2.36.41": {
+        "#amazon/aws-cli:2.43.7": {
             "commands": {
                 "aws": "present"
             },
-            "digest": "sha256:be7c8de0160a2e2269159bc2634c002c85b1a21d6322e2ad513b3f7f48325c99",
+            "digest": "sha256:7c55c4b0a46756763006bc78766dcbcbb30f1642f26a5ec73b31af255bff12bd",
             "kind": "registry",
-            "ref": "amazon/aws-cli:2.36.41"
+            "ref": "amazon/aws-cli:2.43.7"
         },
         "#ghcr.io/lask-task-runner/lask-egress-proxy@sha256:97f1181305de62395aafe7ea5f450a0d10f2e6d1176577b00f6bbe0dc8791c4d": {
             "digest": "sha256:97f1181305de62395aafe7ea5f450a0d10f2e6d1176577b00f6bbe0dc8791c4d",

@@ -1,54 +1,54 @@
 {
     "images": {
-        "#alpine/k8s:1.37.0": {
+        "#alpine/k8s:1.37.3": {
             "commands": {
                 "kustomize": "present"
             },
-            "digest": "sha256:b421c2e9419edb98db39b6ab641669f4db7bb2acf354f22450c6b7e7176d1ff4",
+            "digest": "sha256:13dc944ef9f90986517337e9145e0f25457a825ff2b5c285e06252542326e5aa",
             "kind": "registry",
-            "ref": "alpine/k8s:1.37.0"
+            "ref": "alpine/k8s:1.37.3"
         },
-        "#aquasec/trivy:0.74.0": {
+        "#aquasec/trivy:0.77.0": {
             "commands": {
                 "trivy": "present"
             },
-            "digest": "sha256:62b1e65e8869bc4b4c6aa4fa2b21595256c7c2f6018a9d9ad61caf87187c1969",
+            "digest": "sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36",
             "kind": "registry",
-            "ref": "aquasec/trivy:0.74.0"
+            "ref": "aquasec/trivy:0.77.0"
         },
-        "#bridgecrew/checkov:3.3.19": {
+        "#bridgecrew/checkov:3.4.14": {
             "commands": {
                 "checkov": "present"
             },
-            "digest": "sha256:d3e96adafdb315ca82e792ca8708c01adae85292800fb064c8b309b3d0cb7b80",
+            "digest": "sha256:3f1d4443b31f76a125764803a786f1370a0fe84627d531e8890b7b5d35f73511",
             "kind": "registry",
-            "ref": "bridgecrew/checkov:3.3.19"
+            "ref": "bridgecrew/checkov:3.4.14"
         },
-        "#bufbuild/buf:1.73.0": {
+        "#bufbuild/buf:1.76.0": {
             "commands": {
                 "buf": "present"
             },
-            "digest": "sha256:75d8f756f0919dcded71e67968a91adfe55fe4dd62c4900c57bbfcd7fe625608",
+            "digest": "sha256:d81ef436d89faaffda2f5241ebccc9e4a5a9c3aed626a2dab1a54086b01487ed",
             "kind": "registry",
-            "ref": "bufbuild/buf:1.73.0"
+            "ref": "bufbuild/buf:1.76.0"
         },
-        "#denoland/deno:alpine-2.9.7": {
+        "#denoland/deno:alpine-2.9.9": {
             "commands": {
                 "deno": "present"
             },
-            "digest": "sha256:8ce780168429c4bf5962652e6cbea3fd45254ae902069e90585fb33f74c56968",
+            "digest": "sha256:745ae2e79e43783b1847e2ab2af42d1ce86ae16ac8c48957ced7c227483b4ff4",
             "kind": "registry",
-            "ref": "denoland/deno:alpine-2.9.7"
+            "ref": "denoland/deno:alpine-2.9.9"
         },
-        "#eclipse-temurin:25.0.4.1_1-jdk-noble": {
+        "#eclipse-temurin:25.0.5.1_2-jdk-noble": {
             "commands": {
                 "jar": "present",
                 "java": "present",
                 "javac": "present"
             },
-            "digest": "sha256:a9c5ddd386f629518bd500ecfabf7d1e5d32d7ffed735d5c3b1604ae92c830f4",
+            "digest": "sha256:e1a6ad3d4280bd8c0e501c240b51c85534caf2322a2ae9156fc64ed263f3892f",
             "kind": "registry",
-            "ref": "eclipse-temurin:25.0.4.1_1-jdk-noble"
+            "ref": "eclipse-temurin:25.0.5.1_2-jdk-noble"
         },
         "#fullstorydev/grpcurl:v1.9.3-alpine": {
             "commands": {
@@ -70,64 +70,69 @@
             "kind": "registry",
             "ref": "gcc:16.2.0"
         },
-        "#ghcr.io/astral-sh/ruff:0.16.9-alpine": {
+        "#ghcr.io/astral-sh/ruff:0.17.7-alpine": {
             "commands": {
                 "ruff": "present"
             },
-            "digest": "sha256:8aae98e9eca908e8af82d7bfea421dd6d89f92cf2b4e3c200752f5b221f0427b",
+            "digest": "sha256:cacb927e2c8f4fbbc9360f158268ada63bbd9b6dc8ee60ba22bb36d9ad5d5f83",
             "kind": "registry",
-            "ref": "ghcr.io/astral-sh/ruff:0.16.9-alpine"
+            "ref": "ghcr.io/astral-sh/ruff:0.17.7-alpine"
         },
-        "#ghcr.io/terraform-linters/tflint:v0.64.0": {
+        "#ghcr.io/lask-task-runner/lask-egress-proxy@sha256:97f1181305de62395aafe7ea5f450a0d10f2e6d1176577b00f6bbe0dc8791c4d": {
+            "digest": "sha256:97f1181305de62395aafe7ea5f450a0d10f2e6d1176577b00f6bbe0dc8791c4d",
+            "kind": "registry",
+            "ref": "ghcr.io/lask-task-runner/lask-egress-proxy@sha256:97f1181305de62395aafe7ea5f450a0d10f2e6d1176577b00f6bbe0dc8791c4d"
+        },
+        "#ghcr.io/terraform-linters/tflint:v0.66.0": {
             "commands": {
                 "tflint": "present"
             },
-            "digest": "sha256:1c595f42d794c32c45a6ea8b58655fd66433d4ca3b1bc631c574a48d120bd19f",
+            "digest": "sha256:65b9944a9274c4989492c1d79998c2801664bf8a55fddb4bd3a9e6d73a006ddc",
             "kind": "registry",
-            "ref": "ghcr.io/terraform-linters/tflint:v0.64.0"
+            "ref": "ghcr.io/terraform-linters/tflint:v0.66.0"
         },
-        "#golang:1.27.2-trixie": {
+        "#golang:1.27.5-trixie": {
             "commands": {
                 "go": "present",
                 "gofmt": "present"
             },
-            "digest": "sha256:47667934874913a449b96faa7ef4777fa285d9ec29126ee80ed61c45b7cccf0e",
+            "digest": "sha256:0927a69e8e51ee2a7c8a9eebd81faf0dc9b363f3192a7e84f8c9b41635565f3c",
             "kind": "registry",
-            "ref": "golang:1.27.2-trixie"
+            "ref": "golang:1.27.5-trixie"
         },
-        "#golangci/golangci-lint:v2.14.0": {
+        "#golangci/golangci-lint:v2.16.0": {
             "commands": {
                 "golangci-lint": "present"
             },
-            "digest": "sha256:ad862ba6b3798cbe0fd9fd7408d498fd74fbd2623a92406b2fd3898faf0bf98f",
+            "digest": "sha256:8e228091f8898f4c47250baee41ec2a45efe3a4e8d34872a3d041b05ce86ff93",
             "kind": "registry",
-            "ref": "golangci/golangci-lint:v2.14.0"
+            "ref": "golangci/golangci-lint:v2.16.0"
         },
-        "#gradle:9.8.0-jdk25-noble": {
+        "#gradle:9.9.4-jdk25-noble": {
             "commands": {
                 "gradle": "present"
             },
-            "digest": "sha256:47cb7270db91b1a58742e19d9d6ca27387d953b1cfc67ee48ab567702e600135",
+            "digest": "sha256:665237f9c6302f39bd5a23fe9eae270e98481cebd368d9c845b92373125d512a",
             "kind": "registry",
-            "ref": "gradle:9.8.0-jdk25-noble"
+            "ref": "gradle:9.9.4-jdk25-noble"
         },
-        "#grafana/k6:1.8.1": {
+        "#grafana/k6:2.4.0": {
             "commands": {
                 "k6": "present"
             },
-            "digest": "sha256:23f2279054c3e01535455c4d92914a625df12aeb631ea0e3ea7a43f96bcbc843",
+            "digest": "sha256:d41bb79cd8de5a7ad619b53570e3712633e8bff0937010a5c6c57a4747e7a276",
             "kind": "registry",
-            "ref": "grafana/k6:1.8.1"
+            "ref": "grafana/k6:2.4.0"
         },
-        "#hadolint/hadolint:v2.15.1-alpine": {
+        "#hadolint/hadolint:v2.16.1-alpine": {
             "commands": {
                 "hadolint": "present"
             },
-            "digest": "sha256:a1d49ae1a4e83c1dbad26b8c1ad7588c8bd1e04f4866b34ad3cac50335198552",
+            "digest": "sha256:852e4609764fec1b365d00938c39b88e985ed0cee41232a0a7650806f785965c",
             "kind": "registry",
-            "ref": "hadolint/hadolint:v2.15.1-alpine"
+            "ref": "hadolint/hadolint:v2.16.1-alpine"
         },
-        "#haskell:9.12.4-slim-bookworm": {
+        "#haskell:9.14.1-slim-bookworm": {
             "commands": {
                 "cabal": "present",
                 "ghc": "present",
@@ -135,25 +140,25 @@
                 "runghc": "present",
                 "stack": "present"
             },
-            "digest": "sha256:4e31ab38c4b87dd51fcef424a7cea074c7b4e32883e73ab4b5731706a1d9ac6b",
+            "digest": "sha256:c81e5b148480cd1b72da75b948d49e513787b6f5f768de981a9ef81f82f55e17",
             "kind": "registry",
-            "ref": "haskell:9.12.4-slim-bookworm"
+            "ref": "haskell:9.14.1-slim-bookworm"
         },
-        "#httpd:2.4.68-alpine3.24": {
+        "#httpd:2.4.72-alpine3.25": {
             "commands": {
                 "ab": "present"
             },
-            "digest": "sha256:4e585da9d0125dec36d4500a9f5c5df7b2c0a01f67cb47865a91a4b05bdbec1b",
+            "digest": "sha256:e69c8b2d4380e31900c8ddf997d21941db2c05ce5c09a55c427738982a03c8e4",
             "kind": "registry",
-            "ref": "httpd:2.4.68-alpine3.24"
+            "ref": "httpd:2.4.72-alpine3.25"
         },
-        "#koalaman/shellcheck-alpine:v0.11.0": {
+        "#koalaman/shellcheck-alpine:v0.12.0": {
             "commands": {
                 "shellcheck": "present"
             },
-            "digest": "sha256:9955be09ea7f0dbf7ae942ac1f2094355bb30d96fffba0ec09f5432207544002",
+            "digest": "sha256:6c27438a73fe4eefccc8ec6043f212f3fa13c29d7588abc24338ecd11c4245dd",
             "kind": "registry",
-            "ref": "koalaman/shellcheck-alpine:v0.11.0"
+            "ref": "koalaman/shellcheck-alpine:v0.12.0"
         },
         "#lib/images/anchore/Dockerfile": {
             "commands": {
@@ -161,7 +166,7 @@
                 "syft": "present"
             },
             "kind": "recipe",
-            "tag": "lask/a69808f7f0764177e58efa61abf47272b3362bd0266fcdd36eab3cbb90fbbeed"
+            "tag": "lask/9ab1c573025515935680d5642e2f56375940ea9b96cab5ea45f5f140fb80eeb1"
         },
         "#lib/images/bazel/Dockerfile": {
             "commands": {
@@ -169,14 +174,21 @@
                 "bazelisk": "present"
             },
             "kind": "recipe",
-            "tag": "lask/56d3898128d5c0475738a093a8a4c68027be74676a13fb26521432c8a7d72c67"
+            "tag": "lask/4e77586836732110a2c76a80ffd03c3c1af473b565c4c42ea408f747b57fae7c"
+        },
+        "#lib/images/cosign/Dockerfile": {
+            "commands": {
+                "cosign": "present"
+            },
+            "kind": "recipe",
+            "tag": "lask/971d4e9b5338a67256c81124fee615ade5f9812734f0af1dbe9864444836395b"
         },
         "#lib/images/protoc/Dockerfile": {
             "commands": {
                 "protoc": "present"
             },
             "kind": "recipe",
-            "tag": "lask/0732834a6f7c51a039a280bf9d846e20b79a162dee44e0447b2e8969ec0933ae"
+            "tag": "lask/8031a60c6dcdced10194ce506cb241a6dd35dc4a2c8e2d5a18118bd37023c1fd"
         },
         "#lib/images/robot/Dockerfile": {
             "commands": {
@@ -185,7 +197,7 @@
                 "robot": "present"
             },
             "kind": "recipe",
-            "tag": "lask/315417156342d3a3ed4a0fb3b14a09c1d385f8da4a26dbc44901fc8633477cd8"
+            "tag": "lask/1ceaed5a62f1ec62cf0d08011c74959e8dd41a56452b84ef1107b587a1935548"
         },
         "#lib/images/unix/Dockerfile": {
             "commands": {
@@ -204,43 +216,42 @@
                 "zip": "present"
             },
             "kind": "recipe",
-            "tag": "lask/93ddccffb749d165e6256c4610f27c909a8fc78907fca47360ed318d5a204c57"
+            "tag": "lask/c5604903ac08b9c4e848a1960e8e64710d2731ce2ddaf85a2c1465a39c6b3ca6"
         },
-        "#maven:3.9.16-eclipse-temurin-25-noble": {
+        "#maven:3.10.2-eclipse-temurin-25-noble": {
             "commands": {
                 "mvn": "present"
             },
-            "digest": "sha256:93b8a14ea2f412782e4e842651273b4d903e35cc496284f178fbbe2d67d00976",
+            "digest": "sha256:0785522c3d1bd828216ad5c4b4dc4f1a1bc3b24df6a9191086b7ff19b5f3ee05",
             "kind": "registry",
-            "ref": "maven:3.9.16-eclipse-temurin-25-noble"
+            "ref": "maven:3.10.2-eclipse-temurin-25-noble"
         },
-        "#mcr.microsoft.com/dotnet/sdk:10.0.401-alpine3.24": {
+        "#mcr.microsoft.com/dotnet/sdk:10.0.405-alpine3.25": {
             "commands": {
                 "dotnet": "present"
             },
-            "digest": "sha256:3cc3bbbbf93d82104892f42aa9106b6be4d120346dea0649643a97c801525256",
+            "digest": "sha256:387c6d03fd3d1c40cbed7278696f4d14707462572cced757781090524d007048",
             "kind": "registry",
-            "ref": "mcr.microsoft.com/dotnet/sdk:10.0.401-alpine3.24"
+            "ref": "mcr.microsoft.com/dotnet/sdk:10.0.405-alpine3.25"
         },
-        "#node:24.22.1-alpine3.24": {
+        "#node:26.15.0-alpine3.25": {
             "commands": {
-                "corepack": "present",
                 "node": "present",
                 "npm": "present",
                 "npx": "present"
             },
-            "digest": "sha256:06d7adf3e0ef61a13f1d28682726366f97a15aa1888c934d3ecec86c33918b53",
+            "digest": "sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e",
             "kind": "registry",
-            "ref": "node:24.22.1-alpine3.24"
+            "ref": "node:26.15.0-alpine3.25"
         },
-        "#oven/bun:1.4.2-alpine": {
+        "#oven/bun:1.4.5-alpine": {
             "commands": {
                 "bun": "present",
                 "bunx": "present"
             },
-            "digest": "sha256:d888c0ae6c86d7866ff10c5aafdd9077b36aee6455b33dd270fb93c0dd5cef6f",
+            "digest": "sha256:da816670775f4c2b4e990b6b1847cf5540dcdc721a42033dd331ce7a88ba6a3b",
             "kind": "registry",
-            "ref": "oven/bun:1.4.2-alpine"
+            "ref": "oven/bun:1.4.5-alpine"
         },
         "#postman/newman:6.1.3-alpine": {
             "commands": {
@@ -250,16 +261,16 @@
             "kind": "registry",
             "ref": "postman/newman:6.1.3-alpine"
         },
-        "#python:3.12.14-alpine3.24": {
+        "#python:3.15.3-alpine3.25": {
             "commands": {
                 "pip": "present",
                 "pip3": "present",
                 "python": "present",
                 "python3": "present"
             },
-            "digest": "sha256:4c47124a8391cb7a9f571164147d154777cf012a4ece5f86097130d7a4478111",
+            "digest": "sha256:f45f653bdb4fe612ace86462b88f185fbcd54d2a000bff80be87fc09e1605732",
             "kind": "registry",
-            "ref": "python:3.12.14-alpine3.24"
+            "ref": "python:3.15.3-alpine3.25"
         },
         "#rhysd/actionlint:1.7.12": {
             "commands": {
@@ -269,34 +280,34 @@
             "kind": "registry",
             "ref": "rhysd/actionlint:1.7.12"
         },
-        "#ruby:4.0.7-alpine3.24": {
+        "#ruby:4.0.10-alpine3.25": {
             "commands": {
                 "bundle": "present",
                 "gem": "present",
                 "rake": "present",
                 "ruby": "present"
             },
-            "digest": "sha256:7fe9cfc6976912a171faaeb93d8c2770ef483c1622e45d9c88aeee626058fcca",
+            "digest": "sha256:28e16c8699fb5e9f955b94b3da2e866235e25e56652c66c0cd409625ed235278",
             "kind": "registry",
-            "ref": "ruby:4.0.7-alpine3.24"
+            "ref": "ruby:4.0.10-alpine3.25"
         },
-        "#rust:1.98.1-slim-trixie": {
+        "#rust:1.100.1-slim-trixie": {
             "commands": {
                 "cargo": "present",
                 "rustc": "present",
                 "rustup": "present"
             },
-            "digest": "sha256:4cd829461bd5c4d511c32e269da9cb8929223b666519d8004e35fc8d1d771ab7",
+            "digest": "sha256:391b75c3f92c9be38199a8c5b93a4e05394f1b33e288aac99f327706f918a578",
             "kind": "registry",
-            "ref": "rust:1.98.1-slim-trixie"
+            "ref": "rust:1.100.1-slim-trixie"
         },
-        "#semgrep/semgrep:1.178.0": {
+        "#semgrep/semgrep:1.189.0": {
             "commands": {
                 "semgrep": "present"
             },
-            "digest": "sha256:32e459968daabe7ab86968184a29109b9564aa00392401156f9788452b42786b",
+            "digest": "sha256:2408c330d17e5454690bb878ecbe48161ca20dca131c763128f0dc4b01e27d40",
             "kind": "registry",
-            "ref": "semgrep/semgrep:1.178.0"
+            "ref": "semgrep/semgrep:1.189.0"
         },
         "#zricethezav/gitleaks:v8.30.1": {
             "commands": {

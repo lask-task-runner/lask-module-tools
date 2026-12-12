@@ -3,7 +3,7 @@
 import { BaseAccess, Egress, ToolSetup, in_cache, layered_env, layered_volumes, mount, vars } from "./common.lask"
 
 // Ruff, the Python linter and formatter,
-// ghcr.io/astral-sh/ruff:0.16.9-alpine by default.
+// ghcr.io/astral-sh/ruff:0.17.7-alpine by default.
 //
 // @param image        The image to run; another release is passed as image = #ghcr.io/astral-sh/ruff:<tag>.
 // @param cache_dir    Host directory mounted at /cache; Ruff's cache is /cache/ruff (RUFF_CACHE_DIR) instead of .ruff_cache in the project.
@@ -14,7 +14,7 @@ import { BaseAccess, Egress, ToolSetup, in_cache, layered_env, layered_volumes, 
 // @return The environment, for `command { "ruff" } on ...` or `$[...]`.
 // @example lask eval ruff.env
 env(
-  --image: Environment = #ghcr.io/astral-sh/ruff:0.16.9-alpine,
+  --image: Environment = #ghcr.io/astral-sh/ruff:0.17.7-alpine,
   --cache_dir: String | Null = null,
   --base_access: BaseAccess | Null = null,
   --egress: Array<Egress> | Null = null,
@@ -29,7 +29,7 @@ env(
 
 command { "ruff" } on env() schema schema
 
-// The command schema of ruff 0.16.9, read from its help and checked against
+// The command schema of ruff 0.17.7, read from its help and checked against
 // the program: every option it lists is one the program accepts.
 internal ruff_command: CommandSchema = {
   root: {
@@ -56,15 +56,15 @@ internal ruff_command: CommandSchema = {
     "help": { description: "Print this message or the help of the given subcommand(s)" },
     "linter": { closed: true, options: [{ names: ["--output-format"], value: "required", description: "Output format" }, { names: ["-h", "--help"], description: "Print help (see a summary with '-h')" }, { names: ["-v", "--verbose"], description: "Enable verbose logging" }, { names: ["-q", "--quiet"], description: "Print diagnostics, but nothing else" }, { names: ["-s", "--silent"], description: "Disable all logging (but still exit with status code \"1\" upon detecting diagnostics)" }, { names: ["--config"], value: "required", description: "Either a path to a TOML configuration file (`pyproject.toml` or `ruff.toml`), or a TOML `<KEY> = <VALUE>` pair (such as you might find in a " }, { names: ["--isolated"], description: "Ignore all configuration files" }, { names: ["--color"], value: "required", description: "Control when colored output is used" }], description: "List all supported upstream linters" },
     "rule": { closed: true, options: [{ names: ["--all"], description: "Explain all rules" }, { names: ["--output-format"], value: "required", description: "Output format" }, { names: ["-h", "--help"], description: "Print help (see a summary with '-h')" }, { names: ["-v", "--verbose"], description: "Enable verbose logging" }, { names: ["-q", "--quiet"], description: "Print diagnostics, but nothing else" }, { names: ["-s", "--silent"], description: "Disable all logging (but still exit with status code \"1\" upon detecting diagnostics)" }, { names: ["--config"], value: "required", description: "Either a path to a TOML configuration file (`pyproject.toml` or `ruff.toml`), or a TOML `<KEY> = <VALUE>` pair (such as you might find in a " }, { names: ["--isolated"], description: "Ignore all configuration files" }, { names: ["--color"], value: "required", description: "Control when colored output is used" }], description: "Explain a rule (or all rules)" },
-    "server": { closed: true, options: [{ names: ["--preview"], description: "Enable preview mode" }, { names: ["-h", "--help"], description: "Print help (see a summary with '-h')" }, { names: ["-v", "--verbose"], description: "Enable verbose logging" }, { names: ["-q", "--quiet"], description: "Print diagnostics, but nothing else" }, { names: ["-s", "--silent"], description: "Disable all logging (but still exit with status code \"1\" upon detecting diagnostics)" }, { names: ["--config"], value: "required", description: "Either a path to a TOML configuration file (`pyproject.toml` or `ruff.toml`), or a TOML `<KEY> = <VALUE>` pair (such as you might find in a " }, { names: ["--isolated"], description: "Ignore all configuration files" }, { names: ["--color"], value: "required", description: "Control when colored output is used" }], description: "Run the language server" },
+    "server": { closed: true, options: [{ names: ["--untrusted-workspace"], description: "Treat all workspaces as untrusted, disabling the uv formatter backend" }, { names: ["--preview"], description: "Enable preview mode" }, { names: ["-h", "--help"], description: "Print help (see a summary with '-h')" }, { names: ["-v", "--verbose"], description: "Enable verbose logging" }, { names: ["-q", "--quiet"], description: "Print diagnostics, but nothing else" }, { names: ["-s", "--silent"], description: "Disable all logging (but still exit with status code \"1\" upon detecting diagnostics)" }, { names: ["--config"], value: "required", description: "Either a path to a TOML configuration file (`pyproject.toml` or `ruff.toml`), or a TOML `<KEY> = <VALUE>` pair (such as you might find in a " }, { names: ["--isolated"], description: "Ignore all configuration files" }, { names: ["--color"], value: "required", description: "Control when colored output is used" }], description: "Run the language server" },
     "version": { closed: true, options: [{ names: ["--output-format"], value: "required" }, { names: ["-h", "--help"], description: "Print help (see a summary with '-h')" }, { names: ["-v", "--verbose"], description: "Enable verbose logging" }, { names: ["-q", "--quiet"], description: "Print diagnostics, but nothing else" }, { names: ["-s", "--silent"], description: "Disable all logging (but still exit with status code \"1\" upon detecting diagnostics)" }, { names: ["--config"], value: "required", description: "Either a path to a TOML configuration file (`pyproject.toml` or `ruff.toml`), or a TOML `<KEY> = <VALUE>` pair (such as you might find in a " }, { names: ["--isolated"], description: "Ignore all configuration files" }, { names: ["--color"], value: "required", description: "Control when colored output is used" }], description: "Display Ruff's version" }
   }
 }
 
-// The command schemas of ruff (lask spec ch. 5) for Ruff 0.16.9,
+// The command schemas of ruff (lask spec ch. 5) for Ruff 0.17.7,
 // the release in env()'s default image.
-schema_0_16_9: Map<CommandSchema> = { "ruff": ruff_command }
+schema_0_17_7: Map<CommandSchema> = { "ruff": ruff_command }
 
 // The command schemas of the release in env()'s default image: the
 // ones a command string that runs these words is checked against.
-schema: Map<CommandSchema> = schema_0_16_9
+schema: Map<CommandSchema> = schema_0_17_7

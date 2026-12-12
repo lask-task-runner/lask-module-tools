@@ -15,7 +15,7 @@ internal maven_opts_with(opts: String | Null, cache_dir: String | Null): String 
 
 // Maven, on Temurin 25, configured by its parameters.
 //
-// The image is #maven:3.9.16-eclipse-temurin-25-noble unless --image
+// The image is #maven:3.10.2-eclipse-temurin-25-noble unless --image
 // names another. Maven runs in batch mode
 // without transfer progress (MAVEN_ARGS), so the command log holds the
 // build rather than a download meter.
@@ -31,7 +31,7 @@ internal maven_opts_with(opts: String | Null, cache_dir: String | Null): String 
 // @return The environment, for `command { "mvn" } on ...` or `$[...]`.
 // @example lask eval maven.env --cache_dir /tmp/cache
 env(
-  --image: Environment = #maven:3.9.16-eclipse-temurin-25-noble,
+  --image: Environment = #maven:3.10.2-eclipse-temurin-25-noble,
   --java_tool_options: String | Null = null,
   --maven_opts: String | Null = null,
   --cache_dir: String | Null = null,
@@ -70,7 +70,7 @@ internal maven_args(egress: Array<String> | Null): String = case (egress) {
 // The list is lask-module-access's `maven_central`, beside its constraint for `within`.
 registry_egress: Array<String> = access.maven_central
 
-// The command schema of mvn 3.9.16, read from its help and checked against
+// The command schema of mvn 3.10.2, read from its help and checked against
 // the program: every option it lists is one the program accepts.
 internal mvn_command: CommandSchema = {
   root: {
@@ -114,6 +114,10 @@ internal mvn_command: CommandSchema = {
       { names: ["-t", "--toolchains"], value: "required", description: "Alternate path for the user toolchains file" },
       { names: ["-T", "--threads"], value: "required", description: "Thread count, for instance 4 (int) or 2C/2.5C (int/float) where C is core multiplied" },
       { names: ["-U", "--update-snapshots"], description: "Forces a check for missing releases and updated snapshots on remote repositories" },
+      { names: ["-UA", "--update-artifacts"], description: "Forces checks for missing artifacts (retries cached retrieval errors)" },
+      { names: ["-UM", "--update-metadata"], description: "Forces updates of remote repository metadata (updates plugin prefixes, version ranges and snapshots)" },
+      { names: ["--artifacts-update-policy"], value: "required", description: "The update policy to apply onto artifacts ('always', 'daily', 'never'); -UA overrides it with 'always'" },
+      { names: ["--metadata-update-policy"], value: "required", description: "The update policy to apply onto metadata ('always', 'daily', 'never'); -UM overrides it with 'always'" },
       { names: ["-up", "--update-plugins"], description: "Ineffective, only kept for backward compatibility" },
       { names: ["-v", "--version"], description: "Display version information" },
       { names: ["-V", "--show-version"], description: "Display version information WITHOUT stopping build" },
@@ -122,10 +126,10 @@ internal mvn_command: CommandSchema = {
   }
 }
 
-// The command schemas of mvn (lask spec ch. 5) for Maven 3.9.16,
+// The command schemas of mvn (lask spec ch. 5) for Maven 3.10.2,
 // the release in env()'s default image.
-schema_3_9_16: Map<CommandSchema> = { "mvn": mvn_command }
+schema_3_10_2: Map<CommandSchema> = { "mvn": mvn_command }
 
 // The command schemas of the release in env()'s default image: the
 // ones a command string that runs these words is checked against.
-schema: Map<CommandSchema> = schema_3_9_16
+schema: Map<CommandSchema> = schema_3_10_2

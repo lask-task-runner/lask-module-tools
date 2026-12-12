@@ -17,7 +17,7 @@ import { BaseAccess, Egress, ToolSetup, layered_env, layered_volumes } from "./c
 // @return The environment, for `command { "kustomize" } on ...` or `$[...]`.
 // @example lask eval kustomize.env
 env(
-  --image: Environment = #alpine/k8s:1.37.0,
+  --image: Environment = #alpine/k8s:1.37.3,
   --base_access: BaseAccess | Null = null,
   --egress: Array<Egress> | Null = null,
   --with: Array<ToolSetup> = [],
@@ -32,7 +32,7 @@ env(
 // Kustomize needs no cluster, so its command word is exported.
 command { "kustomize" } on env() schema schema
 
-// The command schema of kustomize 5.8.1, read from its help and checked against
+// The command schema of kustomize 5.8.3, read from its help and checked against
 // the program: every option it lists is one the program accepts.
 internal kustomize_command: CommandSchema = {
   root: {
@@ -65,10 +65,14 @@ internal kustomize_command: CommandSchema = {
   }
 }
 
-// The command schemas of kustomize (lask spec ch. 5) for Kustomize 5.8.1,
+// The command schemas of kustomize (lask spec ch. 5) for Kustomize 5.8.3,
 // the release in env()'s default image.
-schema_5_8_1: Map<CommandSchema> = { "kustomize": kustomize_command }
+schema_5_8_3: Map<CommandSchema> = { "kustomize": kustomize_command }
+
+// The same for Kustomize 5.8.1, the release before: its help lists the
+// options of 5.8.3, so the schemas are too.
+schema_5_8_1: Map<CommandSchema> = schema_5_8_3
 
 // The command schemas of the release in env()'s default image: the
 // ones a command string that runs these words is checked against.
-schema: Map<CommandSchema> = schema_5_8_1
+schema: Map<CommandSchema> = schema_5_8_3

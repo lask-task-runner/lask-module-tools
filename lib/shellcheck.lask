@@ -2,7 +2,7 @@
 
 import { BaseAccess, Egress, ToolSetup, layered_env, layered_volumes, vars } from "./common.lask"
 
-// ShellCheck, koalaman/shellcheck-alpine:v0.11.0 by default.
+// ShellCheck, koalaman/shellcheck-alpine:v0.12.0 by default.
 //
 // @param image        The image to run; another release is passed as image = #koalaman/shellcheck-alpine:<tag>.
 // @param opts         SHELLCHECK_OPTS, e.g. "-e SC1091".
@@ -13,7 +13,7 @@ import { BaseAccess, Egress, ToolSetup, layered_env, layered_volumes, vars } fro
 // @return The environment, for `command { "shellcheck" } on ...` or `$[...]`.
 // @example lask eval shellcheck.env --opts "-e SC1091"
 env(
-  --image: Environment = #koalaman/shellcheck-alpine:v0.11.0,
+  --image: Environment = #koalaman/shellcheck-alpine:v0.12.0,
   --opts: String | Null = null,
   --base_access: BaseAccess | Null = null,
   --egress: Array<Egress> | Null = null,
@@ -28,7 +28,7 @@ env(
 
 command { "shellcheck" } on env() schema schema
 
-// The command schema of shellcheck 0.11.0, read from its help and checked against
+// The command schema of shellcheck 0.12.0, read from its help and checked against
 // the program: every option it lists is one the program accepts.
 internal shellcheck_command: CommandSchema = {
   root: {
@@ -40,6 +40,7 @@ internal shellcheck_command: CommandSchema = {
       { names: ["-C", "--color"], value: "optional", description: "Use color (auto, always, never)" },
       { names: ["-i", "--include"], value: "required", description: "Consider only given types of warnings" },
       { names: ["-e", "--exclude"], value: "required", description: "Exclude types of warnings --extended-analysis=bool Perform dataflow analysis (default true)" },
+      { names: ["--files-from"], value: "required", description: "Read input files from FILE (one per line, or '-' for stdin)" },
       { names: ["-f", "--format"], value: "required", description: "Output format (checkstyle, diff, gcc, json, json1, quiet, tty) --list-optional List checks disabled by default --norc Don't look for .shellc" },
       { names: ["-o", "--enable"], value: "required", description: "List of optional checks to enable (or 'all')" },
       { names: ["-P", "--source-path"], value: "required", description: "Specify path when looking for sourced files (\"SCRIPTDIR\" for script's dir)" },
@@ -53,10 +54,10 @@ internal shellcheck_command: CommandSchema = {
   }
 }
 
-// The command schemas of shellcheck (lask spec ch. 5) for ShellCheck 0.11.0,
+// The command schemas of shellcheck (lask spec ch. 5) for ShellCheck 0.12.0,
 // the release in env()'s default image.
-schema_0_11_0: Map<CommandSchema> = { "shellcheck": shellcheck_command }
+schema_0_12_0: Map<CommandSchema> = { "shellcheck": shellcheck_command }
 
 // The command schemas of the release in env()'s default image: the
 // ones a command string that runs these words is checked against.
-schema: Map<CommandSchema> = schema_0_11_0
+schema: Map<CommandSchema> = schema_0_12_0

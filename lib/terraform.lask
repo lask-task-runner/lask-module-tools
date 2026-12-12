@@ -4,7 +4,7 @@ import { BaseAccess, Egress, ToolSetup, layered_env, layered_volumes, mount, tf_
 
 // Terraform, configured by its parameters.
 //
-// The image is #hashicorp/terraform:1.16.4 unless --image names another.
+// The image is #hashicorp/terraform:1.17.3 unless --image names another.
 // `lask sync` pulls and pins whichever image is used (lask spec 10.3); a
 // run never pulls.
 //
@@ -27,7 +27,7 @@ import { BaseAccess, Egress, ToolSetup, layered_env, layered_volumes, mount, tf_
 // @return The environment, for `command { "terraform" } on ...` or `$[...]`.
 // @example lask eval terraform.env --workspace staging
 env(
-  --image: Environment = #hashicorp/terraform:1.16.4,
+  --image: Environment = #hashicorp/terraform:1.17.3,
   --workspace: String | Null = null,
   --log: String | Null = null,
   --variables: Map<String> = {},

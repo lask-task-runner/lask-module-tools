@@ -194,3 +194,12 @@ v155() = $ dotnet bin/app.dll --port 5000
 v156() = $ runghc Main.hs --flag x
 v157() = $ runghc -isrc --ghc-arg=-Wall Main.hs a b
 v158() = $ runghc -- Main.hs
+
+// Options of the releases this module moved to in December 2026.
+w01() = $ k6 run --once --scenario smoke script.js
+w02() = $ k6 cloud run --local-execution --no-cloud-logs script.js
+w03() = $ k6 cloud test list --project-id 1234 --json
+w04() = $ k6 features --json
+w05() = $ semgrep scan --compute-secret-hash --config auto .
+w06() = $ mvn -UA --metadata-update-policy daily verify
+w07() = $ buf format --stdin-filepath a/b.proto

@@ -1,0 +1,83 @@
+// The AWS CDK CLI.
+
+import { AwsRegion, BaseAccess, Egress, ToolSetup, in_cache, layered_env, layered_volumes, mount, vars } from "./common.lask"
+import * as aws from "./aws.lask"
+
+// The AWS CDK CLI (`cdk`), configured by its parameters.
+//
+// There is no official image, so the image is built from
+// lib/images/cdk/Dockerfile: aws-cdk 2.1150.0 on the Node.js image of
+// node.env(), with the Docker CLI. Its versions are fixed in the recipe,
+// so it takes no --image, and `lask sync` builds it once per machine
+// (lask spec 10.3). A run never builds.
+//
+// The app runs in the same container, so the image runs a TypeScript or
+// JavaScript app: install the project's packages first (`npm ci`, with
+// node.env() or here), and `cdk.json`'s `npx ts-node ...` finds them in
+// node_modules. An app in another language needs that language's
+// runtime, which this image does not have.
+//
+// The account is given as to aws.env(), by the same parameters: locally
+// `config_dir = home(".aws")` after `aws sso login` on the host, in CI
+// the three credentials. A container image asset is built by the Docker
+// CLI in the image, against the daemon `with = [docker.setup()]` hands
+// it.
+//
+// The CLI sends no telemetry and checks for no newer version
+// (CDK_DISABLE_CLI_TELEMETRY=true, CDK_DISABLE_VERSION_CHECK=1), and npm
+// prints no update notice (npm_config_update_notifier=false).
+// --extra_env can change each.
+//
+// @param profile            AWS_PROFILE: a profile from the config directory.
+// @param region             AWS_REGION and AWS_DEFAULT_REGION.
+// @param endpoint_url       AWS_ENDPOINT_URL, for LocalStack or another AWS-compatible endpoint.
+// @param access_key_id      AWS_ACCESS_KEY_ID.
+// @param secret_access_key  AWS_SECRET_ACCESS_KEY; masked in the command log.
+// @param session_token      AWS_SESSION_TOKEN; masked in the command log.
+// @param config_dir         Host directory mounted read-only as /root/.aws, usually home(".aws").
+// @param cache_dir          Host directory mounted at /cache; npm's cache is /cache/npm (npm_config_cache) and the CDK's home, with its notices and asset credentials, /cache/cdk (CDK_HOME).
+// @param base_access        What the container may do with the project directory: "rw" (the default), "ro", "none", or a table of paths such as {".": "ro", "cdk.out": "rw"} (lask spec 10.2).
+// @param egress             The only destinations, as <host>:<port>, the container may reach, through Lask's proxy (lask spec 10.12); null leaves the network as it is.
+// @param with               Setups of other tools this environment should also carry: docker.setup() for container image assets.
+// @param extra_env          Any other variable; below --with and the named parameters.
+// @return The environment, for `command { "cdk" } on ...` or `$[...]`.
+// @example lask eval cdk.env --profile dev --region ap-northeast-1
+env(
+  --profile: String | Null = null,
+  --region: AwsRegion | Null = null,
+  --endpoint_url: String | Null = null,
+  --access_key_id: String | Null = null,
+  --secret_access_key!!: String | Null = null,
+  --session_token!!: String | Null = null,
+  --config_dir: String | Null = null,
+  --cache_dir: String | Null = null,
+  --base_access: BaseAccess | Null = null,
+  --egress: Array<Egress> | Null = null,
+  --with: Array<ToolSetup> = [],
+  --extra_env: Map<String> = {}
+): Runnable = do {
+  account = aws.setup(
+    profile = profile,
+    region = region,
+    endpoint_url = endpoint_url,
+    access_key_id = access_key_id,
+    secret_access_key = secret_access_key,
+    session_token = session_token,
+    config_dir = config_dir
+  )
+  own = merge(account.env, vars({
+    "npm_config_cache": in_cache(cache_dir, "npm"),
+    "CDK_HOME": in_cache(cache_dir, "cdk")
+  }))
+  #./images/cdk/Dockerfile{
+    env: layered_env(
+      { "CDK_DISABLE_CLI_TELEMETRY": "true", "CDK_DISABLE_VERSION_CHECK": "1", "npm_config_update_notifier": "false" },
+      extra_env,
+      with,
+      own
+    ),
+    volumes: layered_volumes(with, concat_array(account.volumes, mount(cache_dir, "/cache"))),
+    base_access: base_access,
+    egress: egress
+  }
+}

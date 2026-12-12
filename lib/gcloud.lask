@@ -40,7 +40,7 @@ setup(
 // parameters.
 //
 // The image is
-// #gcr.io/google.com/cloudsdktool/google-cloud-cli:586.0.0-slim unless
+// #gcr.io/google.com/cloudsdktool/google-cloud-cli:595.0.0-slim unless
 // --image names another; the Docker Hub copy, google/cloud-sdk, is
 // published for amd64 only. `lask sync` pulls and pins whichever image is
 // used (lask spec 10.3); a run never pulls.
@@ -64,7 +64,7 @@ setup(
 // @return The environment, for `command { "gcloud" } on ...` or `$[...]`.
 // @example lask eval gcloud.env --project my-project --region asia-northeast1
 env(
-  --image: Environment = #gcr.io/google.com/cloudsdktool/google-cloud-cli:586.0.0-slim,
+  --image: Environment = #gcr.io/google.com/cloudsdktool/google-cloud-cli:595.0.0-slim,
   --project: String | Null = null,
   --region: GcpRegion | Null = null,
   --credentials_file: String | Null = null,

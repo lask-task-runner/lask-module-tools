@@ -4,7 +4,7 @@ import { BaseAccess, Egress, ToolSetup, git_trust, given, in_cache, layered_env,
 
 // Bazel, through Bazelisk.
 //
-// The image is built from lib/images/bazel/Dockerfile: Bazelisk 1.29.0 on
+// The image is built from lib/images/bazel/Dockerfile: Bazelisk 1.31.0 on
 // Debian, with a C++ compiler, Python and Git. Bazel's own image is
 // published for amd64 only. Bazelisk runs the Bazel release the project's
 // .bazelversion names, downloading it on first use; without --cache_dir
